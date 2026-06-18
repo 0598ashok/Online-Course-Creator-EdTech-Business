@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge - The Premium AI-Powered Online Course Creator and EdTech Learning Platform.">
+  <title>EduForge | AI-Powered Course Creator (Home 1)</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- --- Sticky Navbar --- -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i>
+        Edu<span>Forge</span>
+      </a>
+      
+      <!-- Nav Items -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="dropdown">
+            <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="home-1.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="cpu"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 1 (AI Platform)</div>
+                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                </div>
+              </a>
+              <a href="home-2.html" class="dropdown-item">
+                <div class="dropdown-icon secondary-light">
+                  <i data-lucide="users"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 2 (Creator Economy)</div>
+                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="admin-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon accent-light">
+                  <i data-lucide="shield"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Admin Dashboard</div>
+                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                </div>
+              </a>
+              <a href="learner-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Learner Dashboard</div>
+                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <!-- Mobile Specific Actions -->
+          <li class="nav-actions mobile-active" id="navActions">
+            <div class="mobile-actions-grid">
+              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
+              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle"><i data-lucide="moon"></i></button>
+            </div>
+            <div class="mobile-auth-grid">
+              <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
+              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
+        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <!-- Hamburger mobile toggle -->
+      <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- Section 1: Hero Banner (100vh) --- -->
+  <section class="hero-100vh" style="position: relative; overflow: hidden;">
+    <!-- Ambient Blur Blobs -->
+    <div class="blur-blob-container">
+      <div class="blur-blob blob-1"></div>
+      <div class="blur-blob blob-2"></div>
+    </div>
+    
+    <div class="container hero-grid-premium" style="position: relative; z-index: 1;">
+      <div class="hero-content fade-up" style="display: flex; flex-direction: column; align-items: flex-start;">
+        <span class="premium-tag"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i> Next-Gen Education</span>
+        <h1 style="font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.1; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
+          AI-Powered <span class="text-gradient">EdTech</span> Platform For Global Growth
+        </h1>
+        <p class="text-max-width" style="font-size: 1.15rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 2.5rem;">
+          Forge your knowledge into digital reality. Launch premium courses, analyze completion indexes, host gamified quiz brackets, and nurture global learners with enterprise SaaS learning systems.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; width: 100%;">
+          <a href="courses.html" class="btn btn-primary" style="padding: 0.9rem 2rem; border-radius: var(--radius-sm);">Explore Catalog <i data-lucide="arrow-right"></i></a>
+          <a href="register.html" class="btn btn-secondary" style="padding: 0.9rem 2rem; border-radius: var(--radius-sm);">Start Creating Free</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual" style="position: relative;">
+        <!-- macOS Window Mockup -->
+        <div class="mac-window">
+          <div class="mac-window-header">
+            <span class="mac-dot mac-dot-red"></span>
+            <span class="mac-dot mac-dot-yellow"></span>
+            <span class="mac-dot mac-dot-green"></span>
+            <span class="mac-window-title">EduForge Platform Console</span>
+          </div>
+          <div class="mac-window-content">
+            <div class="console-header-tabs">
+              <span class="console-tab active">course_engine.py</span>
+              <span class="console-tab">Outline Gen</span>
+              <span class="console-tab">Analytics</span>
+            </div>
+            <div class="console-code-block">
+              <span class="code-comment"># AI Course Generation Engine</span><br>
+              <span class="code-keyword">import</span> eduforge_ai <span class="code-keyword">as</span> ai<br><br>
+              course = ai.Course(<span class="code-string">"AI Deep Learning"</span>)<br>
+              course.generate_outline(depth=<span class="code-keyword">4</span>)<br>
+              course.compile_resources()<br>
+              <span class="code-func">print</span>(course.status())
+            </div>
+            <div class="console-output-box">
+              <div class="console-output-title">Compilation Output</div>
+              <div style="font-size: 0.8rem; color: #10b981; display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Outline compiled successfully!
+              </div>
+              <div class="console-progress-track">
+                <div class="console-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Glassmorphic Cards -->
+        <div class="floater-card-premium floater-1 glass">
+          <div class="floater-icon primary">
+            <i data-lucide="cpu" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">Course Creator</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.1rem;">AI Outline instantly</div>
+          </div>
+        </div>
+
+        <div class="floater-card-premium floater-2 glass">
+          <div class="floater-icon secondary">
+            <i data-lucide="award" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">Verified Skills</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.1rem;">Verifiable Credential</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 2: Trusted By Companies --- -->
+  <section class="marquee-wrapper" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background-color: var(--bg-card); padding: 2.5rem 0;">
+    <div class="container" style="margin-bottom: 1.5rem; text-align: center;">
+      <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted);">Trusted by Leading Enterprises Worldwide</span>
+    </div>
+    <div class="marquee-content">
+      <div class="marquee-item-premium"><i class="fa-brands fa-microsoft"></i> Microsoft</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-google"></i> Google</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-amazon"></i> Amazon</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-apple"></i> Apple</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-meta"></i> Meta</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-salesforce"></i> Salesforce</div>
+      <div class="marquee-item-premium"><i class="fa-brands fa-spotify"></i> Spotify</div>
+    </div>
+  </section>
+
+  <!-- --- Section 3: Curriculum Deep-Dives (Alternating Showcase) --- -->
+  <section class="section-premium-spacing" style="position: relative;">
+    <!-- Background Blur Blob -->
+    <div class="blur-blob-container">
+      <div class="blur-blob blob-3" style="top: 50%; opacity: 0.08;"></div>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 6rem;">
+        <span class="premium-tag"><i data-lucide="star" style="width: 14px; height: 14px;"></i> Core Modules</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Featured Learning Curriculums</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Acquire highly relevant abilities through projects calibrated by global technical corporations and expert instructors.</p>
+      </div>
+
+      <div class="curriculum-showcase-container">
+        <!-- Row 1: Python Deep Learning -->
+        <div class="showcase-row">
+          <div class="showcase-content">
+            <span class="showcase-tag">Development Track</span>
+            <h3 class="showcase-title">Python Deep Learning & AI Algorithms</h3>
+            <p class="showcase-desc">Construct neural networks, utilize TensorFlow and Keras models, and deploy production-grade intelligence models globally. Learn algorithms from basic regression to deep reinforcement learning.</p>
+            <ul class="showcase-features-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 42 Hours of detailed video & live labs</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Calibration with Google Brain practitioners</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Verified TensorFlow certification project</li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Dr. Sarah Jenkins">
+                </div>
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Dr. Sarah Jenkins</span>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-visual">
+            <div class="python-terminal-mock">
+              <div class="python-terminal-header">
+                <div class="terminal-dots">
+                  <span class="mac-dot mac-dot-red" style="width:8px; height:8px;"></span>
+                  <span class="mac-dot mac-dot-yellow" style="width:8px; height:8px;"></span>
+                  <span class="mac-dot mac-dot-green" style="width:8px; height:8px;"></span>
+                </div>
+                <span style="color:#64748b; font-size:0.7rem;">keras_trainer.py</span>
+              </div>
+              <div class="python-terminal-body">
+                <span class="code-comment"># Construct neural network layer</span><br>
+                model = Sequential([<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Dense(<span class="code-keyword">512</span>, activation=<span class="code-string">'relu'</span>, input_shape=(<span class="code-keyword">784</span>,)),<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Dropout(<span class="code-keyword">0.2</span>),<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Dense(<span class="code-keyword">10</span>, activation=<span class="code-string">'softmax'</span>)<br>
+                ])<br><br>
+                model.compile(optimizer=<span class="code-string">'adam'</span>, loss=<span class="code-string">'categorical_crossentropy'</span>)<br>
+                <span class="code-comment"># Epoch 5/5 [==============================] - 2s - loss: 0.041</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: UI/UX Design -->
+        <div class="showcase-row">
+          <div class="showcase-visual">
+            <div class="figma-mock">
+              <div class="figma-toolbar">
+                <i data-lucide="mouse-pointer" style="width:14px;height:14px;"></i>
+                <i data-lucide="square" style="width:14px;height:14px;"></i>
+                <i data-lucide="type" style="width:14px;height:14px;"></i>
+                <i data-lucide="image" style="width:14px;height:14px;"></i>
+                <span style="margin-left:auto; font-size:0.7rem; color:#64748b;">Design System library</span>
+              </div>
+              <div class="figma-workspace">
+                <div class="figma-sidebar">
+                  <i data-lucide="layers" style="width:16px;height:16px;"></i>
+                  <i data-lucide="component" style="width:16px;height:16px;"></i>
+                  <i data-lucide="settings" style="width:16px;height:16px;"></i>
+                </div>
+                <div class="figma-canvas">
+                  <div class="figma-artboard">
+                    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); width:140px; height:80px; border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:5px; margin-bottom:10px;">
+                      <div style="width:30px; height:6px; background:var(--secondary); border-radius:3px;"></div>
+                      <div style="width:80px; height:5px; background:rgba(255,255,255,0.2); border-radius:3px;"></div>
+                      <div style="width:60px; height:5px; background:rgba(255,255,255,0.2); border-radius:3px;"></div>
+                    </div>
+                    <div style="width:100px; height:24px; background:var(--secondary); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#ffffff;">Submit Component</div>
+                  </div>
+                  <div class="figma-cursor">
+                    <i data-lucide="mouse-pointer" style="width:20px;height:20px; fill:var(--secondary);"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-content">
+            <span class="showcase-tag">Design Track</span>
+            <h3 class="showcase-title">Enterprise Product UI/UX Masterclass</h3>
+            <p class="showcase-desc">Master design psychology, corporate component library strategies, Figma layout variables, user tracking heuristics, and highly interactive software prototyping.</p>
+            <ul class="showcase-features-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 28 Hours of design labs & project feedback</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Build a full-scale Figma layout library</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Mentoring sessions with active Spotify leads</li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Elena Rostova">
+                </div>
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Elena Rostova</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: SaaS Growth Marketing -->
+        <div class="showcase-row">
+          <div class="showcase-content">
+            <span class="showcase-tag">Marketing & Business Track</span>
+            <h3 class="showcase-title">Growth Hacking & SaaS Marketing Systems</h3>
+            <p class="showcase-desc">Create high-converting landing sites, master programmatic marketing filters, design product retention funnels, and scale automated customer acquisition loops.</p>
+            <ul class="showcase-features-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 35 Hours of marketing strategy content</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Real-world $5,000 budget execution case studies</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Direct integration with analytics SDKs</li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Marcus Sterling">
+                </div>
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Marcus Sterling</span>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-visual">
+            <div class="saas-analytics-mock">
+              <div class="saas-widget-header">
+                <span class="saas-widget-title">Acquisition Funnel Metrics</span>
+                <span style="font-size:0.75rem; color:#10b981; font-weight:700;"><i class="fa-solid fa-arrow-up-long"></i> +18.4%</span>
+              </div>
+              <div class="saas-metric-grid">
+                <div class="saas-metric-box">
+                  <div class="saas-metric-val">1.25M</div>
+                  <div class="saas-metric-lbl">Impressions</div>
+                </div>
+                <div class="saas-metric-box">
+                  <div class="saas-metric-val">84.2K</div>
+                  <div class="saas-metric-lbl">Conversions</div>
+                </div>
+                <div class="saas-metric-box">
+                  <div class="saas-metric-val">4.8%</div>
+                  <div class="saas-metric-lbl">Conversion Rate</div>
+                </div>
+                <div class="saas-metric-box">
+                  <div class="saas-metric-val">$18.2K</div>
+                  <div class="saas-metric-lbl">SaaS MRR Growth</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 4: AI Platform Showcase (Split-Screen) --- -->
+  <section class="section-premium-spacing" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="showcase-split-grid">
+        <div class="ai-creator-visual">
+          <div class="ai-creator-interface">
+            <div class="ai-interface-header">
+              <div class="ai-avatar"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i></div>
+              <div style="font-size:0.85rem; font-weight:700; color:#ffffff;">EduForge AI Outline Engine</div>
+            </div>
+            <div class="ai-interface-body">
+              <div class="ai-message user">
+                Generate a structured training outline for a 4-week SaaS backend deployment course.
+              </div>
+              <div class="ai-message assistant">
+                <strong>Outline Compiled:</strong> Here is your generated syllabus outline based on current industry frameworks:
+                <div class="course-outline-interactive">
+                  <div class="outline-node">
+                    <span>Week 1: High-Performance Architecture</span>
+                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+                  </div>
+                  <div class="outline-node">
+                    <span>Week 2: Database Partitioning & Cache</span>
+                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+                  </div>
+                  <div class="outline-node">
+                    <span>Week 3: Containerization & Kubernetes</span>
+                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+                  </div>
+                  <div class="outline-node">
+                    <span>Week 4: CDN Caching & Edge Deployments</span>
+                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ai-creator-content" style="text-align: left;">
+          <span class="premium-tag"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i> AI Generation</span>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; text-align: left;">AI-Powered Course Blueprint Creator</h2>
+          <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;">
+            EduForge features an advanced, localized context engine that reads modern technical specifications and constructs step-by-step modular outlines instantly.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="background-color: rgba(79, 70, 229, 0.1); padding: 0.75rem; border-radius: 10px; color: var(--primary);">
+                <i data-lucide="clock" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-size: 1.1rem;">Reduce Time-to-Market by 90%</h4>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Publish high-quality training paths in minutes rather than spending months structuring curricula.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="background-color: rgba(6, 182, 212, 0.1); padding: 0.75rem; border-radius: 10px; color: var(--secondary);">
+                <i data-lucide="sliders" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-size: 1.1rem;">Tailored for Any Audience</h4>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Specify target proficiency, pacing, code stack choices, and dynamic testing requirements easily.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 5: Learning Journey Timeline --- -->
+  <section class="section-premium-spacing" style="position: relative;">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 5rem;">
+        <span class="premium-tag"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Interactive Path</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">The EduForge Learning Journey</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">A structured, custom path designed to accelerate career adaptation and skill validation.</p>
+      </div>
+
+      <div class="roadmap-timeline-wrapper">
+        <div class="roadmap-line"></div>
+
+        <!-- Step 1 -->
+        <div class="roadmap-item">
+          <div class="roadmap-bubble">1</div>
+          <div class="roadmap-title-text">Pick A Curriculum Track</div>
+          <div class="roadmap-desc-text">Identify custom pathways in software engineering, UI/UX product design, or SaaS digital growth adjusted precisely to your experience level.</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="roadmap-item">
+          <div class="roadmap-bubble">2</div>
+          <div class="roadmap-title-text">Dynamic AI Skill Diagnostic</div>
+          <div class="roadmap-desc-text">Engage with localized assessments that map existing capabilities and dynamically construct learning modules for maximum efficiency.</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="roadmap-item">
+          <div class="roadmap-bubble">3</div>
+          <div class="roadmap-title-text">Collaborative Peer Projects</div>
+          <div class="roadmap-desc-text">Build software and products inside shared team workspaces, submit repositories for review, and critique classmate designs.</div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="roadmap-item">
+          <div class="roadmap-bubble">4</div>
+          <div class="roadmap-title-text">Employer-Verifiable Credentials</div>
+          <div class="roadmap-desc-text">Acquire cryptographically secure completion badges shareable directly on professional profiles and verifiable by tech recruiting teams.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 6: Popular Instructors Spotlight --- -->
+  <section class="section-premium-spacing" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 5rem;">
+        <span class="premium-tag"><i data-lucide="users" style="width: 14px; height: 14px;"></i> Industry Mentors</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Meet Our Leading Educators</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Study under designers, engineers, and product leaders with years of practical industry experience.</p>
+      </div>
+
+      <div class="instructor-spotlight-container">
+        <!-- Left Visual Spotlight -->
+        <div class="instructor-photo-spotlight">
+          <img id="spotlightPhoto" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+          <div class="instructor-spotlight-overlay">
+            <h3 id="spotlightName" style="font-size:1.6rem; font-weight:800; margin-bottom:0.25rem;">Dr. Sarah Jenkins</h3>
+            <p id="spotlightTitle" style="font-size:0.85rem; color:var(--secondary); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">Principal AI Researcher</p>
+            <p id="spotlightDesc" style="font-size:0.95rem; line-height:1.5; color:#cbd5e1; margin-bottom:1rem;">Ex-Google AI Lab Director, specializing in predictive modeling and deep learning architectures.</p>
+            <div class="instructor-social-links">
+              <a href="#"><i class="fa-brands fa-github"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Instructors Sidebar Selector List -->
+        <div class="instructor-list-sidebar">
+          <div class="instructor-small-capsule active" onclick="switchSpotlight('jenkins')">
+            <div class="instructor-capsule-img">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+            </div>
+            <div>
+              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Dr. Sarah Jenkins</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Principal AI Researcher & Ex-Google</p>
+            </div>
+          </div>
+
+          <div class="instructor-small-capsule" onclick="switchSpotlight('rostova')">
+            <div class="instructor-capsule-img">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Elena Rostova">
+            </div>
+            <div>
+              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Elena Rostova</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Interaction Design Lead & Ex-Spotify</p>
+            </div>
+          </div>
+
+          <div class="instructor-small-capsule" onclick="switchSpotlight('sterling')">
+            <div class="instructor-capsule-img">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Marcus Sterling">
+            </div>
+            <div>
+              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Marcus Sterling</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Cloud SaaS Architect & Founder</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 7: Testimonial Spotlight --- -->
+  <section class="section-premium-spacing" style="position: relative; overflow: hidden;">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 3rem;">
+        <span class="premium-tag"><i data-lucide="message-square" style="width: 14px; height: 14px;"></i> Alumni Corner</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Inspiring Student Transformations</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Discover how graduates launched their digital platforms, landed technical roles, and scaled communities.</p>
+      </div>
+
+      <div class="slider-outer" style="max-width: 900px; margin: 0 auto;">
+        <div class="slider-track-container" style="overflow: hidden;">
+          <div class="slider-track" id="testimonialTrack" style="display: flex; transition: transform 0.5s ease;">
+            
+            <!-- Story 1 -->
+            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
+              <div class="testimonial-quote-banner">
+                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
+                <p class="testimonial-quote-text">
+                  "The Python Deep Learning track was incredible. The mock interactive quizzes and community challenges pushed my skills to the point that I secured a software job within weeks of completing my certification."
+                </p>
+                <div class="testimonial-student-meta">
+                  <div class="student-large-avatar">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Aidan Chen">
+                  </div>
+                  <div style="text-align: left;">
+                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Aidan Chen</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Full Stack Engineer at Stripe</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Story 2 -->
+            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
+              <div class="testimonial-quote-banner">
+                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
+                <p class="testimonial-quote-text">
+                  "Dynamic AI outline engines and diagnostic tools pointed out my weak structural layout practices, which allowed me to focus my efforts. The design system curriculum is world-class."
+                </p>
+                <div class="testimonial-student-meta">
+                  <div class="student-large-avatar">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Sophia Lindqvist">
+                  </div>
+                  <div style="text-align: left;">
+                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Sophia Lindqvist</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">UX Consultant at IKEA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Story 3 -->
+            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
+              <div class="testimonial-quote-banner">
+                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
+                <p class="testimonial-quote-text">
+                  "EduForge provided me with the ultimate tools to package my curriculum. Revenue tracking tools and student control logs were extremely clean to configure."
+                </p>
+                <div class="testimonial-student-meta">
+                  <div class="student-large-avatar">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Dave Miller">
+                  </div>
+                  <div style="text-align: left;">
+                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Dave Miller</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Founder, SaaS Academy</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="slider-controls" style="margin-top: 2rem;">
+          <button class="slider-arrow" id="sliderPrev" aria-label="Previous Slide">
+            <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+          </button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-arrow" id="sliderNext" aria-label="Next Slide">
+            <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 8: Statistics Band --- -->
+  <section class="stats-band-wrapper">
+    <div class="container">
+      <div class="stats-band-grid">
+        <div class="stat-band-item">
+          <div class="stat-band-val" data-counter-target="15000" data-counter-suffix="+">0</div>
+          <div class="stat-band-lbl">Active Students</div>
+        </div>
+        <div class="stat-band-item">
+          <div class="stat-band-val" data-counter-target="250" data-counter-suffix="+">0</div>
+          <div class="stat-band-lbl">Expert Mentors</div>
+        </div>
+        <div class="stat-band-item">
+          <div class="stat-band-val" data-counter-target="98" data-counter-suffix="%">0</div>
+          <div class="stat-band-lbl">Graduation Rate</div>
+        </div>
+        <div class="stat-band-item">
+          <div class="stat-band-val" data-counter-target="1200000" data-counter-suffix="+">0</div>
+          <div class="stat-band-lbl">Hours Taught</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 9: Community Highlights (Split-Screen) --- -->
+  <section class="section-premium-spacing" style="position: relative; overflow: hidden;">
+    <div class="container">
+      <div class="showcase-split-grid" style="align-items: center;">
+        <div class="community-visual">
+          <div class="slack-window">
+            <div class="slack-sidebar">
+              <div class="slack-server-header">
+                EduForge Guild
+              </div>
+              <div class="slack-channels-list">
+                <div class="slack-channel active"><i data-lucide="hash" style="width:14px;height:14px;"></i> general</div>
+                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> ai-workshop</div>
+                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> design-critique</div>
+                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> SaaS-marketing</div>
+              </div>
+            </div>
+            <div class="slack-chat-area">
+              <div class="slack-chat-header">
+                <i data-lucide="hash" style="width:16px;height:16px;"></i> general
+              </div>
+              <div class="slack-messages-feed">
+                <div class="slack-msg">
+                  <div class="slack-msg-avatar" style="background:#4f46e5; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:0.8rem; font-weight:700;">AC</div>
+                  <div class="slack-msg-content">
+                    <div class="slack-msg-meta">
+                      <span class="slack-msg-user">Aidan Chen</span>
+                      <span class="slack-msg-time">5m ago</span>
+                    </div>
+                    <span class="slack-msg-text">Has anyone compiled the TensorFlow model output on AWS Lambda? Getting cache warnings.</span>
+                  </div>
+                </div>
+                <div class="slack-msg">
+                  <div class="slack-msg-avatar" style="background:#06b6d4; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:0.8rem; font-weight:700;">MS</div>
+                  <div class="slack-msg-content">
+                    <div class="slack-msg-meta">
+                      <span class="slack-msg-user">Marcus Sterling</span>
+                      <span class="slack-msg-time">3m ago</span>
+                    </div>
+                    <span class="slack-msg-text">Make sure to package the cache layer within the edge directory config! Checked it yesterday.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="slack-input-box">
+                <div class="slack-input-mock">Message #general</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="community-content" style="text-align: left;">
+          <span class="premium-tag"><i data-lucide="heart" style="width: 14px; height: 14px;"></i> Guild Network</span>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; text-align: left; color: var(--text-primary);">Collaborate Inside the EduForge Guild</h2>
+          <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 2rem;">
+            Join a thriving community of over 50,000 practitioners. Share code repositories, schedule live peer mockups, and receive direct critiques from professional leads.
+          </p>
+          <div style="display: flex; gap: 2rem; margin-bottom: 2.5rem; color: var(--text-secondary); font-size: 0.95rem;">
+            <div><strong style="color:var(--text-primary); font-size:1.2rem;">8.2K</strong><br>Online Now</div>
+            <div style="border-left:1px solid var(--border-color); padding-left:2rem;"><strong style="color:var(--text-primary); font-size:1.2rem;">120+</strong><br>Active Channels</div>
+            <div style="border-left:1px solid var(--border-color); padding-left:2rem;"><strong style="color:var(--text-primary); font-size:1.2rem;">500+</strong><br>Daily Submissions</div>
+          </div>
+          <a href="learner-dashboard.html" class="btn btn-primary">Join Discussion Forum <i data-lucide="message-square"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 10: CTA Section --- -->
+  <section class="section-premium-spacing" style="background-color: var(--bg-surface); position: relative; overflow: hidden;">
+    <div class="container" style="position: relative; z-index: 1;">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+        <span class="premium-tag" style="margin-left: auto; margin-right: auto;"><i data-lucide="zap" style="width: 14px; height: 14px;"></i> Get Started</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-primary);">Start Building Your Tech Legacy Today</h2>
+        <p style="font-size: 1.15rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Sign up for a free student profile, take your first curriculum diagnostic, and validate your career goals.
+        </p>
+        <div style="max-width: 500px; margin: 0 auto;">
+          <form style="display: flex; padding: 0.4rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" onsubmit="event.preventDefault(); alert('Success! Welcome aboard.');">
+            <input type="email" placeholder="Enter your email address" class="form-control" style="flex: 1; min-width: 150px; background: transparent; border: none; padding: 0.6rem 1rem; font-size: 0.95rem; color: var(--text-primary);" required>
+            <button class="btn btn-primary" type="submit" style="padding: 0.6rem 1.5rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; white-space: nowrap;">Join Free</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Footer Section --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home-1.html" class="logo footer-logo">
+            <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+          </a>
+          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
+          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html">Course Catalog</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="services.html">Platform Services</a></li>
+            <li><a href="success-stories.html">Success Stories</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources Blog</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
+          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Common Controller JS -->
+  <script src="assets/js/main.js"></script>
+  <!-- Instructor Spotlight Switcher -->
+  <script>
+    function switchSpotlight(educator) {
+      const data = {
+        jenkins: {
+          name: "Dr. Sarah Jenkins",
+          title: "Principal AI Researcher",
+          desc: "Ex-Google AI Lab Director, specializing in predictive modeling and deep learning architectures.",
+          photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop"
+        },
+        rostova: {
+          name: "Elena Rostova",
+          title: "Design Lead",
+          desc: "Ex-Spotify Designer, builder of global interaction models and scalable graphic libraries.",
+          photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"
+        },
+        sterling: {
+          name: "Marcus Sterling",
+          title: "SaaS Architect",
+          desc: "SaaS Developer with 15+ years of production experience in high-performance cloud backends.",
+          photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop"
+        }
+      };
+
+      const item = data[educator];
+      if (!item) return;
+
+      document.getElementById("spotlightPhoto").src = item.photo;
+      document.getElementById("spotlightName").textContent = item.name;
+      document.getElementById("spotlightTitle").textContent = item.title;
+      document.getElementById("spotlightDesc").textContent = item.desc;
+
+      // Toggle active class on list capsules
+      const capsules = document.querySelectorAll(".instructor-small-capsule");
+      capsules.forEach((capsule) => {
+        capsule.classList.remove("active");
+      });
+
+      // Find clicked capsule
+      event.currentTarget.classList.add("active");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Register - Join our technical cohort platform.">
+  <title>EduForge | Sign Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="min-height:100vh; display:block;">
+
+  <div class="auth-split">
+    
+    <!-- Left Banner -->
+    <div class="auth-banner">
+      <a href="home-1.html" class="logo" style="color:#ffffff;">
+        <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+      </a>
+      
+      <div>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-display);">Learn Communitarily. Scale Globally.</h1>
+        <p style="color: rgba(255,255,255,0.85); font-size: 1.05rem; line-height: 1.6;">"Pre-assessments helped skip the development setup files that I had already mastered, allowing me to focus directly on neural model configurations."</p>
+        <span style="font-weight:700; display:block; margin-top:0.75rem;">- Sophia Lindqvist, UX Consultant at IKEA</span>
+      </div>
+
+      <div style="font-size:0.85rem; color: rgba(255,255,255,0.7);">
+        &copy; 2026 EduForge Inc. Pixel perfect design layouts.
+      </div>
+    </div>
+
+    <!-- Right Box -->
+    <div class="auth-box">
+      <div style="width:100%; max-width:400px; text-align:center;">
+        
+        <h2 style="margin-bottom:0.5rem; font-family:var(--font-display);">Create Account</h2>
+        <p style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:2rem;">Start launching courses and tracking milestones.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Account registered successfully! Welcome.'); window.location.href='learner-dashboard.html';">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" placeholder="John Doe" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" placeholder="name@company.com" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" placeholder="Min. 8 characters" class="form-control" required>
+          </div>
+
+          <div style="display:flex; justify-content:flex-start; align-items:center; margin-bottom:1.5rem; font-size:0.85rem; text-align:left;">
+            <label style="display:flex; align-items:center; gap:0.5rem; color:var(--text-secondary);">
+              <input type="checkbox" required> I agree to the <a href="#" style="color:var(--primary); font-weight:600;">Terms & Conditions</a>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" type="submit">Start Learning Free</button>
+        </form>
+
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:2rem; margin-bottom:0;">
+          Already have an account? <a href="login.html" style="color:var(--primary); font-weight:600;">Log In</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

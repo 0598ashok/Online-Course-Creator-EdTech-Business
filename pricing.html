@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Pricing - Affordable subscription plans for learners and creators.">
+  <title>EduForge | Pricing Plans</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- --- Sticky Navbar --- -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i>
+        Edu<span>Forge</span>
+      </a>
+      
+      <!-- Nav Items -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="dropdown">
+            <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="home-1.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="cpu"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 1 (AI Platform)</div>
+                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                </div>
+              </a>
+              <a href="home-2.html" class="dropdown-item">
+                <div class="dropdown-icon secondary-light">
+                  <i data-lucide="users"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 2 (Creator Economy)</div>
+                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="admin-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon accent-light">
+                  <i data-lucide="shield"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Admin Dashboard</div>
+                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                </div>
+              </a>
+              <a href="learner-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Learner Dashboard</div>
+                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <!-- Mobile Specific Actions -->
+          <li class="nav-actions mobile-active" id="navActions">
+            <div class="mobile-actions-grid">
+              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
+              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle"><i data-lucide="moon"></i></button>
+            </div>
+            <div class="mobile-auth-grid">
+              <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
+              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
+        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <!-- Hamburger mobile toggle -->
+      <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Pricing Header -->
+  <section class="section-padding" style="background: radial-gradient(circle at 10% 20%, rgba(79,70,229,0.05) 0%, transparent 60%); text-align:center;">
+    <div class="container max-w-2xl">
+      <span class="badge badge-primary" style="margin-bottom:1rem;">MEMBERSHIP PLAN</span>
+      <h1>Transparent SaaS <span class="text-gradient">Pricing</span></h1>
+      <p style="margin-bottom:3rem;">Choose a package matching your budget constraints. Access cohort materials, certificates, and code sandboxes instantly.</p>
+      
+      <!-- Toggle switch -->
+      <div class="pricing-toggle-container">
+        <span>Billed Monthly</span>
+        <label class="pricing-switch">
+          <input type="checkbox" id="billingToggle" onchange="toggleBilling(this)">
+          <span class="slider-toggle"></span>
+        </label>
+        <span>Billed Annually <span class="badge badge-success" style="padding:0.1rem 0.4rem; font-size:0.65rem;">Save 35%</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="section-padding" style="padding-top:0;">
+    <div class="container">
+      <div class="card-grid">
+        
+        <!-- Starter Plan -->
+        <div class="card" style="padding:2.5rem 2rem;">
+          <h4 style="color:var(--text-muted);">Starter Track</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.5rem;">Explore courses and study dashboard configurations without fees.</p>
+          <div style="font-size:2.5rem; font-weight:800; color:var(--text-primary); margin-bottom:1.5rem;">$0</div>
+          
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem; font-size:0.9rem; color:var(--text-secondary);">
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Access 2 entry-level courses</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Simple discussion board posts</li>
+            <li><i data-lucide="x" style="width:16px;height:16px;vertical-align:middle;color:#ef4444;margin-right:0.5rem;"></i> Verifiable credentials</li>
+            <li><i data-lucide="x" style="width:16px;height:16px;vertical-align:middle;color:#ef4444;margin-right:0.5rem;"></i> Sandbox playgrounds</li>
+          </ul>
+
+          <a href="register.html" class="btn btn-secondary" style="width:100%; margin-top:auto;">Start Free</a>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="card" style="padding:2.5rem 2rem; border-color:var(--primary); position:relative; box-shadow:var(--shadow-lg);">
+          <span class="badge badge-primary" style="position:absolute; top:-10px; right:1.5rem; z-index:1;">BEST OPTION</span>
+          <h4 style="color:var(--primary);">Professional Tier</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.5rem;">Complete curriculum pathways, cryptographic credential outputs, and sandbox systems.</p>
+          <div style="margin-bottom:1.5rem;">
+            <span style="font-size:2.5rem; font-weight:800; color:var(--text-primary);" id="proPrice">$29</span>
+            <span style="color:var(--text-muted);" id="proPeriod">/ month</span>
+          </div>
+
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem; font-size:0.9rem; color:var(--text-secondary);">
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Unlimited course accesses</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Cryptographic credentials</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Sandbox code editors</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Discord guild channels access</li>
+          </ul>
+
+          <a href="learner-dashboard.html" class="btn btn-primary" style="width:100%; margin-top:auto;">Choose Pro Plan</a>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="card" style="padding:2.5rem 2rem;">
+          <h4 style="color:var(--secondary);">Enterprise SaaS</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.5rem;">SSO configuration logs, dynamic department analytics, and customized branding domains.</p>
+          <div style="font-size:2.5rem; font-weight:800; color:var(--text-primary); margin-bottom:1.5rem;">Custom</div>
+
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem; font-size:0.9rem; color:var(--text-secondary);">
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Custom domain setup</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Multi-tenant manager dashboards</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> Dedicated corporate coaches</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;vertical-align:middle;color:#10b981;margin-right:0.5rem;"></i> SLA uptime logs</li>
+          </ul>
+
+          <a href="contact.html" class="btn btn-secondary" style="width:100%; margin-top:auto;">Contact Enterprise sales</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Toggle Billing Script -->
+  <script>
+    function toggleBilling(cb) {
+      const proPrice = document.getElementById("proPrice");
+      const proPeriod = document.getElementById("proPeriod");
+
+      if (cb.checked) {
+        // Yearly
+        proPrice.textContent = "$19";
+        proPeriod.textContent = " / month (billed annually)";
+      } else {
+        // Monthly
+        proPrice.textContent = "$29";
+        proPeriod.textContent = " / month";
+      }
+    }
+  </script>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home-1.html" class="logo footer-logo">
+            <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+          </a>
+          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
+          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html">Course Catalog</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="services.html">Platform Services</a></li>
+            <li><a href="success-stories.html">Success Stories</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources Blog</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
+          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

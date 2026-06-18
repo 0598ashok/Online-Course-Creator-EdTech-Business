@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Creator Economy - Scale your digital knowledge.">
+  <title>EduForge | Creator Economy Design (Home 2)</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- --- Sticky Navbar --- -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i>
+        Edu<span>Forge</span>
+      </a>
+      
+      <!-- Nav Items -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="dropdown">
+            <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="home-1.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="cpu"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 1 (AI Platform)</div>
+                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                </div>
+              </a>
+              <a href="home-2.html" class="dropdown-item">
+                <div class="dropdown-icon secondary-light">
+                  <i data-lucide="users"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 2 (Creator Economy)</div>
+                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="admin-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon accent-light">
+                  <i data-lucide="shield"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Admin Dashboard</div>
+                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                </div>
+              </a>
+              <a href="learner-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Learner Dashboard</div>
+                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <!-- Mobile Specific Actions -->
+          <li class="nav-actions mobile-active" id="navActions">
+            <div class="mobile-actions-grid">
+              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
+              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle"><i data-lucide="moon"></i></button>
+            </div>
+            <div class="mobile-auth-grid">
+              <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
+              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
+        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <!-- Hamburger mobile toggle -->
+      <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- Section 1: Hero Section (Creator Spotlight) --- -->
+  <section class="section-padding" style="background: radial-gradient(circle at 50% 50%, rgba(6,182,212,0.05) 0%, transparent 80%);">
+    <div class="container" style="text-align: center; max-w-2xl;">
+      <span class="badge badge-secondary" style="margin-bottom:1.5rem;">CREATOR ECONOMY</span>
+      <h1 style="font-size:clamp(2.2rem, 6vw, 3.8rem);">Turn Your Expertise Into A <span class="text-gradient">Lucrative</span> Academy</h1>
+      <p>The ultimate infrastructure for developers, designers, and educators to monetize lessons, host global certificates, and control recurring pricing plans under a personal brand.</p>
+      
+      <!-- Interactive Creator Finder Search -->
+      <div class="glass" style="padding:0.75rem; border-radius:var(--radius-md); display:flex; gap:0.5rem; margin: 0.5rem auto 3rem; max-width:600px; flex-wrap:wrap;">
+        <input type="text" placeholder="Search creators or topics (e.g. React)..." class="form-control" style="flex:1; border:none; background:transparent;" id="heroSearchInput">
+        <button class="btn btn-primary" onclick="alert('Searching for: ' + document.getElementById('heroSearchInput').value)">Search</button>
+      </div>
+
+      <!-- Video Preview Mockup Frame -->
+      <div style="position:relative; max-width:800px; margin: 0 auto; border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-xl); border:1px solid var(--border-color);">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" style="width:100%; aspect-ratio:16/9; object-fit:cover;" alt="Creator Preview Trailer">
+        <div style="position:absolute; inset:0; background:rgba(15,23,42,0.4); display:flex; align-items:center; justify-content:center;">
+          <button class="btn btn-primary" style="width:70px; height:70px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lg);" onclick="alert('Launching Creator Trailer Video...')">
+            <i data-lucide="play" style="width:30px; height:30px; fill:#ffffff; margin-left:4px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 2: Trending Courses --- -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span class="badge badge-accent" style="margin-bottom:0.75rem;">CURRENT TRENDS</span>
+          <h2>Trending Course Libraries</h2>
+        </div>
+        <a href="courses.html" class="btn btn-outline btn-sm">View All Courses <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-img">
+            <span class="badge badge-success card-tag">Popular</span>
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=600&auto=format&fit=crop" alt="React & Next.js">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 30 Hours</span>
+              <span><i data-lucide="users" style="width:14px;height:14px;display:inline;"></i> 4,500 Students</span>
+            </div>
+            <h3 class="card-title"><a href="course-details.html">Next.js 14 Web Performance & Architecture</a></h3>
+            <p class="card-desc">Implement Server Components, optimize routing, build streaming pipelines, and deploy with Vercel.</p>
+          </div>
+          <div class="card-footer">
+            <span>By <strong>Devin Cole</strong></span>
+            <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$99</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-img">
+            <span class="badge badge-primary card-tag">Trending</span>
+            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600&auto=format&fit=crop" alt="Branding Systems">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 18 Hours</span>
+              <span><i data-lucide="users" style="width:14px;height:14px;display:inline;"></i> 2,800 Students</span>
+            </div>
+            <h3 class="card-title"><a href="course-details.html">Visual System Identity & Brand Manuals</a></h3>
+            <p class="card-desc">Construct core values palettes, typographic scales, layout components, and comprehensive design guides.</p>
+          </div>
+          <div class="card-footer">
+            <span>By <strong>Elena Rostova</strong></span>
+            <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$79</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-img">
+            <span class="badge badge-accent card-tag">New</span>
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop" alt="Indie Hacking">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 22 Hours</span>
+              <span><i data-lucide="users" style="width:14px;height:14px;display:inline;"></i> 1,900 Students</span>
+            </div>
+            <h3 class="card-title"><a href="course-details.html">Indie Hacking: Build & Launch SaaS Alone</a></h3>
+            <p class="card-desc">From raw idea to validation, database infrastructure, recurring Stripe hooks, and initial customer logs.</p>
+          </div>
+          <div class="card-footer">
+            <span>By <strong>Marcus Sterling</strong></span>
+            <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$129</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 3: Featured Learning Paths --- -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">ROADMAPS</span>
+        <h2>Structured Learning Paths</h2>
+        <p>Follow pre-arranged blueprints guiding you from early basics directly to enterprise-ready status.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card" style="padding:2rem;">
+          <h4 style="color:var(--primary); margin-bottom:0.5rem;">Front-End Engineer Track</h4>
+          <p style="font-size:0.9rem; margin-bottom:1.5rem;">HTML/CSS essentials, JavaScript Core, React ecosystem, and Webpack/Vite deployment.</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <span><i data-lucide="book"></i> 5 Courses</span>
+            <span><i data-lucide="clock"></i> 110 Hours</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:2rem;">
+          <h4 style="color:var(--secondary); margin-bottom:0.5rem;">SaaS Architect Track</h4>
+          <p style="font-size:0.9rem; margin-bottom:1.5rem;">API engineering, microservices, databases, authentication, serverless systems, and stripe integration.</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <span><i data-lucide="book"></i> 4 Courses</span>
+            <span><i data-lucide="clock"></i> 95 Hours</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:2rem;">
+          <h4 style="color:var(--accent); margin-bottom:0.5rem;">Product & Growth Track</h4>
+          <p style="font-size:0.9rem; margin-bottom:1.5rem;">Product scoping, metric frameworks, user testing, acquisition loops, and pricing structures.</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <span><i data-lucide="book"></i> 3 Courses</span>
+            <span><i data-lucide="clock"></i> 70 Hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 4: Top Instructors --- -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-accent" style="margin-bottom:1rem;">THE TEACHERS</span>
+        <h2>Top Content Creators</h2>
+        <p>Learn directly from influencers with verified professional project backgrounds.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Instructor 1 -->
+        <div class="card" style="padding:2rem; text-align:center;">
+          <div style="width:90px; height:90px; border-radius:50%; margin:0 auto 1.5rem; overflow:hidden; border:2px solid var(--primary);">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Elena Rostova">
+          </div>
+          <h4>Elena Rostova</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">UX Architect & Writer</p>
+          <div style="display:flex; justify-content:space-around; font-size:0.85rem; border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <div><strong>12K</strong> Followers</div>
+            <div><strong>4.9</strong> Rating</div>
+          </div>
+        </div>
+
+        <!-- Instructor 2 -->
+        <div class="card" style="padding:2rem; text-align:center;">
+          <div style="width:90px; height:90px; border-radius:50%; margin:0 auto 1.5rem; overflow:hidden; border:2px solid var(--primary);">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Marcus Sterling">
+          </div>
+          <h4>Marcus Sterling</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Founder, SaaS Labs</p>
+          <div style="display:flex; justify-content:space-around; font-size:0.85rem; border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <div><strong>25K</strong> Followers</div>
+            <div><strong>4.8</strong> Rating</div>
+          </div>
+        </div>
+
+        <!-- Instructor 3 -->
+        <div class="card" style="padding:2rem; text-align:center;">
+          <div style="width:90px; height:90px; border-radius:50%; margin:0 auto 1.5rem; overflow:hidden; border:2px solid var(--primary);">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Devin Cole">
+          </div>
+          <h4>Devin Cole</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">JavaScript Educator</p>
+          <div style="display:flex; justify-content:space-around; font-size:0.85rem; border-top:1px solid var(--border-color); padding-top:1rem; margin-top:auto;">
+            <div><strong>45K</strong> Followers</div>
+            <div><strong>4.9</strong> Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 5: Interactive Learning Features (Tabbed Showcase) --- -->
+  <script>
+    function switchFeatureTab(tabName, event) {
+      // Remove active from links
+      const links = document.querySelectorAll(".feature-tab-link");
+      links.forEach(l => l.classList.remove("active-tab"));
+      event.currentTarget.classList.add("active-tab");
+
+      // Hide panels
+      const panels = document.querySelectorAll(".feature-panel");
+      panels.forEach(p => p.style.display = "none");
+
+      // Show target panel
+      document.getElementById("feature-" + tabName).style.display = "grid";
+    }
+  </script>
+  <style>
+    .feature-tab-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+    }
+    .feature-tab-link.active-tab {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+  </style>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:3rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">BUILT TO LEARN</span>
+        <h2>High-Engagement Learning Features</h2>
+        <p>Interactive tools designed to maximize learner retention and active skill exercises.</p>
+      </div>
+
+      <!-- Feature Tabs Links -->
+      <div style="display:flex; justify-content:center; gap:1rem; margin-bottom:3rem; flex-wrap:wrap;">
+        <button class="feature-tab-link active-tab" onclick="switchFeatureTab('qa', event)">Live Q&A Forum</button>
+        <button class="feature-tab-link" onclick="switchFeatureTab('sandbox', event)">Sandbox Playground</button>
+        <button class="feature-tab-link" onclick="switchFeatureTab('cohort', event)">Cohort Coding</button>
+      </div>
+
+      <!-- Feature Panels -->
+      <!-- Panel 1 -->
+      <div class="feature-panel card" id="feature-qa" style="display:grid; grid-template-columns: 1.2fr 1fr; gap:3rem; padding:3rem; align-items:center;">
+        <div>
+          <h3>Resolve Doubts Instantly via Q&A Channels</h3>
+          <p>Each video lesson features a dedicated live comments board where peers and certified instructors provide help, write out code syntax adjustments, and exchange external references.</p>
+          <a href="learner-dashboard.html" class="btn btn-primary">Try Discussion Board</a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Live QA Session">
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="feature-panel card" id="feature-sandbox" style="display:none; grid-template-columns: 1.2fr 1fr; gap:3rem; padding:3rem; align-items:center;">
+        <div>
+          <h3>Practice Coding Directly In the Sandbox</h3>
+          <p>No local software installer setups required. Compile HTML/CSS layouts, execute Python files, and preview UI structures directly inside the learner portal browser tabs.</p>
+          <a href="learner-dashboard.html" class="btn btn-primary">Open Code Sandbox</a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=500&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Code Sandbox">
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="feature-panel card" id="feature-cohort" style="display:none; grid-template-columns: 1.2fr 1fr; gap:3rem; padding:3rem; align-items:center;">
+        <div>
+          <h3>Compete in Live Cohort Bracket Events</h3>
+          <p>Participate in peer design and coding sprints. Earn achievements, update your profile streak counter, and share project results with guild members.</p>
+          <a href="register.html" class="btn btn-primary">Enroll in Next Cohort</a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=500&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Cohort Coding Session">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 6: Skill Roadmaps --- -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-accent" style="margin-bottom:1rem;">SKILL MAPS</span>
+        <h2>Visual Learning Milestones</h2>
+        <p>A graphical representation of skill levels required for high-paying SaaS careers.</p>
+      </div>
+
+      <div class="card" style="padding: 3rem; overflow-x: auto;">
+        <div style="min-width: 800px; display:flex; align-items:center; justify-content:space-between; position:relative;">
+          <!-- Node 1 -->
+          <div style="text-align:center; flex:1; position:relative; z-index:1;">
+            <div style="width:50px; height:50px; border-radius:50%; background-color:var(--primary); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-weight:700;">1</div>
+            <h5>HTML & Styling</h5>
+            <span style="font-size:0.8rem; color:var(--text-muted);">2 Weeks</span>
+          </div>
+
+          <!-- Connector Line -->
+          <div style="height:3px; background-color:var(--border-color); flex:1; margin-top:-3rem;"></div>
+
+          <!-- Node 2 -->
+          <div style="text-align:center; flex:1; position:relative; z-index:1;">
+            <div style="width:50px; height:50px; border-radius:50%; background-color:var(--primary); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-weight:700;">2</div>
+            <h5>Logical Scripting</h5>
+            <span style="font-size:0.8rem; color:var(--text-muted);">3 Weeks</span>
+          </div>
+
+          <!-- Connector Line -->
+          <div style="height:3px; background-color:var(--border-color); flex:1; margin-top:-3rem;"></div>
+
+          <!-- Node 3 -->
+          <div style="text-align:center; flex:1; position:relative; z-index:1;">
+            <div style="width:50px; height:50px; border-radius:50%; background-color:var(--primary); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-weight:700;">3</div>
+            <h5>Framework Architectures</h5>
+            <span style="font-size:0.8rem; color:var(--text-muted);">4 Weeks</span>
+          </div>
+
+          <!-- Connector Line -->
+          <div style="height:3px; background-color:var(--border-color); flex:1; margin-top:-3rem;"></div>
+
+          <!-- Node 4 -->
+          <div style="text-align:center; flex:1; position:relative; z-index:1;">
+            <div style="width:50px; height:50px; border-radius:50%; background-color:var(--secondary); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-weight:700;">4</div>
+            <h5>Stripe / Cloud Ops</h5>
+            <span style="font-size:0.8rem; color:var(--text-muted);">3 Weeks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 7: Student Reviews (Masonry Grid) --- -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">STUDENT PULSE</span>
+        <h2>What Our Learners Are Saying</h2>
+        <p>Unfiltered testimonials and project logs posted directly from student workspaces.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card" style="padding:1.5rem;">
+          <p style="font-style:italic; font-size:0.95rem; margin-bottom:1.5rem;">"The cohort coding sprints were incredibly helpful. Designing visual manuals with Elena helped me establish a portfolio that attracted my current agency role."</p>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:40px; height:40px; border-radius:50%; background-color:#eaeaea;"></div>
+            <div>
+              <h5 style="margin:0; font-size:0.95rem;">Lana Vance</h5>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Graphic Lead</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:1.5rem;">
+          <p style="font-style:italic; font-size:0.95rem; margin-bottom:1.5rem;">"Indie hacking materials are very rare. The API setup structure and database templates here saved me months of startup research. Strongly recommended!"</p>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:40px; height:40px; border-radius:50%; background-color:#eaeaea;"></div>
+            <div>
+              <h5 style="margin:0; font-size:0.95rem;">Toby Larson</h5>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Indie Founder</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:1.5rem;">
+          <p style="font-style:italic; font-size:0.95rem; margin-bottom:1.5rem;">"I took the Next.js 14 performance layout course. The routing and cache settings exercises were direct and instantly solved our team's rendering lag."</p>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:40px; height:40px; border-radius:50%; background-color:#eaeaea;"></div>
+            <div>
+              <h5 style="margin:0; font-size:0.95rem;">Omar Al-Fayed</h5>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Principal Engineer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 8: Course Showcase --- -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container" style="display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items:center;">
+      <div>
+        <span class="badge badge-secondary" style="margin-bottom:1rem;">COURSE SPOTLIGHT</span>
+        <h2>Next.js 14 Performance & Architecture Deep-Dive</h2>
+        <p>A masterclass designed for senior engineers. Analyze React Server Components, client boundaries, static generation bypass, Vercel edge caching architectures, and server mutations logs.</p>
+        <div style="display:flex; gap:2rem; margin-bottom:2rem;">
+          <div>
+            <div style="font-weight:800; font-size:1.5rem; color:var(--primary);">32</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Video Lessons</div>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:1.5rem; color:var(--primary);">14</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Interactive Quizzes</div>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:1.5rem; color:var(--primary);">9.8K</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Students Enrolled</div>
+          </div>
+        </div>
+        <a href="course-details.html" class="btn btn-primary">Check Course Details</a>
+      </div>
+      <div style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-xl); border:1px solid var(--border-color);" alt="NextJS Visual Studio Code">
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 9: FAQ Preview (Accordion List) --- -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">YOUR QUESTIONS</span>
+        <h2>Frequently Asked Inquiries</h2>
+        <p>Quick explanations about curriculum access, team certifications, pricing systems, and digital certificates.</p>
+      </div>
+
+      <!-- FAQ Accordions -->
+      <script>
+        function toggleFAQ(element) {
+          const faqItem = element.closest('.faq-item');
+          const content = faqItem.querySelector('.faq-content');
+          
+          if (faqItem.classList.contains('active')) {
+            faqItem.classList.remove('active');
+            content.style.maxHeight = '0';
+          } else {
+            // Close other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+              item.classList.remove('active');
+              item.querySelector('.faq-content').style.maxHeight = '0';
+            });
+            
+            faqItem.classList.add('active');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        }
+      </script>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFAQ(this)">
+            Do the course programs support monthly/yearly subscriptions?
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            Yes! Learners can choose between individual course checkouts or complete site access through monthly/yearly pricing memberships. You can manage subscriptions directly inside the settings page.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFAQ(this)">
+            Are my digital graduation credentials secure and shareable?
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            Every certificate issued is cryptographically unique and links to a verified URL hosted on our SaaS server log, allowing prospective employers to validate graduation scores instantly.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFAQ(this)">
+            Can I build and monetize courses under a personalized brand domain?
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            Absolutely. The Admin Panel allows instructors to map custom domains, edit email logo profiles, customize checkout currencies, and control coupon codes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Section 10: CTA Section --- -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="card glass text-center" style="padding: 5rem 2rem; border-radius: var(--radius-lg); max-width:800px; margin: 0 auto;">
+        <h2>Ready To Deploy Your Knowledge?</h2>
+        <p class="max-w-2xl">Create your instructor profile, upload your curriculum assets, set your subscription pricing tier, and publish to students globally.</p>
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+          <a href="register.html" class="btn btn-primary">Start Teaching Today</a>
+          <a href="pricing.html" class="btn btn-secondary">Learn Pricing Models</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Footer Section --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home-1.html" class="logo footer-logo">
+            <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+          </a>
+          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
+          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html">Course Catalog</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="services.html">Platform Services</a></li>
+            <li><a href="success-stories.html">Success Stories</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources Blog</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
+          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Common Controller JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

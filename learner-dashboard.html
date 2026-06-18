@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Learner Workspace - Continue studying your courses.">
+  <title>EduForge | Learner Dashboard</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  
+  <style>
+    /* Learner specific styling elements */
+    .learner-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .progress-bar-outer {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-color);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-normal);
+    }
+    
+    /* Playlists layout */
+    .video-player-container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 992px) {
+      .video-player-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .lessons-playlist {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+    .lesson-item {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .lesson-item:hover, .lesson-item.active {
+      background-color: var(--bg-surface);
+      color: var(--primary);
+    }
+    .lesson-number {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .wishlist-toggle-btn {
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+    .wishlist-toggle-btn:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body id="learnerDashboardLayout">
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-link active" data-tab="ldashboard">
+            <i data-lucide="layout-dashboard"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lmycourses">
+            <i data-lucide="book-marked"></i> My Courses
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lcontinue">
+            <i data-lucide="play-circle"></i> Continue Learning
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lprogress">
+            <i data-lucide="line-chart"></i> Progress Tracking
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lquizzes">
+            <i data-lucide="help-circle"></i> Quizzes
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lcertificates">
+            <i data-lucide="award"></i> Certificates
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lforum">
+            <i data-lucide="message-square"></i> Discussion Forum
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lwishlist">
+            <i data-lucide="heart"></i> Wishlist
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lnotifications">
+            <i data-lucide="bell"></i> Notifications
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="lsettings">
+            <i data-lucide="settings"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="home-1.html" class="sidebar-link" style="color:var(--accent);">
+          <i data-lucide="log-out"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Top Navbar -->
+      <div class="top-navbar">
+        <h3 style="margin:0;">Student Workspace</h3>
+        <div style="display:flex; align-items:center; gap:1.5rem;">
+          
+          <!-- Toggles -->
+          <button class="toggle-btn" id="rtlToggle"><span>RTL</span></button>
+          <button class="toggle-btn" id="darkModeToggle"><i data-lucide="moon"></i></button>
+
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:36px; height:36px; border-radius:50%; background-color:#10b981; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700;">JD</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Jane Doe</div>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Learner Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 1: Dashboard (Overview active) -->
+      <div class="tab-pane active" id="ldashboard">
+        <div class="learner-stats-grid">
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Courses Enrolled</div>
+            <div style="font-size:2.2rem; font-weight:800; color:var(--primary); margin-top:0.25rem;">2</div>
+          </div>
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Learning Streak</div>
+            <div style="font-size:2.2rem; font-weight:800; color:var(--primary); margin-top:0.25rem;">8 Days <i class="fa-solid fa-fire" style="color:var(--accent); font-size:1.5rem;"></i></div>
+          </div>
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Certificates Earned</div>
+            <div style="font-size:2.2rem; font-weight:800; color:var(--primary); margin-top:0.25rem;">1</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:1.25rem;">Recently Visited</h3>
+        <div class="card" style="display:flex; flex-direction:row; flex-wrap:wrap; padding:1.5rem; gap:1.5rem; align-items:center; max-width:800px;">
+          <div style="width:120px; aspect-ratio:16/9; overflow:hidden; border-radius:6px; background-color:var(--primary);">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=150&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Python Cover">
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <h4 style="margin-bottom:0.25rem;">Python Deep Learning Masterclass</h4>
+            <div style="font-size:0.85rem; color:var(--text-secondary);">Current: Section 2 - Convolutional Layers</div>
+            <div class="progress-bar-outer" style="max-width:300px;">
+              <div class="progress-bar-inner" style="width:65%;"></div>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-sm" onclick="document.querySelector('[data-tab=lcontinue]').click()">Resume Study</a>
+        </div>
+      </div>
+
+      <!-- Pane 2: My Courses -->
+      <div class="tab-pane" id="lmycourses">
+        <h3 style="margin-bottom:1.5rem;">Purchased Curriculums</h3>
+        <div class="card-grid">
+          
+          <div class="card">
+            <div class="card-img">
+              <span class="badge badge-primary card-tag">Development</span>
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=400&auto=format&fit=crop" alt="Python">
+            </div>
+            <div class="card-body">
+              <h4 class="card-title">Python Deep Learning & AI Algorithms Masterclass</h4>
+              <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem;">Overall progress: 65%</div>
+              <div class="progress-bar-outer" style="margin-bottom:1.5rem;">
+                <div class="progress-bar-inner" style="width:65%;"></div>
+              </div>
+              <a class="btn btn-secondary btn-sm" style="width:100%; margin-top:auto;" onclick="document.querySelector('[data-tab=lcontinue]').click()">Open Lessons</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-img">
+              <span class="badge badge-secondary card-tag">Design</span>
+              <img src="https://images.unsplash.com/photo-1561070791-26c113006238?q=80&w=400&auto=format&fit=crop" alt="UX">
+            </div>
+            <div class="card-body">
+              <h4 class="card-title">Enterprise Product UX/UI Masterclass</h4>
+              <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem;">Overall progress: 100%</div>
+              <div class="progress-bar-outer" style="margin-bottom:1.5rem;">
+                <div class="progress-bar-inner" style="width:100%; background-color:#10b981;"></div>
+              </div>
+              <a class="btn btn-secondary btn-sm" style="width:100%; margin-top:auto;" onclick="alert('Course already finished! Certificates are downloadable.')">Review Syllabus</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Pane 3: Continue Learning (Video Player Panel) -->
+      <div class="tab-pane" id="lcontinue">
+        <h3 id="activeLessonTitle">1. Introductory Overview & Workspace Setup</h3>
+        <span style="font-size:0.85rem; color:var(--text-muted);" id="activeLessonIndex">Lesson 1 of 3</span>
+        
+        <div class="video-player-container">
+          <!-- Video Frame -->
+          <div>
+            <div style="position:relative; width:100%; aspect-ratio:16/9; background-color:#000000; border-radius:10px; overflow:hidden;">
+              <!-- Simulated Video Player Frame -->
+              <iframe id="activeVideoPlayer" src="https://www.youtube.com/embed/dQw4w9WgXcQ" style="width:100%; height:100%; border:0;" allowfullscreen></iframe>
+            </div>
+
+            <!-- Discussion & Notes Tabs -->
+            <div class="card" style="margin-top:2rem; padding:1.5rem;">
+              <h4 style="margin-bottom:1rem;">Lesson Discussion Forum</h4>
+              <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem;">
+                <input type="text" id="forumPostInput" placeholder="Ask a question about this lesson..." class="form-control" style="padding:0.4rem 0.8rem; font-size:0.9rem;">
+                <button class="btn btn-primary btn-sm" id="forumSubmitBtn">Post</button>
+              </div>
+              
+              <!-- Messages logs -->
+              <div id="forumPostsContainer" style="display:flex; flex-direction:column; gap:1rem;">
+                <div class="card" style="padding:1.25rem;">
+                  <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                    <div style="width:36px; height:36px; border-radius:50%; background-color:var(--primary); display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700;">JD</div>
+                    <div>
+                      <div style="font-weight:600; font-size:0.9rem;">Aidan Chen</div>
+                      <div style="font-size:0.75rem; color:var(--text-muted);">2 hours ago</div>
+                    </div>
+                  </div>
+                  <p style="margin:0; font-size:0.95rem;">"What variables are optimal for caching revalidation indexes in server components?"</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Playlist Sidebar -->
+          <div class="lessons-playlist">
+            <div style="padding:1rem; border-bottom:1px solid var(--border-color); font-weight:600;">Course Outline</div>
+            
+            <div class="lesson-item active" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+              <span class="lesson-number">1</span>
+              <span class="lesson-title-text">Introductory Overview & Setup</span>
+            </div>
+
+            <div class="lesson-item" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+              <span class="lesson-number">2</span>
+              <span class="lesson-title-text">NumPy Arrays & Vectors</span>
+            </div>
+
+            <div class="lesson-item" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+              <span class="lesson-number">3</span>
+              <span class="lesson-title-text">File Parsing Algorithms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 4: Progress Tracking -->
+      <div class="tab-pane" id="lprogress">
+        <h3>Syllabus Milestones Log</h3>
+        <p>A horizontal map indicating completed chapters and assessments.</p>
+        
+        <div class="card" style="padding:2.5rem; margin-top:2rem;">
+          <div style="display:flex; align-items:center; justify-content:space-between; position:relative; min-width:600px;">
+            <div style="text-align:center; flex:1; position:relative; z-index:1;">
+              <div style="width:40px; height:40px; border-radius:50%; background-color:#10b981; color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 0.75rem;"><i data-lucide="check" style="width:16px;height:16px;"></i></div>
+              <span style="font-size:0.85rem; font-weight:600;">Chapter 1: Environment</span>
+            </div>
+            <div style="height:3px; background-color:#10b981; flex:1; margin-top:-2.5rem;"></div>
+            
+            <div style="text-align:center; flex:1; position:relative; z-index:1;">
+              <div style="width:40px; height:40px; border-radius:50%; background-color:#10b981; color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 0.75rem;"><i data-lucide="check" style="width:16px;height:16px;"></i></div>
+              <span style="font-size:0.85rem; font-weight:600;">Chapter 2: Variables</span>
+            </div>
+            <div style="height:3px; background-color:var(--border-color); flex:1; margin-top:-2.5rem;"></div>
+
+            <div style="text-align:center; flex:1; position:relative; z-index:1;">
+              <div style="width:40px; height:40px; border-radius:50%; background-color:var(--primary); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 0.75rem; font-weight:700;">3</div>
+              <span style="font-size:0.85rem; font-weight:600;">Assessment Test</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 5: Quizzes (Interactive Quiz Game Deck) -->
+      <div class="tab-pane" id="lquizzes">
+        <h3>Topic Diagnostic Brackets</h3>
+        <p>Complete quizzes to unlock verified digital certificates.</p>
+
+        <!-- Preparation View -->
+        <div class="card" id="quizPrep" style="max-width:600px; padding:2.5rem; margin-top:1.5rem; text-align:center;">
+          <h4 style="margin-bottom:0.75rem;">Interactive Assessment Engine</h4>
+          <p style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:2rem;">This quiz contains 3 questions testing CSS variables, grid, and layout logic. Time limit: 45 seconds.</p>
+          <button class="btn btn-primary" id="quizStartBtn">Start Diagnostic Quiz</button>
+        </div>
+
+        <!-- Dynamic Game Panel -->
+        <div class="card" id="quizCard" style="display:none; max-width:600px; padding:2.5rem; margin-top:1.5rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            <span id="quizTimer">Time Remaining: 45s</span>
+            <span>Question Tracker</span>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="progress-bar-outer" style="height:6px; margin-bottom:1.5rem;">
+            <div class="progress-bar-inner" id="quizProgress" style="width:0%;"></div>
+          </div>
+
+          <h4 id="quizQuestion" style="margin-bottom:1.5rem;">Question Content Placeholder</h4>
+          
+          <div style="display:flex; flex-direction:column; gap:0.75rem;" id="quizOptions">
+            <!-- Choice buttons will map here -->
+          </div>
+        </div>
+
+        <!-- Score Screen -->
+        <div class="card text-center" id="quizScoreBox" style="display:none; max-width:600px; padding:2.5rem; margin-top:1.5rem;">
+          <div style="background-color:rgba(16,185,129,0.1); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#10b981; margin:0 auto 1rem;">
+            <i data-lucide="award" style="width:30px;height:30px;"></i>
+          </div>
+          <h4 style="margin-bottom:0.5rem;">Quiz Finished!</h4>
+          <p id="quizFinalScore" style="color:var(--text-secondary); margin-bottom:2rem;">Your score...</p>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('quizStartBtn').click()">Retake Test</button>
+        </div>
+
+      </div>
+
+      <!-- Pane 6: Certificates -->
+      <div class="tab-pane" id="lcertificates">
+        <h3>Graduation Credentials</h3>
+        <p>Download cryptographic certificates verifiable by global HR departments.</p>
+        
+        <div class="card" style="max-width:500px; padding:2rem; margin-top:1.5rem; text-align:center; border:2px solid var(--border-color);">
+          <div style="color:var(--primary); font-size:2.5rem; margin-bottom:1rem;"><i data-lucide="award"></i></div>
+          <h4>Enterprise Product UX Masterclass</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.5rem;">Graduated: May 22, 2026 &bull; Verification Hash: #ED-098A</p>
+          <button class="btn btn-primary btn-sm" id="certDownloadBtn">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Pane 7: Discussion Forum -->
+      <div class="tab-pane" id="lforum">
+        <h3>Community Discussions Guild</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; margin-top:1.5rem;">
+          <div class="card" style="padding:1.5rem;">
+            <h4 style="margin-bottom:1rem;">Active Channels</h4>
+            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.95rem; color:var(--text-secondary);">
+              <li><a href="#" style="color:var(--primary); font-weight:600;"><i data-lucide="hash" style="width:16px;height:16px;vertical-align:middle;"></i> general-lobby</a></li>
+              <li><a href="#"><i data-lucide="hash" style="width:16px;height:16px;vertical-align:middle;"></i> software-dev</a></li>
+              <li><a href="#"><i data-lucide="hash" style="width:16px;height:16px;vertical-align:middle;"></i> design-systems</a></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <h4 style="margin-bottom:1rem;">Streaks & Achievements</h4>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <i data-lucide="flame" style="color:var(--accent); width:28px;height:28px;"></i>
+              <div>
+                <strong>8 Days Learning Streak!</strong>
+                <span style="font-size:0.75rem; color:var(--text-secondary); display:block;">Keep study files open to scale index metrics.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 8: Wishlist -->
+      <div class="tab-pane" id="lwishlist">
+        <h3>Wishlist & Saved Items</h3>
+        <p>Track technical tracks you plan to check out in the future.</p>
+        
+        <div class="card-grid" style="margin-top:1.5rem;">
+          <div class="card">
+            <div class="card-img">
+              <span class="badge badge-accent card-tag">SaaS Ops</span>
+              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=300&auto=format&fit=crop" alt="Indie Hacker">
+            </div>
+            <div class="card-body">
+              <h4 class="card-title">Indie Hacking: Build & Launch SaaS Alone</h4>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
+                <span style="font-weight:800; color:var(--primary);">$129</span>
+                <span class="wishlist-toggle-btn" style="color:var(--accent);"><i data-lucide="heart" style="width:18px;height:18px;"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 9: Notifications -->
+      <div class="tab-pane" id="lnotifications">
+        <h3>Notifications Logs</h3>
+        
+        <div class="card" style="padding:1.5rem; margin-top:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; gap:0.75rem; font-size:0.95rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">
+            <i data-lucide="award" style="color:var(--primary); flex-shrink:0;"></i>
+            <div>
+              <strong>Certificate Issued:</strong> You graduated from the Enterprise UX course.
+              <span style="font-size:0.75rem; color:var(--text-muted); display:block;">Yesterday at 14:20</span>
+            </div>
+          </div>
+          
+          <div style="display:flex; gap:0.75rem; font-size:0.95rem;">
+            <i data-lucide="message-square" style="color:var(--secondary); flex-shrink:0;"></i>
+            <div>
+              <strong>Instructor Response:</strong> Dr. Jenkins replied to your comment in NumPy.
+              <span style="font-size:0.75rem; color:var(--text-muted); display:block;">3 days ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 10: Profile Settings -->
+      <div class="tab-pane" id="lsettings">
+        <h3>Profile Configurations</h3>
+        <div class="card" style="max-width:600px; padding:2rem; margin-top:1.5rem;">
+          <form onsubmit="event.preventDefault(); alert('Profile updates successfully applied!');">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" value="Jane Doe" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" value="jane@example.com" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Update Password</label>
+              <input type="password" placeholder="••••••••" class="form-control">
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Lucide Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Common Controller & Dashboard Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboards.js"></script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Admin Console - Monitor platform metrics and parameters.">
+  <title>EduForge | Admin Dashboard</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    /* Admin specific tweaks */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .chart-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      height: 350px;
+    }
+    .table-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background-color: rgba(var(--border-color-rgb), 0.2);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    td {
+      color: var(--text-secondary);
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body id="adminDashboardLayout">
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-link active" data-tab="overview">
+            <i data-lucide="layout-dashboard"></i> Overview
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="students">
+            <i data-lucide="users"></i> Students
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="instructors">
+            <i data-lucide="user-check"></i> Instructors
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="courses">
+            <i data-lucide="book-open"></i> Courses
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="categories">
+            <i data-lucide="tags"></i> Categories
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="quizzes">
+            <i data-lucide="help-circle"></i> Quizzes
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="certificates">
+            <i data-lucide="award"></i> Certificates
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="revenue">
+            <i data-lucide="wallet"></i> Revenue
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="reviews">
+            <i data-lucide="star"></i> Reviews
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="community">
+            <i data-lucide="message-square"></i> Community
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-tab="settings">
+            <i data-lucide="settings"></i> Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="home-1.html" class="sidebar-link" style="color:var(--accent);">
+          <i data-lucide="log-out"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Navbar -->
+      <div class="top-navbar">
+        <h3 id="currentDashboardViewTitle" style="margin:0;">Admin Console</h3>
+        <div style="display:flex; align-items:center; gap:1.5rem;">
+          
+          <!-- Toggles -->
+          <button class="toggle-btn" id="rtlToggle"><span>RTL</span></button>
+          <button class="toggle-btn" id="darkModeToggle"><i data-lucide="moon"></i></button>
+
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:36px; height:36px; border-radius:50%; background-color:var(--primary); display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700;">A</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Administrator</div>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Manager Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 1: Overview (Active) -->
+      <div class="tab-pane active" id="overview">
+        <div class="admin-stats-grid">
+          <div class="card" style="padding:1.5rem;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Total Earnings</div>
+            <div style="font-size:2rem; font-weight:800; color:var(--text-primary); margin:0.5rem 0;">$52,000</div>
+            <span class="badge badge-success">+12.5% vs last month</span>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Total Learners</div>
+            <div style="font-size:2rem; font-weight:800; color:var(--text-primary); margin:0.5rem 0;">15,400</div>
+            <span class="badge badge-primary">+800 new signups</span>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">Active Courses</div>
+            <div style="font-size:2rem; font-weight:800; color:var(--text-primary); margin:0.5rem 0;">120</div>
+            <span class="badge badge-accent">+3 published this week</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:2rem;">
+          <div class="chart-container">
+            <h4>Revenue Analytics</h4>
+            <div style="position:relative; height:280px; width:100%;">
+              <canvas id="adminRevenueChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-container">
+            <h4>Category Enrollment</h4>
+            <div style="position:relative; height:280px; width:100%;">
+              <canvas id="adminCategoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Students -->
+      <div class="tab-pane" id="students">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3>Registered Students</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" placeholder="Search students..." class="form-control" style="width:200px; padding:0.4rem 0.8rem; font-size:0.9rem;">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="studentsListTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Email Address</th>
+                <th>Joined</th>
+                <th>Courses</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jane Doe</strong></td>
+                <td>jane@example.com</td>
+                <td>Jun 10, 2026</td>
+                <td>4 Courses</td>
+                <td><span class="badge badge-success student-status">Active</span></td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" data-action="toggle-status" data-id="1" style="padding:0.25rem 0.5rem;"><i data-lucide="pause-circle"></i> Suspend</button>
+                  <button class="btn btn-sm btn-outline" data-action="delete" data-id="1" style="padding:0.25rem 0.5rem; border-color:#ef4444; color:#ef4444;"><i data-lucide="trash-2"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Aidan Chen</strong></td>
+                <td>aidan@example.com</td>
+                <td>May 22, 2026</td>
+                <td>2 Courses</td>
+                <td><span class="badge badge-success student-status">Active</span></td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" data-action="toggle-status" data-id="2" style="padding:0.25rem 0.5rem;"><i data-lucide="pause-circle"></i> Suspend</button>
+                  <button class="btn btn-sm btn-outline" data-action="delete" data-id="2" style="padding:0.25rem 0.5rem; border-color:#ef4444; color:#ef4444;"><i data-lucide="trash-2"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 3: Instructors -->
+      <div class="tab-pane" id="instructors">
+        <h3>Instructor Approval Queue</h3>
+        <p>Moderator applications waiting for review checkmarks.</p>
+        
+        <div class="table-container">
+          <table id="instructorsListTable">
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Topic Focus</th>
+                <th>Background</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Elena Rostova</strong></td>
+                <td>UI/UX Design</td>
+                <td>Ex-Spotify Graphic Team</td>
+                <td><span class="badge badge-accent instructor-status">Pending</span></td>
+                <td>
+                  <button class="btn btn-sm btn-primary" data-action="approve"><i data-lucide="check"></i> Approve</button>
+                  <button class="btn btn-sm btn-secondary" data-action="reject"><i data-lucide="x"></i> Decline</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 4: Courses -->
+      <div class="tab-pane" id="courses">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3>Course Catalog Database</h3>
+          <button class="btn btn-primary btn-sm" id="addCourseBtn"><i data-lucide="plus-circle"></i> Add Course</button>
+        </div>
+
+        <div class="table-container">
+          <table id="adminCoursesTable">
+            <thead>
+              <tr>
+                <th>Course Name</th>
+                <th>Category</th>
+                <th>Instructor</th>
+                <th>Enrolled</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Python AI Algorithms</strong></td>
+                <td>Development</td>
+                <td>Dr. Jenkins</td>
+                <td>1,200</td>
+                <td>$199</td>
+                <td><span class="badge badge-primary">Published</span></td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" style="padding:0.25rem 0.5rem;"><i data-lucide="edit-3"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 5: Categories -->
+      <div class="tab-pane" id="categories">
+        <h3>Categories Inventory</h3>
+        <p>Edit dynamic category tags visible in search page filters.</p>
+        
+        <div class="card" style="max-width:500px; padding:1.5rem; margin-top:1.5rem;">
+          <form onsubmit="event.preventDefault(); alert('Category registered!'); this.reset();">
+            <div class="form-group">
+              <label class="form-label">Category Title</label>
+              <input type="text" placeholder="e.g. Software Dev" class="form-control" required>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Create Tag</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Pane 6: Quizzes -->
+      <div class="tab-pane" id="quizzes">
+        <h3>Quizzes Moderation</h3>
+        <p>Review question database entries calibrated across technical paths.</p>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Quiz Topic</th>
+                <th>Target Course</th>
+                <th>Total Questions</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI Variables & NumPy</strong></td>
+                <td>Python AI Masterclass</td>
+                <td>12 Questions</td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" onclick="alert('Launching Quiz Editor...')">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 7: Certificates -->
+      <div class="tab-pane" id="certificates">
+        <h3>Certificate Customization Template</h3>
+        <p>Manage text properties and visual styles for graduation certificate logs.</p>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:2.5rem; margin-top:2rem; align-items:flex-start;">
+          <!-- Customizer Form -->
+          <div class="card" style="padding:1.5rem;">
+            <div class="form-group">
+              <label class="form-label">Academy Title</label>
+              <input type="text" id="certInputTitle" value="EduForge Technical Guild" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtext / Context</label>
+              <input type="text" id="certInputSubtitle" value="For successfully completing the verified course curriculum requirements" class="form-control">
+            </div>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="card glass text-center" style="padding:3rem 2rem; border:4px double var(--primary); border-radius:8px;">
+            <h4 style="font-family:var(--font-display); color:var(--primary); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.5rem;">Certificate of Graduation</h4>
+            <p style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-secondary);">This is to certify that</p>
+            <h3 style="font-family:var(--font-display); font-size:1.8rem; margin-bottom:0.5rem;">Student Name</h3>
+            <p style="font-size:0.9rem; max-width:400px; margin: 0 auto 2rem; color:var(--text-secondary);" id="certPreviewSubtitle">For successfully completing the verified course curriculum requirements</p>
+            <div style="font-size:1.25rem; font-family:var(--font-display); font-weight:700; color:var(--primary);" id="certPreviewTitle">EduForge Technical Guild</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 8: Revenue -->
+      <div class="tab-pane" id="revenue">
+        <h3>Revenue Ledger Transactions</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Processor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#INV-0982</td>
+                <td>Aidan Chen</td>
+                <td>Python AI Masterclass</td>
+                <td><strong>$199.00</strong></td>
+                <td>Jun 12, 2026</td>
+                <td><span class="badge badge-success">Stripe Success</span></td>
+              </tr>
+              <tr>
+                <td>#INV-0981</td>
+                <td>Jane Doe</td>
+                <td>Enterprise Product UX</td>
+                <td><strong>$149.00</strong></td>
+                <td>Jun 10, 2026</td>
+                <td><span class="badge badge-success">Stripe Success</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 9: Reviews -->
+      <div class="tab-pane" id="reviews">
+        <h3>Course Review Moderation</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>User</th>
+                <th>Stars</th>
+                <th>Comment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Python AI Algorithms</td>
+                <td>Aidan Chen</td>
+                <td>5 Stars</td>
+                <td>"Incredible database design models..."</td>
+                <td>
+                  <button class="btn btn-sm btn-outline" style="border-color:#ef4444; color:#ef4444;" onclick="this.closest('tr').remove()"><i data-lucide="trash-2"></i> Flag</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 10: Community -->
+      <div class="tab-pane" id="community">
+        <h3>Guild Channel Discussions</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Guild Channel</th>
+                <th>User</th>
+                <th>Message Content</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#software-dev</td>
+                <td>Jane Doe</td>
+                <td>"What variables are optimal for caching revalidation indexes?"</td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" onclick="alert('Replying to student...')">Reply</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 11: Settings -->
+      <div class="tab-pane" id="settings">
+        <h3>System Configuration Settings</h3>
+        <div class="card" style="max-width:600px; padding:2rem; margin-top:1.5rem;">
+          <form onsubmit="event.preventDefault(); alert('System updates successfully applied!');">
+            <div class="form-group">
+              <label class="form-label">Platform Name</label>
+              <input type="text" value="EduForge Course Creator" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Custom Domain Mapping</label>
+              <input type="text" value="academy.eduforge.com" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Google Maps Config Key</label>
+              <input type="password" value="••••••••••••••••••••" class="form-control" required>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Apply Configurations</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Add Course Modal Drawer Overlay -->
+  <div class="modal-overlay" id="addCourseModal">
+    <div class="card" style="width:100%; max-width:500px; padding:2rem; margin:1rem;">
+      <h3 style="margin-bottom:1.5rem;">Add New Course Profile</h3>
+      <form id="saveCourseForm">
+        <div class="form-group">
+          <label class="form-label">Course Title</label>
+          <input type="text" id="mCourseTitle" placeholder="e.g. Next.js 14 Web Performance" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="mCourseCategory" class="form-control">
+            <option value="Development">Software Dev</option>
+            <option value="Design">UI/UX Design</option>
+            <option value="Marketing">Marketing & SaaS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Instructor Name</label>
+          <input type="text" id="mCourseInstructor" placeholder="e.g. Devin Cole" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Checkout Price ($)</label>
+          <input type="number" id="mCoursePrice" placeholder="99" class="form-control" required>
+        </div>
+        
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Publish Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lucide Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Common Controller & Dashboard Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboards.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduForge Services - Platform capabilities and custom EdTech features.">
+  <title>EduForge | Our Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- --- Sticky Navbar --- -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="home-1.html" class="logo">
+        <i data-lucide="graduation-cap"></i>
+        Edu<span>Forge</span>
+      </a>
+      
+      <!-- Nav Items -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="dropdown">
+            <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="home-1.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="cpu"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 1 (AI Platform)</div>
+                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                </div>
+              </a>
+              <a href="home-2.html" class="dropdown-item">
+                <div class="dropdown-icon secondary-light">
+                  <i data-lucide="users"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Home 2 (Creator Economy)</div>
+                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <div class="dropdown-menu">
+              <a href="admin-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon accent-light">
+                  <i data-lucide="shield"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Admin Dashboard</div>
+                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                </div>
+              </a>
+              <a href="learner-dashboard.html" class="dropdown-item">
+                <div class="dropdown-icon primary-light">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <div class="dropdown-content">
+                  <div class="dropdown-title">Learner Dashboard</div>
+                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <!-- Mobile Specific Actions -->
+          <li class="nav-actions mobile-active" id="navActions">
+            <div class="mobile-actions-grid">
+              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
+              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle"><i data-lucide="moon"></i></button>
+            </div>
+            <div class="mobile-auth-grid">
+              <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
+              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
+        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <!-- Hamburger mobile toggle -->
+      <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero Banner -->
+  <section class="section-padding" style="background: radial-gradient(circle at 90% 10%, rgba(6,182,212,0.05) 0%, transparent 60%); text-align:center;">
+    <div class="container max-w-2xl">
+      <span class="badge badge-secondary" style="margin-bottom:1rem;">OUR CAPABILITIES</span>
+      <h1>Enterprise-Grade <span class="text-gradient">EdTech</span> Features</h1>
+      <p style="font-size:1.15rem;">Discover our comprehensive SaaS tools engineered to publish curriculums, organize teams, moderate discussions, and distribute cryptographic credentials.</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Course Creation Platform -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+      <div>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Course Builder Preview">
+      </div>
+      <div>
+        <span class="badge badge-primary" style="margin-bottom:1rem;">01. CURRICULUM DEV</span>
+        <h2>Advanced Course Creation Studio</h2>
+        <p>Build video courses, structured text logs, file downloads, code templates, and nested syllabi instantly. Our cloud systems transcode video streams automatically to fit all device viewports seamlessly.</p>
+        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+          <li>Automated markdown parsing to slides</li>
+          <li>Unlimited video file transfers</li>
+          <li>Custom drip scheduling algorithms</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary btn-sm">Launch Editor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Certification Programs -->
+  <section class="section-padding">
+    <div class="container" style="display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
+      <div>
+        <span class="badge badge-success" style="margin-bottom:1rem;">02. COMPLIANCE</span>
+        <h2>Cryptographic Graduation Credentials</h2>
+        <p>Deploy secure, tamper-proof learning badges that employers can audit with a single click. Every certificate matches a unique URL record, displaying scores, graduation date, and syllabus checkpoints.</p>
+        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+          <li>Verifiable public-link certificate registry</li>
+          <li>Custom branding background styles</li>
+          <li>LinkedIn direct profile additions</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary btn-sm">Explore Verification</a>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Digital Certificate Visual">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Corporate Cohort Training -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+      <div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Corporate Group Study">
+      </div>
+      <div>
+        <span class="badge badge-accent" style="margin-bottom:1rem;">03. FOR ENTERPRISES</span>
+        <h2>Custom Corporate Academies</h2>
+        <p>Scale technical training across engineering and design divisions. Set admin sub-logins, track team progress graphs, compile custom reporting charts, and set security parameters.</p>
+        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+          <li>SSO authentication support</li>
+          <li>Detailed department completion metrics</li>
+          <li>Curriculum access filters</li>
+        </ul>
+        <a href="pricing.html" class="btn btn-primary btn-sm">Request Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Skill Assessments -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">04. ANALYTICS</span>
+        <h2>Dynamic Skill Diagnostic Exams</h2>
+        <p>Ensure learners study what they need. Our modular evaluation brackets analyze weaknesses instantly to skip redundant lessons.</p>
+      </div>
+
+      <div class="equal-height-grid">
+        <div class="card" style="padding:2rem;">
+          <h4>Pre-assessments</h4>
+          <p style="margin:0; font-size:0.95rem;">Outline baseline knowledge indicators across syntax, logical structures, and tools.</p>
+        </div>
+        <div class="card" style="padding:2rem;">
+          <h4>Diagnostic Adaptive Engine</h4>
+          <p style="margin:0; font-size:0.95rem;">Adapts video playlists and lesson goals dynamically after each quiz review.</p>
+        </div>
+        <div class="card" style="padding:2rem;">
+          <h4>Final Brackets</h4>
+          <p style="margin:0; font-size:0.95rem;">Checks capability metrics to award verified professional accreditation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Learning Guild Communities -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container" style="display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
+      <div>
+        <span class="badge badge-secondary" style="margin-bottom:1rem;">05. SYNERGY</span>
+        <h2>Community Channel Boards</h2>
+        <p>Build cohort discussions directly below learning playlists. Learners exchange markdown blocks, post error logs, rate assignments, and build study streaks.</p>
+        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+          <li>Live Markdown formatting in chat</li>
+          <li>Streak tracker integration</li>
+          <li>Guild moderated discussion channels</li>
+        </ul>
+        <a href="learner-dashboard.html" class="btn btn-outline btn-sm">View Forums</a>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Community Visual">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Mentorship Programs -->
+  <section class="section-padding">
+    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+      <div>
+        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Mentorship Preview">
+      </div>
+      <div>
+        <span class="badge badge-accent" style="margin-bottom:1rem;">06. GUIDANCE</span>
+        <h2>Direct Mentorship Networking</h2>
+        <p>Connect student cohorts with verified senior professionals. Allow students to book review sessions, schedule portfolio audits, and ask questions directly.</p>
+        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+          <li>Inline meeting booking calendar</li>
+          <li>Secure video call scheduling logs</li>
+          <li>Live feedback whiteboard files</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary btn-sm">Find a Mentor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: Career Guidance & Revenue Systems -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
+        <span class="badge badge-primary" style="margin-bottom:1rem;">07 & 08. BUSINESS SUPPORT</span>
+        <h2>Career Guidance & Revenue Infrastructure</h2>
+        <p>Our dual-track services focus on getting students jobs and helping creators build robust SaaS businesses.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2.5rem;">
+        <div class="card" style="padding:2.5rem;">
+          <h4 style="color:var(--primary);"><i data-lucide="briefcase" style="vertical-align:middle; margin-right:0.5rem;"></i> Portfolio Auditing & Placements</h4>
+          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">We map student portfolios directly to our corporate partner hiring pipelines, facilitating automated recruiter screening. Get feedback on repositories and UI manuals directly from experts.</p>
+        </div>
+
+        <div class="card" style="padding:2.5rem;">
+          <h4 style="color:var(--primary);"><i data-lucide="credit-card" style="vertical-align:middle; margin-right:0.5rem;"></i> SaaS Billing & Stripe Channels</h4>
+          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">Configure recurring monthly subscriptions, annual memberships, or single-course payments. Leverage analytical charts tracking total earnings, transaction logs, coupon setups, and billing summaries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home-1.html" class="logo footer-logo">
+            <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
+          </a>
+          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
+          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html">Course Catalog</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="services.html">Platform Services</a></li>
+            <li><a href="success-stories.html">Success Stories</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources Blog</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
+          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
