@@ -1,48 +1,2849 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EduForge - The Premium AI-Powered Online Course Creator and EdTech Learning Platform.">
-  <title>EduForge | AI-Powered Course Creator (Home 1)</title>
-  
+  <meta name="description"
+    content="EduForge — The premium AI-powered online course creator and EdTech learning platform. Master in-demand skills, earn verifiable credentials, and accelerate your career with world-class instructors.">
+  <meta name="keywords"
+    content="online courses, EdTech, AI learning, skill development, certification, career growth, course creator">
+  <title>EduForge | Premium AI-Powered Learning Platform</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* ============================================
+       HOME-1 PREMIUM REDESIGN STYLES
+       ============================================ */
+
+    /* ---- Hero Section ---- */
+    .h1-hero {
+      height: calc(100vh - 4.5rem);
+      min-height: calc(100vh - 4.5rem);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-base);
+      padding-top: 0;
+      box-sizing: border-box;
+    }
+
+    .h1-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .h1-hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(142, 62, 234, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 62, 234, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    html.dark .h1-hero-grid-lines {
+      background-image:
+        linear-gradient(rgba(142, 62, 234, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 62, 234, 0.06) 1px, transparent 1px);
+    }
+
+    .h1-hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+
+    html.dark .h1-hero-orb {
+      opacity: 0.2;
+    }
+
+    .h1-hero-orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, hsl(268, 80%, 58%), transparent 70%);
+      top: -200px;
+      right: -100px;
+    }
+
+    .h1-hero-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, hsl(255, 85%, 72%), transparent 70%);
+      bottom: -100px;
+      left: -50px;
+      animation-delay: -4s;
+    }
+
+    .h1-hero-orb-3 {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, hsl(290, 80%, 60%), transparent 70%);
+      top: 60%;
+      left: 40%;
+      animation-delay: -2s;
+    }
+
+    @keyframes orbFloat {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(30px, 20px) scale(1.05);
+      }
+    }
+
+    .h1-hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .h1-hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      height: 100%;
+      min-height: auto;
+      padding: 2.5rem 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .h1-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(142, 62, 234, 0.08);
+      border: 1px solid rgba(142, 62, 234, 0.2);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      width: fit-content;
+    }
+
+    html.dark .h1-hero-badge {
+      background: rgba(142, 62, 234, 0.12);
+      border-color: rgba(142, 62, 234, 0.3);
+    }
+
+    .h1-hero-badge .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+      }
+    }
+
+    .h1-hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .h1-hero-headline .hl-accent {
+      background: linear-gradient(135deg, hsl(268, 80%, 58%) 0%, hsl(255, 85%, 72%) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .h1-hero-headline .hl-outline {
+      -webkit-text-stroke: 2px var(--text-primary);
+      color: transparent;
+    }
+
+    html.dark .h1-hero-headline .hl-outline {
+      -webkit-text-stroke: 2px var(--text-primary);
+    }
+
+    .h1-hero-sub {
+      font-size: 1.35rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .h1-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .h1-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, hsl(268, 80%, 58%), hsl(268, 80%, 48%));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 8px 24px rgba(142, 62, 234, 0.3);
+    }
+
+    .h1-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(142, 62, 234, 0.4);
+    }
+
+    .h1-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 1.5rem;
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1.5px solid var(--border-color);
+      transition: all 0.25s;
+    }
+
+    .h1-btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(142, 62, 234, 0.04);
+    }
+
+    .h1-hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .h1-avatar-stack {
+      display: flex;
+    }
+
+    .h1-avatar-stack img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid var(--bg-card);
+      object-fit: cover;
+      margin-left: -10px;
+      transition: transform 0.2s;
+    }
+
+    .h1-avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .h1-avatar-stack img:hover {
+      transform: translateY(-3px);
+      z-index: 10;
+    }
+
+    .h1-social-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .h1-social-text strong {
+      color: var(--text-primary);
+      font-weight: 700;
+      display: block;
+    }
+
+    /* --- Hero Visual Side --- */
+    .h1-hero-visual {
+      position: relative;
+    }
+
+    .h1-platform-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border-color);
+      position: relative;
+    }
+
+    html.dark .h1-platform-preview {
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-color);
+    }
+
+    .h1-preview-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .h1-preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .h1-preview-dot-r {
+      background: #ff5f57;
+    }
+
+    .h1-preview-dot-y {
+      background: #ffbd2e;
+    }
+
+    .h1-preview-dot-g {
+      background: #28ca41;
+    }
+
+    .h1-preview-url {
+      flex: 1;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .h1-preview-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .h1-course-card-mini {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg-surface);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      transition: all 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      animation: slideUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .h1-course-card-mini:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(142, 62, 234, 0.1);
+    }
+
+    .h1-course-card-mini:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+
+    .h1-course-card-mini:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .h1-course-card-mini:nth-child(3) {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .h1-course-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .h1-course-thumb-1 {
+      background: linear-gradient(135deg, #8e3eea, #cf47eb);
+    }
+
+    .h1-course-thumb-2 {
+      background: linear-gradient(135deg, #754cf0, #997bf4);
+    }
+
+    .h1-course-thumb-3 {
+      background: linear-gradient(135deg, #d97706, #cf47eb);
+    }
+
+    .h1-course-mini-meta {
+      flex: 1;
+    }
+
+    .h1-course-mini-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .h1-course-mini-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .h1-course-mini-progress {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+
+    .h1-progress-pct {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .h1-progress-bar {
+      width: 60px;
+      height: 4px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .h1-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 1s ease;
+    }
+
+    /* Floating badges on hero visual */
+    .h1-float-badge {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+
+    html.dark .h1-float-badge {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .h1-float-badge-1 {
+      top: -20px;
+      left: -40px;
+      animation-delay: 0s;
+    }
+
+    .h1-float-badge-2 {
+      bottom: 20px;
+      right: -30px;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatBadge {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-8px);
+      }
+    }
+
+    .h1-float-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .h1-float-icon-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+
+    .h1-float-icon-purple {
+      background: rgba(142, 62, 234, 0.15);
+      color: var(--primary);
+    }
+
+    .h1-float-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+
+    .h1-float-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Trusted Brands Marquee ---- */
+    .h1-brands {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .h1-brands-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .h1-marquee-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .h1-marquee-wrap::before,
+    .h1-marquee-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+    }
+
+    .h1-marquee-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg-card), transparent);
+    }
+
+    .h1-marquee-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg-card), transparent);
+    }
+
+    .h1-marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: scrollLeft 30s linear infinite;
+    }
+
+    .h1-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .h1-brand-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .h1-brand-item:hover {
+      color: var(--text-secondary);
+    }
+
+    .h1-brand-item i {
+      font-size: 1.1rem;
+    }
+
+    /* ---- Section: Learning Paths Showcase ---- */
+    .h1-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .h1-section-alt {
+      background: var(--bg-surface);
+    }
+
+    html.dark .h1-section-alt {
+      background: var(--bg-surface);
+    }
+
+    .h1-section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .h1-section-eyebrow i {
+      font-size: 0.85rem;
+    }
+
+    .h1-section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .h1-section-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 580px;
+    }
+
+    .h1-section-header-center {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .h1-section-header-center .h1-section-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ---- Learning Journey (Horizontal Steps) ---- */
+    .h1-journey-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .h1-journey-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      z-index: 0;
+    }
+
+    .h1-journey-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .h1-journey-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .h1-journey-step:nth-child(1) .h1-journey-num {
+      background: linear-gradient(135deg, #8e3eea, #cf47eb);
+      color: white;
+      box-shadow: 0 8px 24px rgba(142, 62, 234, 0.35);
+    }
+
+    .h1-journey-step:nth-child(2) .h1-journey-num {
+      background: linear-gradient(135deg, #754cf0, #997bf4);
+      color: white;
+      box-shadow: 0 8px 24px rgba(153, 123, 244, 0.35);
+    }
+
+    .h1-journey-step:nth-child(3) .h1-journey-num {
+      background: linear-gradient(135deg, #cf47eb, #e879f9);
+      color: white;
+      box-shadow: 0 8px 24px rgba(207, 71, 235, 0.35);
+    }
+
+    .h1-journey-step:nth-child(4) .h1-journey-num {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+    }
+
+    .h1-journey-step:hover .h1-journey-num {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .h1-journey-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 1.25rem;
+    }
+
+    .h1-journey-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .h1-journey-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(142, 62, 234, 0.1);
+    }
+
+    html.dark .h1-journey-card:hover {
+      box-shadow: 0 16px 40px rgba(142, 62, 234, 0.2);
+    }
+
+    .h1-journey-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .h1-journey-card-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* ---- Skill Roadmap ---- */
+    .h1-roadmap-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .h1-roadmap-visual {
+      position: relative;
+    }
+
+    .h1-roadmap-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    }
+
+    html.dark .h1-roadmap-card {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .h1-roadmap-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .h1-roadmap-track-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8e3eea, #cf47eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .h1-roadmap-track-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .h1-roadmap-track-level {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .h1-roadmap-skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .h1-skill-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .h1-skill-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 110px;
+    }
+
+    .h1-skill-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .h1-skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      position: relative;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .h1-skill-bar-fill.blue {
+      background: linear-gradient(90deg, #8e3eea, #cf47eb);
+    }
+
+    .h1-skill-bar-fill.cyan {
+      background: linear-gradient(90deg, #754cf0, #997bf4);
+    }
+
+    .h1-skill-bar-fill.purple {
+      background: linear-gradient(90deg, #cf47eb, #e879f9);
+    }
+
+    .h1-skill-bar-fill.green {
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+
+    .h1-skill-bar-fill.orange {
+      background: linear-gradient(90deg, #d97706, #cf47eb);
+    }
+
+    .h1-skill-pct {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .h1-roadmap-cert-badge {
+      margin-top: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(135deg, rgba(142, 62, 234, 0.08), rgba(153, 123, 244, 0.08));
+      border: 1px solid rgba(142, 62, 234, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .h1-roadmap-cert-badge i {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .h1-roadmap-cert-badge strong {
+      color: var(--text-primary);
+    }
+
+    .h1-roadmap-floating-cert {
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: floatBadge 5s ease-in-out infinite alternate;
+    }
+
+    html.dark .h1-roadmap-floating-cert {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .h1-cert-medal {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #d97706, #cf47eb);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .h1-cert-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .h1-cert-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Benefits Grid ---- */
+    .h1-benefits-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .h1-benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .h1-benefit-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .h1-benefit-icon.purple {
+      background: rgba(142, 62, 234, 0.1);
+      color: #8e3eea;
+    }
+
+    .h1-benefit-icon.cyan {
+      background: rgba(153, 123, 244, 0.1);
+      color: #997bf4;
+    }
+
+    .h1-benefit-icon.green {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    .h1-benefit-icon.orange {
+      background: rgba(207, 71, 235, 0.1);
+      color: #cf47eb;
+    }
+
+    .h1-benefit-text-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .h1-benefit-text-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ---- Course Showcase (Tab-based) ---- */
+    .h1-course-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+
+    .h1-tab-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .h1-tab-btn:hover,
+    .h1-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 16px rgba(142, 62, 234, 0.25);
+    }
+
+    .h1-courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .h1-course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .h1-course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+
+    html.dark .h1-course-card:hover {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .h1-course-thumbnail {
+      height: 160px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+
+    .h1-course-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .h1-course-card:hover .h1-course-img {
+      transform: scale(1.08);
+    }
+
+    .h1-course-thumbnail-1 {
+      background: linear-gradient(135deg, #1e1b4b, #8e3eea);
+    }
+
+    .h1-course-thumbnail-2 {
+      background: linear-gradient(135deg, #0c1a2e, #754cf0);
+    }
+
+    .h1-course-thumbnail-3 {
+      background: linear-gradient(135deg, #2d1b69, #cf47eb);
+    }
+
+    .h1-course-thumbnail-4 {
+      background: linear-gradient(135deg, #064e3b, #059669);
+    }
+
+    .h1-course-thumbnail-5 {
+      background: linear-gradient(135deg, #78350f, #d97706);
+    }
+
+    .h1-course-thumbnail-6 {
+      background: linear-gradient(135deg, #1e1b4b, #db2777);
+    }
+
+    .h1-course-tag-overlay {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: white;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .h1-course-rating-overlay {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .h1-course-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .h1-course-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .h1-course-instructor {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .h1-course-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .h1-course-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .h1-course-price {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    /* ---- Student Success Metrics ---- */
+    .h1-metrics-section {
+      background: linear-gradient(135deg, hsl(268, 80%, 15%) 0%, hsl(255, 85%, 15%) 100%);
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    html.dark .h1-metrics-section {
+      background: linear-gradient(135deg, hsl(268, 80%, 10%) 0%, hsl(255, 85%, 10%) 100%);
+    }
+
+    .h1-metrics-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .h1-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .h1-metric-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s;
+    }
+
+    .h1-metric-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .h1-metric-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 1.25rem;
+    }
+
+    .h1-metric-icon-1 {
+      background: rgba(142, 62, 234, 0.2);
+      color: #a5b4fc;
+    }
+
+    .h1-metric-icon-2 {
+      background: rgba(153, 123, 244, 0.2);
+      color: #67e8f9;
+    }
+
+    .h1-metric-icon-3 {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .h1-metric-icon-4 {
+      background: rgba(207, 71, 235, 0.2);
+      color: #fcd34d;
+    }
+
+    .h1-metric-value {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .h1-metric-value span {
+      background: linear-gradient(135deg, #a5b4fc, #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .h1-metric-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+    }
+
+    /* ---- Instructor Spotlight ---- */
+    .h1-instructor-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .h1-instructor-visual {
+      position: relative;
+    }
+
+    .h1-instructor-portrait {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+
+    .h1-instructor-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .h1-instructor-portrait:hover img {
+      transform: scale(1.03);
+    }
+
+    .h1-instructor-portrait-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    }
+
+    .h1-instructor-portrait-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.2rem;
+    }
+
+    .h1-instructor-portrait-role {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .h1-instructor-floating-stat {
+      position: absolute;
+      top: 24px;
+      right: -24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      animation: floatBadge 6s ease-in-out infinite alternate;
+    }
+
+    html.dark .h1-instructor-floating-stat {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .h1-inst-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .h1-inst-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .h1-instructor-selector {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .h1-inst-thumb-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid var(--border-color);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s;
+      padding: 0;
+      background: none;
+    }
+
+    .h1-inst-thumb-btn:hover,
+    .h1-inst-thumb-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(142, 62, 234, 0.2);
+    }
+
+    .h1-inst-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Instructor content panel */
+    .h1-instructor-content {}
+
+    .h1-inst-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .h1-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .h1-company-badge {
+      padding: 0.35rem 0.75rem;
+      background: rgba(142, 62, 234, 0.08);
+      border: 1px solid rgba(142, 62, 234, 0.2);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .h1-instructor-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .h1-instructor-title {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .h1-instructor-stars {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+      color: #cf47eb;
+      font-size: 0.9rem;
+    }
+
+    .h1-instructor-stars span {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .h1-instructor-quote {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      border-left: 3px solid var(--primary);
+      padding-left: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .h1-instructor-bio {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .h1-expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .h1-expertise-tag {
+      padding: 0.35rem 0.85rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .h1-expertise-tag:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(142, 62, 234, 0.05);
+    }
+
+    .h1-instructor-impact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-surface);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.75rem;
+    }
+
+    .h1-impact-item {
+      text-align: center;
+    }
+
+    .h1-impact-val {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .h1-impact-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Testimonials ---- */
+    .h1-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .h1-testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .h1-testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .h1-testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary);
+    }
+
+    .h1-testimonial-card:hover::before {
+      opacity: 1;
+    }
+
+    html.dark .h1-testimonial-card:hover {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .h1-testimonial-stars {
+      display: flex;
+      gap: 0.2rem;
+      color: #cf47eb;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .h1-testimonial-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .h1-testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .h1-test-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-color);
+    }
+
+    .h1-test-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .h1-test-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .h1-test-outcome {
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+    }
+
+    /* ---- Community Section ---- */
+    .h1-community-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .h1-community-content {}
+
+    .h1-community-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .h1-comm-stat {
+      text-align: center;
+      padding: 1rem;
+      background: var(--bg-surface);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .h1-comm-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .h1-comm-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .h1-community-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .h1-perk {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .h1-perk-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(142, 62, 234, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .h1-perk-dot i {
+      font-size: 0.6rem;
+      color: var(--primary);
+    }
+
+    .h1-community-visual {}
+
+    .h1-community-chat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+    }
+
+    html.dark .h1-community-chat {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .h1-chat-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .h1-chat-channel-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .h1-chat-online-count {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .h1-chat-online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulseDot 2s infinite;
+    }
+
+    .h1-chat-messages {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .h1-chat-msg {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .h1-chat-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .h1-chat-av-purple {
+      background: linear-gradient(135deg, #8e3eea, #cf47eb);
+    }
+
+    .h1-chat-av-cyan {
+      background: linear-gradient(135deg, #754cf0, #997bf4);
+    }
+
+    .h1-chat-av-green {
+      background: linear-gradient(135deg, #059669, #10b981);
+    }
+
+    .h1-chat-bubble {
+      flex: 1;
+    }
+
+    .h1-chat-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .h1-chat-user {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .h1-chat-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .h1-chat-text {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border-radius: 0 12px 12px 12px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .h1-chat-input-area {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .h1-chat-input-mock {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .h1-chat-send {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .h1-chat-send:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ---- CTA Section ---- */
+    .h1-cta-section {
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .h1-cta-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, hsl(268, 80%, 58%) 0%, hsl(255, 85%, 72%) 100%);
+    }
+
+    .h1-cta-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    }
+
+    .h1-cta-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .h1-cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.75rem;
+    }
+
+    .h1-cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: white;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+
+    .h1-cta-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .h1-cta-form {
+      display: flex;
+      max-width: 460px;
+      margin: 0 auto 1.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 14px;
+      padding: 0.4rem;
+      gap: 0.4rem;
+    }
+
+    .h1-cta-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      color: white;
+      padding: 0.6rem 1rem;
+    }
+
+    .h1-cta-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .h1-cta-submit {
+      padding: 0.7rem 1.5rem;
+      background: white;
+      color: #8e3eea;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .h1-cta-submit:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .h1-cta-assurance {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .h1-cta-assurance i {
+      margin-right: 0.35rem;
+    }
+
+    /* ---- Scroll Animations ---- */
+    .h1-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .h1-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .h1-reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .h1-reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .h1-reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .h1-reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1024px) {
+      .h1-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        min-height: auto;
+      }
+
+      .h1-hero-visual {
+        display: none;
+      }
+
+      .h1-journey-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .h1-journey-steps::before {
+        display: none;
+      }
+
+      .h1-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .h1-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .h1-roadmap-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .h1-instructor-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .h1-testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .h1-community-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .h1-hero-headline {
+        font-size: clamp(2rem, 8vw, 2.75rem);
+      }
+
+      .h1-journey-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .h1-courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .h1-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .h1-testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .h1-float-badge {
+        display: none;
+      }
+
+      .h1-instructor-floating-stat {
+        display: none;
+      }
+
+      .h1-roadmap-floating-cert {
+        display: none;
+      }
+
+      .h1-instructor-impact {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .h1-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .h1-community-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ---- Height-based responsiveness to prevent scrolling on lower screens ---- */
+    @media (max-height: 900px) {
+      .h1-hero {
+        height: calc(100vh - 4.5rem);
+        min-height: calc(100vh - 4.5rem);
+      }
+
+      .h1-hero-layout {
+        padding: 1.25rem 0;
+        gap: 3rem;
+      }
+
+      .h1-hero-badge {
+        margin-bottom: 0.5rem;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.75rem;
+      }
+
+      .h1-hero-headline {
+        margin-bottom: 0.5rem;
+        font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      }
+
+      .h1-hero-sub {
+        margin-bottom: 1rem;
+        font-size: 1.15rem;
+        line-height: 1.55;
+      }
+
+      .h1-hero-actions {
+        margin-bottom: 1.25rem;
+      }
+
+      .h1-btn-primary,
+      .h1-btn-ghost {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.88rem;
+      }
+
+      .h1-hero-social-proof {
+        gap: 0.6rem;
+      }
+
+      .h1-avatar-stack img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .h1-social-text {
+        font-size: 0.78rem;
+      }
+
+      .h1-hero-visual {
+        transform: scale(0.8);
+        transform-origin: center right;
+      }
+    }
+
+    @media (max-height: 750px) {
+      .h1-hero-layout {
+        padding: 0.75rem 0;
+        gap: 2rem;
+      }
+
+      .h1-hero-badge {
+        display: none;
+      }
+
+      .h1-hero-headline {
+        font-size: clamp(2rem, 3.8vw, 2.8rem);
+        margin-bottom: 0.4rem;
+      }
+
+      .h1-hero-sub {
+        font-size: 1.05rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.45;
+      }
+
+      .h1-hero-actions {
+        margin-bottom: 0.75rem;
+      }
+
+      .h1-hero-social-proof {
+        display: none;
+      }
+
+      .h1-hero-visual {
+        transform: scale(0.65);
+        transform-origin: center right;
+      }
+
+      .h1-float-badge {
+        display: none !important;
+      }
+    }
+
+    @media (max-height: 620px) {
+      .h1-hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .h1-hero-visual {
+        display: none;
+      }
+
+      .h1-hero-headline {
+        font-size: 2.2rem;
+      }
+
+      .h1-hero-sub {
+        font-size: 1rem;
+      }
+    }
+
+    /* ============================================================
+       ABOUT HERO CSS — moved from about.html
+       (Asymmetric layout with interactive code-editor card)
+    ============================================================ */
+
+    .about-hero {
+      position: relative;
+      height: calc(100vh - 4.5rem);
+      min-height: 580px;
+      overflow: hidden;
+      background: var(--bg-base);
+      transition: background 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(142, 62, 234, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 62, 234, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      background-position: center;
+      mask-image: radial-gradient(circle, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    html.dark .about-hero-grid {
+      background-image:
+        linear-gradient(rgba(207, 71, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(207, 71, 235, 0.06) 1px, transparent 1px);
+    }
+
+    .about-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    html.dark .about-glow {
+      opacity: 0.6;
+    }
+
+    .about-glow-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(142, 62, 234, 0.25), transparent 70%);
+      top: -150px;
+      left: -50px;
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+
+    .about-glow-2 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(153, 123, 244, 0.2), transparent 70%);
+      bottom: -100px;
+      right: 5%;
+      animation: floatGlow 10s ease-in-out infinite alternate-reverse;
+    }
+
+    .about-glow-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(207, 71, 235, 0.12), transparent 70%);
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes floatGlow {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        transform: translateY(-40px) scale(1.1);
+      }
+    }
+
+    .about-hero-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .about-hero-left {
+      text-align: left;
+    }
+
+    .about-badge-wrapper {
+      margin-bottom: 1rem;
+    }
+
+    .about-hero-left h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .about-hero-lead {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .about-hero-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .about-h-feat {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .about-h-feat .feat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(142, 62, 234, 0.08);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(142, 62, 234, 0.15);
+    }
+
+    html.dark .about-h-feat .feat-icon {
+      background: rgba(207, 71, 235, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(207, 71, 235, 0.25);
+    }
+
+    .about-h-feat strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+      font-weight: 700;
+    }
+
+    .about-h-feat span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .about-hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .engine-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.60);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.02);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    html.dark .engine-card {
+      background: rgba(15, 23, 42, 0.60);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .engine-header {
+      display: flex;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      background: rgba(15, 23, 42, 0.02);
+    }
+
+    html.dark .engine-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .engine-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .engine-dots .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .dot-red {
+      background: #ff5f56;
+    }
+
+    .dot-yellow {
+      background: #ffbd2e;
+    }
+
+    .dot-green {
+      background: #27c93f;
+    }
+
+    .engine-tab {
+      margin-left: 1rem;
+      font-size: 0.68rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+
+    .engine-body {
+      padding: 1.1rem;
+    }
+
+    .code-editor {
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.73rem;
+      line-height: 1.45;
+      text-align: left;
+      margin-bottom: 0.9rem;
+    }
+
+    html.dark .code-editor {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .code-line {
+      display: flex;
+      margin-bottom: 0.1rem;
+    }
+
+    .line-num {
+      width: 16px;
+      color: var(--text-muted);
+      opacity: 0.5;
+      margin-right: 0.6rem;
+      text-align: right;
+      user-select: none;
+    }
+
+    .keyword {
+      color: #d97706;
+      font-weight: 700;
+    }
+
+    .variable {
+      color: #2563eb;
+    }
+
+    .class {
+      color: #0d9488;
+      font-weight: 600;
+    }
+
+    .string {
+      color: #059669;
+    }
+
+    .property {
+      color: #8e3eea;
+    }
+
+    .number {
+      color: #dc2626;
+    }
+
+    .method {
+      color: #b45309;
+    }
+
+    .comment {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    html.dark .keyword {
+      color: #cf47eb;
+    }
+
+    html.dark .variable {
+      color: #60a5fa;
+    }
+
+    html.dark .class {
+      color: #2dd4bf;
+    }
+
+    html.dark .string {
+      color: #34d399;
+    }
+
+    html.dark .property {
+      color: #818cf8;
+    }
+
+    html.dark .number {
+      color: #f87171;
+    }
+
+    html.dark .method {
+      color: #fbbf24;
+    }
+
+    .compiler-output {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: left;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #10b981;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulseIndicator 1.5s infinite;
+    }
+
+    @keyframes pulseIndicator {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .metrics-txt {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .output-metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .output-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .o-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .o-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      margin-bottom: 0.25rem;
+      line-height: 1;
+    }
+
+    .mini-bar-wrap {
+      height: 3px;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    html.dark .mini-bar-wrap {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-bar {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 12px;
+      padding: 0.55rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+      text-align: left;
+    }
+
+    html.dark .floating-badge {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .f-badge-1 {
+      top: 10px;
+      left: -16px;
+      animation: floatBadgeY 6s ease-in-out infinite alternate;
+    }
+
+    .f-badge-2 {
+      bottom: 16px;
+      right: -12px;
+      animation: floatBadgeY 6s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatBadgeY {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .fb-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(142, 62, 234, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .fb-icon-green {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    .fb-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .fb-desc {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      margin-top: 0.08rem;
+    }
+
+    @media (max-width: 1024px) {
+      .about-hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 7rem 0 4rem;
+      }
+
+      .about-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about-hero-left {
+        text-align: center;
+      }
+
+      .about-badge-wrapper {
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-hero-left h1 {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about-hero-lead {
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about-hero-features {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .about-hero-right {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about-hero {
+        padding: 6rem 0 3rem;
+      }
+
+      .about-hero-left h1 {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+      }
+
+      .about-hero-features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .f-badge-1 {
+        left: -8px;
+      }
+
+      .f-badge-2 {
+        right: -8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <!-- --- Sticky Navbar --- -->
+  <!-- ============================================
+       STICKY NAVIGATION
+  ============================================ -->
   <header class="header">
     <div class="container nav-wrapper">
       <a href="home-1.html" class="logo">
         <i data-lucide="graduation-cap"></i>
         Edu<span>Forge</span>
       </a>
-      
-      <!-- Nav Items -->
+
       <nav>
         <ul class="nav-menu" id="navMenu">
           <li class="dropdown">
             <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="home-1.html" class="dropdown-item">
-                <div class="dropdown-icon primary-light">
-                  <i data-lucide="cpu"></i>
-                </div>
+                <div class="dropdown-icon primary-light"><i data-lucide="cpu"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Home 1 (AI Platform)</div>
-                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                  <div class="dropdown-desc">AI-powered course creator &amp; engine</div>
                 </div>
               </a>
               <a href="home-2.html" class="dropdown-item">
-                <div class="dropdown-icon secondary-light">
-                  <i data-lucide="users"></i>
-                </div>
+                <div class="dropdown-icon secondary-light"><i data-lucide="users"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Home 2 (Creator Economy)</div>
-                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                  <div class="dropdown-desc">Monetize content &amp; scale learning</div>
                 </div>
               </a>
             </div>
@@ -53,29 +2854,25 @@
           <li><a href="blog.html" class="nav-link">Blog</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li class="dropdown">
-            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down"
+                style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="admin-dashboard.html" class="dropdown-item">
-                <div class="dropdown-icon accent-light">
-                  <i data-lucide="shield"></i>
-                </div>
+                <div class="dropdown-icon accent-light"><i data-lucide="shield"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Admin Dashboard</div>
-                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                  <div class="dropdown-desc">Manage users, metrics &amp; billing</div>
                 </div>
               </a>
               <a href="learner-dashboard.html" class="dropdown-item">
-                <div class="dropdown-icon primary-light">
-                  <i data-lucide="book-open"></i>
-                </div>
+                <div class="dropdown-icon primary-light"><i data-lucide="book-open"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Learner Dashboard</div>
-                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                  <div class="dropdown-desc">Track progress, certificates &amp; quizzes</div>
                 </div>
               </a>
             </div>
           </li>
-          <!-- Mobile Specific Actions -->
           <li class="nav-actions mobile-active" id="navActions">
             <div class="mobile-actions-grid">
               <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
@@ -83,13 +2880,12 @@
             </div>
             <div class="mobile-auth-grid">
               <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
-              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
+              <!-- <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a> -->
             </div>
           </li>
         </ul>
       </nav>
 
-      <!-- Right Header Actions -->
       <div class="nav-actions">
         <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
         <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
@@ -97,648 +2893,1105 @@
         <a href="register.html" class="btn btn-primary btn-sm">Register</a>
       </div>
 
-      <!-- Hamburger mobile toggle -->
       <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
         <i data-lucide="menu"></i>
       </button>
     </div>
   </header>
 
-  <!-- --- Section 1: Hero Banner (100vh) --- -->
-  <section class="hero-100vh" style="position: relative; overflow: hidden;">
-    <!-- Ambient Blur Blobs -->
-    <div class="blur-blob-container">
-      <div class="blur-blob blob-1"></div>
-      <div class="blur-blob blob-2"></div>
-    </div>
-    
-    <div class="container hero-grid-premium" style="position: relative; z-index: 1;">
-      <div class="hero-content fade-up" style="display: flex; flex-direction: column; align-items: flex-start;">
-        <span class="premium-tag"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i> Next-Gen Education</span>
-        <h1 style="font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.1; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
-          AI-Powered <span class="text-gradient">EdTech</span> Platform For Global Growth
-        </h1>
-        <p class="text-max-width" style="font-size: 1.15rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 2.5rem;">
-          Forge your knowledge into digital reality. Launch premium courses, analyze completion indexes, host gamified quiz brackets, and nurture global learners with enterprise SaaS learning systems.
-        </p>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; width: 100%;">
-          <a href="courses.html" class="btn btn-primary" style="padding: 0.9rem 2rem; border-radius: var(--radius-sm);">Explore Catalog <i data-lucide="arrow-right"></i></a>
-          <a href="register.html" class="btn btn-secondary" style="padding: 0.9rem 2rem; border-radius: var(--radius-sm);">Start Creating Free</a>
-        </div>
-      </div>
-      
-      <div class="hero-visual" style="position: relative;">
-        <!-- macOS Window Mockup -->
-        <div class="mac-window">
-          <div class="mac-window-header">
-            <span class="mac-dot mac-dot-red"></span>
-            <span class="mac-dot mac-dot-yellow"></span>
-            <span class="mac-dot mac-dot-green"></span>
-            <span class="mac-window-title">EduForge Platform Console</span>
-          </div>
-          <div class="mac-window-content">
-            <div class="console-header-tabs">
-              <span class="console-tab active">course_engine.py</span>
-              <span class="console-tab">Outline Gen</span>
-              <span class="console-tab">Analytics</span>
-            </div>
-            <div class="console-code-block">
-              <span class="code-comment"># AI Course Generation Engine</span><br>
-              <span class="code-keyword">import</span> eduforge_ai <span class="code-keyword">as</span> ai<br><br>
-              course = ai.Course(<span class="code-string">"AI Deep Learning"</span>)<br>
-              course.generate_outline(depth=<span class="code-keyword">4</span>)<br>
-              course.compile_resources()<br>
-              <span class="code-func">print</span>(course.status())
-            </div>
-            <div class="console-output-box">
-              <div class="console-output-title">Compilation Output</div>
-              <div style="font-size: 0.8rem; color: #10b981; display: flex; align-items: center; gap: 0.5rem;">
-                <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Outline compiled successfully!
-              </div>
-              <div class="console-progress-track">
-                <div class="console-progress-bar"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Floating Glassmorphic Cards -->
-        <div class="floater-card-premium floater-1 glass">
-          <div class="floater-icon primary">
-            <i data-lucide="cpu" style="width: 20px; height: 20px;"></i>
-          </div>
-          <div>
-            <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">Course Creator</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.1rem;">AI Outline instantly</div>
-          </div>
-        </div>
+  <!-- ============================================
+       SECTION 1: HERO — About Story (moved from about.html)
+  ============================================ -->
+  <section class="about-hero" id="hero">
+    <div class="about-hero-grid"></div>
+    <div class="about-glow about-glow-1"></div>
+    <div class="about-glow about-glow-2"></div>
+    <div class="about-glow about-glow-3"></div>
 
-        <div class="floater-card-premium floater-2 glass">
-          <div class="floater-icon secondary">
-            <i data-lucide="award" style="width: 20px; height: 20px;"></i>
-          </div>
-          <div>
-            <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">Verified Skills</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.1rem;">Verifiable Credential</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 2: Trusted By Companies --- -->
-  <section class="marquee-wrapper" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background-color: var(--bg-card); padding: 2.5rem 0;">
-    <div class="container" style="margin-bottom: 1.5rem; text-align: center;">
-      <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted);">Trusted by Leading Enterprises Worldwide</span>
-    </div>
-    <div class="marquee-content">
-      <div class="marquee-item-premium"><i class="fa-brands fa-microsoft"></i> Microsoft</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-google"></i> Google</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-amazon"></i> Amazon</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-apple"></i> Apple</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-meta"></i> Meta</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-salesforce"></i> Salesforce</div>
-      <div class="marquee-item-premium"><i class="fa-brands fa-spotify"></i> Spotify</div>
-    </div>
-  </section>
-
-  <!-- --- Section 3: Curriculum Deep-Dives (Alternating Showcase) --- -->
-  <section class="section-premium-spacing" style="position: relative;">
-    <!-- Background Blur Blob -->
-    <div class="blur-blob-container">
-      <div class="blur-blob blob-3" style="top: 50%; opacity: 0.08;"></div>
-    </div>
-
-    <div class="container" style="position: relative; z-index: 1;">
-      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 6rem;">
-        <span class="premium-tag"><i data-lucide="star" style="width: 14px; height: 14px;"></i> Core Modules</span>
-        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Featured Learning Curriculums</h2>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Acquire highly relevant abilities through projects calibrated by global technical corporations and expert instructors.</p>
-      </div>
-
-      <div class="curriculum-showcase-container">
-        <!-- Row 1: Python Deep Learning -->
-        <div class="showcase-row">
-          <div class="showcase-content">
-            <span class="showcase-tag">Development Track</span>
-            <h3 class="showcase-title">Python Deep Learning & AI Algorithms</h3>
-            <p class="showcase-desc">Construct neural networks, utilize TensorFlow and Keras models, and deploy production-grade intelligence models globally. Learn algorithms from basic regression to deep reinforcement learning.</p>
-            <ul class="showcase-features-list">
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 42 Hours of detailed video & live labs</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Calibration with Google Brain practitioners</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Verified TensorFlow certification project</li>
-            </ul>
-            <div style="display: flex; align-items: center; gap: 1.5rem;">
-              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
-                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Dr. Sarah Jenkins">
-                </div>
-                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Dr. Sarah Jenkins</span>
-              </div>
-            </div>
-          </div>
-          <div class="showcase-visual">
-            <div class="python-terminal-mock">
-              <div class="python-terminal-header">
-                <div class="terminal-dots">
-                  <span class="mac-dot mac-dot-red" style="width:8px; height:8px;"></span>
-                  <span class="mac-dot mac-dot-yellow" style="width:8px; height:8px;"></span>
-                  <span class="mac-dot mac-dot-green" style="width:8px; height:8px;"></span>
-                </div>
-                <span style="color:#64748b; font-size:0.7rem;">keras_trainer.py</span>
-              </div>
-              <div class="python-terminal-body">
-                <span class="code-comment"># Construct neural network layer</span><br>
-                model = Sequential([<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;Dense(<span class="code-keyword">512</span>, activation=<span class="code-string">'relu'</span>, input_shape=(<span class="code-keyword">784</span>,)),<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;Dropout(<span class="code-keyword">0.2</span>),<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;Dense(<span class="code-keyword">10</span>, activation=<span class="code-string">'softmax'</span>)<br>
-                ])<br><br>
-                model.compile(optimizer=<span class="code-string">'adam'</span>, loss=<span class="code-string">'categorical_crossentropy'</span>)<br>
-                <span class="code-comment"># Epoch 5/5 [==============================] - 2s - loss: 0.041</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 2: UI/UX Design -->
-        <div class="showcase-row">
-          <div class="showcase-visual">
-            <div class="figma-mock">
-              <div class="figma-toolbar">
-                <i data-lucide="mouse-pointer" style="width:14px;height:14px;"></i>
-                <i data-lucide="square" style="width:14px;height:14px;"></i>
-                <i data-lucide="type" style="width:14px;height:14px;"></i>
-                <i data-lucide="image" style="width:14px;height:14px;"></i>
-                <span style="margin-left:auto; font-size:0.7rem; color:#64748b;">Design System library</span>
-              </div>
-              <div class="figma-workspace">
-                <div class="figma-sidebar">
-                  <i data-lucide="layers" style="width:16px;height:16px;"></i>
-                  <i data-lucide="component" style="width:16px;height:16px;"></i>
-                  <i data-lucide="settings" style="width:16px;height:16px;"></i>
-                </div>
-                <div class="figma-canvas">
-                  <div class="figma-artboard">
-                    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); width:140px; height:80px; border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:5px; margin-bottom:10px;">
-                      <div style="width:30px; height:6px; background:var(--secondary); border-radius:3px;"></div>
-                      <div style="width:80px; height:5px; background:rgba(255,255,255,0.2); border-radius:3px;"></div>
-                      <div style="width:60px; height:5px; background:rgba(255,255,255,0.2); border-radius:3px;"></div>
-                    </div>
-                    <div style="width:100px; height:24px; background:var(--secondary); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#ffffff;">Submit Component</div>
-                  </div>
-                  <div class="figma-cursor">
-                    <i data-lucide="mouse-pointer" style="width:20px;height:20px; fill:var(--secondary);"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="showcase-content">
-            <span class="showcase-tag">Design Track</span>
-            <h3 class="showcase-title">Enterprise Product UI/UX Masterclass</h3>
-            <p class="showcase-desc">Master design psychology, corporate component library strategies, Figma layout variables, user tracking heuristics, and highly interactive software prototyping.</p>
-            <ul class="showcase-features-list">
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 28 Hours of design labs & project feedback</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Build a full-scale Figma layout library</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Mentoring sessions with active Spotify leads</li>
-            </ul>
-            <div style="display: flex; align-items: center; gap: 1.5rem;">
-              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Elena Rostova">
-                </div>
-                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Elena Rostova</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 3: SaaS Growth Marketing -->
-        <div class="showcase-row">
-          <div class="showcase-content">
-            <span class="showcase-tag">Marketing & Business Track</span>
-            <h3 class="showcase-title">Growth Hacking & SaaS Marketing Systems</h3>
-            <p class="showcase-desc">Create high-converting landing sites, master programmatic marketing filters, design product retention funnels, and scale automated customer acquisition loops.</p>
-            <ul class="showcase-features-list">
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> 35 Hours of marketing strategy content</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Real-world $5,000 budget execution case studies</li>
-              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Direct integration with analytics SDKs</li>
-            </ul>
-            <div style="display: flex; align-items: center; gap: 1.5rem;">
-              <a href="course-details.html" class="btn btn-primary">View Syllabus <i data-lucide="arrow-right"></i></a>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <div style="width:32px; height:32px; border-radius:50%; background: #eaeaea; overflow:hidden;">
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Marcus Sterling">
-                </div>
-                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Marcus Sterling</span>
-              </div>
-            </div>
-          </div>
-          <div class="showcase-visual">
-            <div class="saas-analytics-mock">
-              <div class="saas-widget-header">
-                <span class="saas-widget-title">Acquisition Funnel Metrics</span>
-                <span style="font-size:0.75rem; color:#10b981; font-weight:700;"><i class="fa-solid fa-arrow-up-long"></i> +18.4%</span>
-              </div>
-              <div class="saas-metric-grid">
-                <div class="saas-metric-box">
-                  <div class="saas-metric-val">1.25M</div>
-                  <div class="saas-metric-lbl">Impressions</div>
-                </div>
-                <div class="saas-metric-box">
-                  <div class="saas-metric-val">84.2K</div>
-                  <div class="saas-metric-lbl">Conversions</div>
-                </div>
-                <div class="saas-metric-box">
-                  <div class="saas-metric-val">4.8%</div>
-                  <div class="saas-metric-lbl">Conversion Rate</div>
-                </div>
-                <div class="saas-metric-box">
-                  <div class="saas-metric-val">$18.2K</div>
-                  <div class="saas-metric-lbl">SaaS MRR Growth</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 4: AI Platform Showcase (Split-Screen) --- -->
-  <section class="section-premium-spacing" style="background-color: var(--bg-surface);">
     <div class="container">
-      <div class="showcase-split-grid">
-        <div class="ai-creator-visual">
-          <div class="ai-creator-interface">
-            <div class="ai-interface-header">
-              <div class="ai-avatar"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i></div>
-              <div style="font-size:0.85rem; font-weight:700; color:#ffffff;">EduForge AI Outline Engine</div>
-            </div>
-            <div class="ai-interface-body">
-              <div class="ai-message user">
-                Generate a structured training outline for a 4-week SaaS backend deployment course.
+      <div class="about-hero-layout">
+
+        <!-- LEFT: Dynamic Typography & Mission -->
+        <div class="about-hero-left">
+          <div class="about-badge-wrapper">
+            <span class="badge badge-primary"><i class="fa-solid fa-compass" style="margin-right: 0.4rem;"></i> OUR CORE
+              STORY</span>
+          </div>
+          <h1>Architecting<br>Future-proof<br><span class="text-gradient">Human Capital</span></h1>
+          <p class="about-hero-lead">
+            EduForge is a collaborative sandbox where builders, developers, and educators translate years of industry
+            experiences into structured, project-driven learning tracks.
+          </p>
+          <div class="about-hero-features">
+            <div class="about-h-feat">
+              <div class="feat-icon"><i class="fa-solid fa-code"></i></div>
+              <div>
+                <strong>Sandbox Environments</strong>
+                <span>Interactive compiler &amp; coding play areas.</span>
               </div>
-              <div class="ai-message assistant">
-                <strong>Outline Compiled:</strong> Here is your generated syllabus outline based on current industry frameworks:
-                <div class="course-outline-interactive">
-                  <div class="outline-node">
-                    <span>Week 1: High-Performance Architecture</span>
-                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+            </div>
+            <div class="about-h-feat">
+              <div class="feat-icon"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <strong>Cohort Synergy</strong>
+                <span>Collaborative peer evaluation channels.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Interactive Engine Visualizer (SaaS Style) -->
+        <div class="about-hero-right">
+          <div class="engine-card">
+            <!-- Header -->
+            <div class="engine-header">
+              <div class="engine-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="engine-tab">
+                <i class="fa-solid fa-terminal" style="font-size: 0.7rem; margin-right: 0.35rem;"></i>
+                sandbox_compiler.js
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="engine-body">
+              <!-- Code block / editor simulation -->
+              <div class="code-editor">
+                <div class="code-line"><span class="line-num">1</span> <span class="keyword">const</span> <span
+                    class="variable">platform</span> = <span class="keyword">new</span> <span
+                    class="class">EduForgeAcademy</span>();</div>
+                <div class="code-line"><span class="line-num">2</span> <span class="variable">platform</span>.<span
+                    class="method">initialize</span>({</div>
+                <div class="code-line"><span class="line-num">3</span> &nbsp;&nbsp;<span
+                    class="property">syllabus</span>: <span class="string">"Practical Competency"</span>,</div>
+                <div class="code-line"><span class="line-num">4</span> &nbsp;&nbsp;<span
+                    class="property">commission</span>: <span class="number">0</span>,</div>
+                <div class="code-line"><span class="line-num">5</span> &nbsp;&nbsp;<span
+                    class="property">blockchainCerts</span>: <span class="keyword">true</span></div>
+                <div class="code-line"><span class="line-num">6</span> });</div>
+                <div class="code-line"><span class="line-num">7</span> <span class="variable">platform</span>.<span
+                    class="method">compile</span>(); <span class="comment">// Status: Ready</span></div>
+              </div>
+
+              <!-- Live Visual Output/Graph -->
+              <div class="compiler-output">
+                <div class="output-header">
+                  <span class="status-indicator"><span class="status-dot"></span> LIVE RUNTIME</span>
+                  <span class="metrics-txt">Compiled in <strong>32ms</strong></span>
+                </div>
+                <div class="output-metric-grid">
+                  <div class="output-metric">
+                    <span class="o-label">Skills Growth</span>
+                    <span class="o-value">+148%</span>
+                    <div class="mini-bar-wrap">
+                      <div class="mini-bar" style="width: 82%; background: var(--primary);"></div>
+                    </div>
                   </div>
-                  <div class="outline-node">
-                    <span>Week 2: Database Partitioning & Cache</span>
-                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
-                  </div>
-                  <div class="outline-node">
-                    <span>Week 3: Containerization & Kubernetes</span>
-                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
-                  </div>
-                  <div class="outline-node">
-                    <span>Week 4: CDN Caching & Edge Deployments</span>
-                    <i data-lucide="check-circle" style="width:14px;height:14px;color:#10b981;"></i>
+                  <div class="output-metric">
+                    <span class="o-label">Engagement</span>
+                    <span class="o-value">92.4%</span>
+                    <div class="mini-bar-wrap">
+                      <div class="mini-bar" style="width: 92%; background: #10b981;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Floating Badge 1: Verification -->
+          <div class="floating-badge f-badge-1">
+            <div class="fb-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <div class="fb-title">Verified Path</div>
+              <div class="fb-desc">Cryptographically Audited</div>
+            </div>
+          </div>
+
+          <!-- Floating Badge 2: Earnings -->
+          <div class="floating-badge f-badge-2">
+            <div class="fb-icon fb-icon-green"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="fb-title">0% Fees</div>
+              <div class="fb-desc">Keep 100% Revenue</div>
+            </div>
+          </div>
         </div>
-        
-        <div class="ai-creator-content" style="text-align: left;">
-          <span class="premium-tag"><i data-lucide="cpu" style="width: 14px; height: 14px;"></i> AI Generation</span>
-          <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; text-align: left;">AI-Powered Course Blueprint Creator</h2>
-          <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;">
-            EduForge features an advanced, localized context engine that reads modern technical specifications and constructs step-by-step modular outlines instantly.
+
+      </div>
+    </div>
+  </section>
+  <div class="h1-hero-bg">
+    <div class="h1-hero-grid-lines"></div>
+    <div class="h1-hero-orb h1-hero-orb-1"></div>
+    <div class="h1-hero-orb h1-hero-orb-2"></div>
+    <div class="h1-hero-orb h1-hero-orb-3"></div>
+  </div>
+
+  <div class="h1-hero-inner">
+    <div class="container">
+      <div class="h1-hero-layout">
+
+        <!-- Left: Text Content -->
+        <div class="h1-hero-left h1-reveal">
+          <div class="h1-hero-badge">
+            <span class="badge-dot"></span>
+            <i class="fa-solid fa-bolt" style="font-size:0.7rem;"></i>
+            AI-Powered EdTech Platform
+          </div>
+
+          <h1 class="h1-hero-headline">
+            Learn Skills That
+            <span class="hl-accent">Shape Careers</span>
+            <span class="hl-outline">& Change Lives.</span>
+          </h1>
+
+          <p class="h1-hero-sub">
+            Master in-demand skills with expert-led courses, AI-personalized learning paths, and verifiable
+            certifications trusted by the world's top companies.
           </p>
-          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-            <div style="display: flex; gap: 1rem; align-items: flex-start;">
-              <div style="background-color: rgba(79, 70, 229, 0.1); padding: 0.75rem; border-radius: 10px; color: var(--primary);">
-                <i data-lucide="clock" style="width:24px;height:24px;"></i>
+
+          <div class="h1-hero-actions">
+            <a href="courses.html" class="h1-btn-primary" id="hero-explore-btn">
+              <i class="fa-solid fa-compass"></i>
+              Explore Courses
+            </a>
+            <a href="register.html" class="h1-btn-ghost" id="hero-start-btn">
+              <i class="fa-solid fa-play" style="font-size:0.75rem;"></i>
+              Start for Free
+            </a>
+          </div>
+
+          <div class="h1-hero-social-proof">
+            <div class="h1-avatar-stack">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop"
+                alt="Learner">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop"
+                alt="Learner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop"
+                alt="Learner">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop"
+                alt="Learner">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop"
+                alt="Learner">
+            </div>
+            <div class="h1-social-text">
+              <strong>50,000+ Active Learners</strong>
+              Trusted by students in 120+ countries
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Platform Preview -->
+        <div class="h1-hero-visual h1-reveal h1-reveal-delay-2">
+          <!-- Floating Badge Top-Left -->
+          <div class="h1-float-badge h1-float-badge-1">
+            <div class="h1-float-icon h1-float-icon-green">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <div class="h1-float-label">Certified!</div>
+              <div class="h1-float-sub">Python Developer</div>
+            </div>
+          </div>
+
+          <!-- Main Platform Card -->
+          <div class="h1-platform-preview">
+            <div class="h1-preview-topbar">
+              <span class="h1-preview-dot h1-preview-dot-r"></span>
+              <span class="h1-preview-dot h1-preview-dot-y"></span>
+              <span class="h1-preview-dot h1-preview-dot-g"></span>
+              <div class="h1-preview-url">app.eduforge.io/dashboard</div>
+            </div>
+
+            <div class="h1-preview-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem;">
+                <span style="font-size:0.85rem; font-weight:700; color:var(--text-primary);">My Learning Path</span>
+                <span style="font-size:0.72rem; color:var(--text-muted);">3 courses active</span>
+              </div>
+
+              <a href="course-details.html" class="h1-course-card-mini" id="mini-course-1">
+                <div class="h1-course-thumb h1-course-thumb-1">🤖</div>
+                <div class="h1-course-mini-meta">
+                  <div class="h1-course-mini-name">AI & Machine Learning</div>
+                  <div class="h1-course-mini-sub">Dr. Sarah Jenkins • Week 3 of 8</div>
+                </div>
+                <div class="h1-course-mini-progress">
+                  <div class="h1-progress-pct">72%</div>
+                  <div class="h1-progress-bar">
+                    <div class="h1-progress-fill" style="width:72%;"></div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="course-details.html" class="h1-course-card-mini" id="mini-course-2">
+                <div class="h1-course-thumb h1-course-thumb-2">🎨</div>
+                <div class="h1-course-mini-meta">
+                  <div class="h1-course-mini-name">UI/UX Design Masterclass</div>
+                  <div class="h1-course-mini-sub">Elena Rostova • Week 5 of 6</div>
+                </div>
+                <div class="h1-course-mini-progress">
+                  <div class="h1-progress-pct">88%</div>
+                  <div class="h1-progress-bar">
+                    <div class="h1-progress-fill" style="width:88%;"></div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="course-details.html" class="h1-course-card-mini" id="mini-course-3">
+                <div class="h1-course-thumb h1-course-thumb-3">📈</div>
+                <div class="h1-course-mini-meta">
+                  <div class="h1-course-mini-name">SaaS Growth Marketing</div>
+                  <div class="h1-course-mini-sub">Marcus Sterling • Week 1 of 5</div>
+                </div>
+                <div class="h1-course-mini-progress">
+                  <div class="h1-progress-pct">18%</div>
+                  <div class="h1-progress-bar">
+                    <div class="h1-progress-fill" style="width:18%;"></div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Badge Bottom-Right -->
+          <div class="h1-float-badge h1-float-badge-2">
+            <div class="h1-float-icon h1-float-icon-purple">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+            <div>
+              <div class="h1-float-label">On a 14-day streak!</div>
+              <div class="h1-float-sub">Keep it up 🚀</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 2: TRUSTED BY BRANDS (MARQUEE)
+  ============================================ -->
+  <div class="h1-brands">
+    <div class="h1-brands-label">Trusted by learners at world-class companies</div>
+    <div class="h1-marquee-wrap">
+      <div class="h1-marquee-track">
+        <span class="h1-brand-item"><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-google"></i> Google</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-amazon"></i> Amazon</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-apple"></i> Apple</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-meta"></i> Meta</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-spotify"></i> Spotify</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-stripe"></i> Stripe</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-slack"></i> Slack</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-airbnb"></i> Airbnb</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="h1-brand-item"><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-google"></i> Google</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-amazon"></i> Amazon</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-apple"></i> Apple</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-meta"></i> Meta</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-spotify"></i> Spotify</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-stripe"></i> Stripe</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-slack"></i> Slack</span>
+        <span class="h1-brand-item"><i class="fa-brands fa-airbnb"></i> Airbnb</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       SECTION 3: LEARNING JOURNEY (4-STEP CARDS)
+  ============================================ -->
+  <section class="h1-section" id="learning-journey">
+    <div class="container">
+      <div class="h1-section-header-center h1-reveal">
+        <div class="h1-section-eyebrow">
+          <i class="fa-solid fa-map-signs"></i>
+          Your Learning Path
+        </div>
+        <h2 class="h1-section-title">From Beginner to Job-Ready<br>in 4 Clear Steps</h2>
+        <p class="h1-section-subtitle">A structured path designed to accelerate skill mastery and unlock real career
+          opportunities — without the overwhelm.</p>
+      </div>
+
+      <div class="h1-journey-steps">
+        <div class="h1-journey-step h1-reveal h1-reveal-delay-1">
+          <div class="h1-journey-card">
+            <div class="h1-journey-icon"
+              style="background:linear-gradient(135deg,rgba(142, 62, 234,0.12),rgba(207, 71, 235,0.12)); color:#8e3eea;">
+              <i class="fa-solid fa-compass" style="font-size:1.3rem;"></i>
+            </div>
+            <div
+              style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--primary); margin-bottom:0.5rem;">
+              Step 01</div>
+            <div class="h1-journey-card-title">Choose Your Track</div>
+            <div class="h1-journey-card-desc">Pick from 12 expert-curated learning tracks — technology, design,
+              business, or data — matched to your goals and experience level.</div>
+          </div>
+        </div>
+
+        <div class="h1-journey-step h1-reveal h1-reveal-delay-2">
+          <div class="h1-journey-card">
+            <div class="h1-journey-icon"
+              style="background:linear-gradient(135deg,rgba(117,76,240,0.12),rgba(153,123,244,0.12)); color:#754cf0;">
+              <i class="fa-solid fa-brain" style="font-size:1.3rem;"></i>
+            </div>
+            <div
+              style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#754cf0; margin-bottom:0.5rem;">
+              Step 02</div>
+            <div class="h1-journey-card-title">AI Skill Assessment</div>
+            <div class="h1-journey-card-desc">Our AI diagnostic maps your existing knowledge and builds a personalized
+              curriculum — eliminating what you already know.</div>
+          </div>
+        </div>
+
+        <div class="h1-journey-step h1-reveal h1-reveal-delay-3">
+          <div class="h1-journey-card">
+            <div class="h1-journey-icon"
+              style="background:linear-gradient(135deg,rgba(207, 71, 235,0.12),rgba(232,121,249,0.12)); color:#cf47eb;">
+              <i class="fa-solid fa-code" style="font-size:1.3rem;"></i>
+            </div>
+            <div
+              style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#cf47eb; margin-bottom:0.5rem;">
+              Step 03</div>
+            <div class="h1-journey-card-title">Learn by Doing</div>
+            <div class="h1-journey-card-desc">Apply skills through real projects, live coding labs, peer reviews, and
+              industry mentor feedback — not just videos.</div>
+          </div>
+        </div>
+
+        <div class="h1-journey-step h1-reveal h1-reveal-delay-4">
+          <div class="h1-journey-card">
+            <div class="h1-journey-icon"
+              style="background:linear-gradient(135deg,rgba(5,150,105,0.12),rgba(16,185,129,0.12)); color:#059669;">
+              <i class="fa-solid fa-award" style="font-size:1.3rem;"></i>
+            </div>
+            <div
+              style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#059669; margin-bottom:0.5rem;">
+              Step 04</div>
+            <div class="h1-journey-card-title">Get Certified & Hired</div>
+            <div class="h1-journey-card-desc">Earn verifiable, blockchain-anchored certificates that employers can
+              validate instantly — then showcase your portfolio.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 4: SKILL ROADMAP
+  ============================================ -->
+  <section class="h1-section h1-section-alt" id="skill-roadmap">
+    <div class="container">
+      <div class="h1-roadmap-layout">
+        <!-- Visual Side -->
+        <div class="h1-roadmap-visual h1-reveal">
+          <!-- Floating cert -->
+          <div class="h1-roadmap-floating-cert">
+            <div class="h1-cert-medal">
+              <i class="fa-solid fa-medal"></i>
+            </div>
+            <div>
+              <div class="h1-cert-title">Certificate Earned</div>
+              <div class="h1-cert-sub">Advanced Python Developer</div>
+            </div>
+          </div>
+
+          <div class="h1-roadmap-card">
+            <div class="h1-roadmap-header">
+              <div class="h1-roadmap-track-icon">
+                <i class="fa-solid fa-laptop-code"></i>
               </div>
               <div>
-                <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-size: 1.1rem;">Reduce Time-to-Market by 90%</h4>
-                <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Publish high-quality training paths in minutes rather than spending months structuring curricula.</p>
+                <div class="h1-roadmap-track-name">Full-Stack Development Track</div>
+                <div class="h1-roadmap-track-level">Advanced Level • 24 Weeks</div>
               </div>
             </div>
-            <div style="display: flex; gap: 1rem; align-items: flex-start;">
-              <div style="background-color: rgba(6, 182, 212, 0.1); padding: 0.75rem; border-radius: 10px; color: var(--secondary);">
-                <i data-lucide="sliders" style="width:24px;height:24px;"></i>
+
+            <div class="h1-roadmap-skill-list" id="skillBars">
+              <div class="h1-skill-row">
+                <span class="h1-skill-label">Python / Django</span>
+                <div class="h1-skill-bar-bg">
+                  <div class="h1-skill-bar-fill blue" style="width:0%" data-width="92%"></div>
+                </div>
+                <span class="h1-skill-pct">92%</span>
+              </div>
+              <div class="h1-skill-row">
+                <span class="h1-skill-label">React / Next.js</span>
+                <div class="h1-skill-bar-bg">
+                  <div class="h1-skill-bar-fill cyan" style="width:0%" data-width="85%"></div>
+                </div>
+                <span class="h1-skill-pct">85%</span>
+              </div>
+              <div class="h1-skill-row">
+                <span class="h1-skill-label">Cloud (AWS)</span>
+                <div class="h1-skill-bar-bg">
+                  <div class="h1-skill-bar-fill purple" style="width:0%" data-width="78%"></div>
+                </div>
+                <span class="h1-skill-pct">78%</span>
+              </div>
+              <div class="h1-skill-row">
+                <span class="h1-skill-label">PostgreSQL</span>
+                <div class="h1-skill-bar-bg">
+                  <div class="h1-skill-bar-fill green" style="width:0%" data-width="88%"></div>
+                </div>
+                <span class="h1-skill-pct">88%</span>
+              </div>
+              <div class="h1-skill-row">
+                <span class="h1-skill-label">Docker / K8s</span>
+                <div class="h1-skill-bar-bg">
+                  <div class="h1-skill-bar-fill orange" style="width:0%" data-width="70%"></div>
+                </div>
+                <span class="h1-skill-pct">70%</span>
+              </div>
+            </div>
+
+            <div class="h1-roadmap-cert-badge">
+              <i class="fa-solid fa-shield-check"></i>
+              <div>
+                <strong>Employer-Verified Certification</strong> — Shareable on LinkedIn &amp; GitHub
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Side -->
+        <div class="h1-roadmap-content h1-reveal h1-reveal-delay-2">
+          <div class="h1-section-eyebrow">
+            <i class="fa-solid fa-route"></i>
+            Skill Roadmaps
+          </div>
+          <h2 class="h1-section-title">Structured Paths to Mastery, Not Just Courses</h2>
+          <p class="h1-section-subtitle" style="margin-bottom:2rem;">
+            Our expert-designed roadmaps show you exactly what to learn, in what order, and why — so every hour you
+            invest builds toward a real outcome.
+          </p>
+
+          <ul class="h1-benefits-list">
+            <li class="h1-benefit-item">
+              <div class="h1-benefit-icon purple">
+                <i class="fa-solid fa-brain"></i>
               </div>
               <div>
-                <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-size: 1.1rem;">Tailored for Any Audience</h4>
-                <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Specify target proficiency, pacing, code stack choices, and dynamic testing requirements easily.</p>
+                <div class="h1-benefit-text-title">AI-Personalized Curriculum</div>
+                <div class="h1-benefit-text-desc">Adaptive learning adjusts to your pace, strengths, and weak spots in
+                  real-time.</div>
               </div>
-            </div>
-          </div>
+            </li>
+            <li class="h1-benefit-item">
+              <div class="h1-benefit-icon cyan">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <div>
+                <div class="h1-benefit-text-title">Hands-On Project Labs</div>
+                <div class="h1-benefit-text-desc">Build 15+ portfolio-worthy projects as you progress — not toy
+                  examples, real deliverables.</div>
+              </div>
+            </li>
+            <li class="h1-benefit-item">
+              <div class="h1-benefit-icon green">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <div>
+                <div class="h1-benefit-text-title">Industry-Recognized Certificates</div>
+                <div class="h1-benefit-text-desc">Blockchain-backed credentials verified by 500+ hiring partners
+                  globally.</div>
+              </div>
+            </li>
+            <li class="h1-benefit-item">
+              <div class="h1-benefit-icon orange">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <div class="h1-benefit-text-title">Mentor-Guided Progress</div>
+                <div class="h1-benefit-text-desc">Weekly office hours with industry practitioners who've done what
+                  you're learning.</div>
+              </div>
+            </li>
+          </ul>
+
+          <a href="courses.html" class="h1-btn-primary" id="roadmap-cta-btn">
+            <i class="fa-solid fa-map"></i>
+            View All Learning Paths
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- --- Section 5: Learning Journey Timeline --- -->
-  <section class="section-premium-spacing" style="position: relative;">
+  <!-- ============================================
+       SECTION 5: COURSE SHOWCASE (TABBED)
+  ============================================ -->
+  <section class="h1-section" id="courses-showcase">
     <div class="container">
-      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 5rem;">
-        <span class="premium-tag"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Interactive Path</span>
-        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">The EduForge Learning Journey</h2>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">A structured, custom path designed to accelerate career adaptation and skill validation.</p>
+      <div class="h1-section-header-center h1-reveal">
+        <div class="h1-section-eyebrow">
+          <i class="fa-solid fa-layer-group"></i>
+          Course Catalog
+        </div>
+        <h2 class="h1-section-title">World-Class Courses Built<br>for Real Career Outcomes</h2>
+        <p class="h1-section-subtitle">Each course is designed with input from industry leaders, updated quarterly, and
+          includes live mentoring sessions.</p>
       </div>
 
-      <div class="roadmap-timeline-wrapper">
-        <div class="roadmap-line"></div>
+      <!-- Category Tabs -->
+      <div class="h1-course-tabs h1-reveal" id="courseTabs">
+        <button class="h1-tab-btn active" id="tab-all" data-category="all" onclick="filterCourses('all')">All
+          Tracks</button>
+        <button class="h1-tab-btn" id="tab-tech" data-category="tech"
+          onclick="filterCourses('tech')">Technology</button>
+        <button class="h1-tab-btn" id="tab-design" data-category="design"
+          onclick="filterCourses('design')">Design</button>
+        <button class="h1-tab-btn" id="tab-business" data-category="business"
+          onclick="filterCourses('business')">Business</button>
+        <button class="h1-tab-btn" id="tab-data" data-category="data" onclick="filterCourses('data')">Data &amp;
+          AI</button>
+      </div>
 
-        <!-- Step 1 -->
-        <div class="roadmap-item">
-          <div class="roadmap-bubble">1</div>
-          <div class="roadmap-title-text">Pick A Curriculum Track</div>
-          <div class="roadmap-desc-text">Identify custom pathways in software engineering, UI/UX product design, or SaaS digital growth adjusted precisely to your experience level.</div>
-        </div>
+      <!-- Courses Grid -->
+      <div class="h1-courses-grid" id="coursesGrid">
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-1" data-category="data">
+          <div class="h1-course-thumbnail h1-course-thumbnail-1">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
+              alt="Deep Learning & Neural Networks" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Data &amp; AI</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.9</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">Deep Learning & Neural Networks with TensorFlow</div>
+            <div class="h1-course-instructor">Dr. Sarah Jenkins · 42 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 18.4K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 8 Modules</span>
+              <span class="h1-course-price">$149</span>
+            </div>
+          </div>
+        </a>
 
-        <!-- Step 2 -->
-        <div class="roadmap-item">
-          <div class="roadmap-bubble">2</div>
-          <div class="roadmap-title-text">Dynamic AI Skill Diagnostic</div>
-          <div class="roadmap-desc-text">Engage with localized assessments that map existing capabilities and dynamically construct learning modules for maximum efficiency.</div>
-        </div>
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-2" data-category="design">
+          <div class="h1-course-thumbnail h1-course-thumbnail-2">
+            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=800&auto=format&fit=crop"
+              alt="Enterprise UI/UX Design Systems" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Design</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.98</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">Enterprise UI/UX Design Systems & Figma Mastery</div>
+            <div class="h1-course-instructor">Elena Rostova · 28 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 14.2K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 6 Modules</span>
+              <span class="h1-course-price">$129</span>
+            </div>
+          </div>
+        </a>
 
-        <!-- Step 3 -->
-        <div class="roadmap-item">
-          <div class="roadmap-bubble">3</div>
-          <div class="roadmap-title-text">Collaborative Peer Projects</div>
-          <div class="roadmap-desc-text">Build software and products inside shared team workspaces, submit repositories for review, and critique classmate designs.</div>
-        </div>
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-3" data-category="business">
+          <div class="h1-course-thumbnail h1-course-thumbnail-3">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
+              alt="SaaS Growth Hacking" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Business</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.92</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">SaaS Growth Hacking & Performance Marketing</div>
+            <div class="h1-course-instructor">Marcus Sterling · 35 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 22.1K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 7 Modules</span>
+              <span class="h1-course-price">$119</span>
+            </div>
+          </div>
+        </a>
 
-        <!-- Step 4 -->
-        <div class="roadmap-item">
-          <div class="roadmap-bubble">4</div>
-          <div class="roadmap-title-text">Employer-Verifiable Credentials</div>
-          <div class="roadmap-desc-text">Acquire cryptographically secure completion badges shareable directly on professional profiles and verifiable by tech recruiting teams.</div>
-        </div>
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-1" data-category="tech">
+          <div class="h1-course-thumbnail h1-course-thumbnail-4">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+              alt="Cloud Architecture with AWS" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Technology</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.87</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">Cloud Architecture with AWS & Kubernetes</div>
+            <div class="h1-course-instructor">Marcus Sterling · 38 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 9.8K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 9 Modules</span>
+              <span class="h1-course-price">$169</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-2" data-category="data">
+          <div class="h1-course-thumbnail h1-course-thumbnail-5">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+              alt="Data Science & Analytics" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Data &amp; AI</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.95</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">Data Science & Analytics with Python & SQL</div>
+            <div class="h1-course-instructor">Dr. Sarah Jenkins · 30 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 15.6K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 7 Modules</span>
+              <span class="h1-course-price">$139</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="course-details.html" class="h1-course-card h1-reveal h1-reveal-delay-3" data-category="tech">
+          <div class="h1-course-thumbnail h1-course-thumbnail-6">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
+              alt="Full-Stack Web Dev" class="h1-course-img">
+            <span class="h1-course-tag-overlay">Technology</span>
+            <span class="h1-course-rating-overlay"><i class="fa-solid fa-star"></i> 4.94</span>
+          </div>
+          <div class="h1-course-body">
+            <div class="h1-course-title">Full-Stack Web Dev: React + Node.js + PostgreSQL</div>
+            <div class="h1-course-instructor">Marcus Sterling · 55 Hours · Certificate</div>
+            <div class="h1-course-stats">
+              <span class="h1-course-stat"><i class="fa-solid fa-users"></i> 31.2K</span>
+              <span class="h1-course-stat"><i class="fa-solid fa-layer-group"></i> 12 Modules</span>
+              <span class="h1-course-price">$199</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;" class="h1-reveal">
+        <a href="courses.html" class="h1-btn-ghost" id="view-all-courses-btn">
+          View All 150+ Courses
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- --- Section 6: Popular Instructors Spotlight --- -->
-  <section class="section-premium-spacing" style="background-color: var(--bg-surface);">
+  <!-- ============================================
+       SECTION 6: STUDENT SUCCESS METRICS
+  ============================================ -->
+  <section class="h1-metrics-section" id="success-metrics">
     <div class="container">
-      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 5rem;">
-        <span class="premium-tag"><i data-lucide="users" style="width: 14px; height: 14px;"></i> Industry Mentors</span>
-        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Meet Our Leading Educators</h2>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Study under designers, engineers, and product leaders with years of practical industry experience.</p>
-      </div>
-
-      <div class="instructor-spotlight-container">
-        <!-- Left Visual Spotlight -->
-        <div class="instructor-photo-spotlight">
-          <img id="spotlightPhoto" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
-          <div class="instructor-spotlight-overlay">
-            <h3 id="spotlightName" style="font-size:1.6rem; font-weight:800; margin-bottom:0.25rem;">Dr. Sarah Jenkins</h3>
-            <p id="spotlightTitle" style="font-size:0.85rem; color:var(--secondary); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">Principal AI Researcher</p>
-            <p id="spotlightDesc" style="font-size:0.95rem; line-height:1.5; color:#cbd5e1; margin-bottom:1rem;">Ex-Google AI Lab Director, specializing in predictive modeling and deep learning architectures.</p>
-            <div class="instructor-social-links">
-              <a href="#"><i class="fa-brands fa-github"></i></a>
-              <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-              <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            </div>
-          </div>
+      <div style="text-align:center; margin-bottom:3.5rem; position:relative; z-index:1;" class="h1-reveal">
+        <div class="h1-section-eyebrow" style="color:rgba(165,180,252,0.9); justify-content:center;">
+          <i class="fa-solid fa-chart-line"></i>
+          Student Success
         </div>
-
-        <!-- Right Instructors Sidebar Selector List -->
-        <div class="instructor-list-sidebar">
-          <div class="instructor-small-capsule active" onclick="switchSpotlight('jenkins')">
-            <div class="instructor-capsule-img">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
-            </div>
-            <div>
-              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Dr. Sarah Jenkins</h4>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Principal AI Researcher & Ex-Google</p>
-            </div>
-          </div>
-
-          <div class="instructor-small-capsule" onclick="switchSpotlight('rostova')">
-            <div class="instructor-capsule-img">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Elena Rostova">
-            </div>
-            <div>
-              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Elena Rostova</h4>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Interaction Design Lead & Ex-Spotify</p>
-            </div>
-          </div>
-
-          <div class="instructor-small-capsule" onclick="switchSpotlight('sterling')">
-            <div class="instructor-capsule-img">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Marcus Sterling">
-            </div>
-            <div>
-              <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary);">Marcus Sterling</h4>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Cloud SaaS Architect & Founder</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 7: Testimonial Spotlight --- -->
-  <section class="section-premium-spacing" style="position: relative; overflow: hidden;">
-    <div class="container">
-      <div class="max-w-2xl text-center" style="margin-left: auto; margin-right: auto; margin-bottom: 3rem;">
-        <span class="premium-tag"><i data-lucide="message-square" style="width: 14px; height: 14px;"></i> Alumni Corner</span>
-        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1rem;">Inspiring Student Transformations</h2>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 0;">Discover how graduates launched their digital platforms, landed technical roles, and scaled communities.</p>
-      </div>
-
-      <div class="slider-outer" style="max-width: 900px; margin: 0 auto;">
-        <div class="slider-track-container" style="overflow: hidden;">
-          <div class="slider-track" id="testimonialTrack" style="display: flex; transition: transform 0.5s ease;">
-            
-            <!-- Story 1 -->
-            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
-              <div class="testimonial-quote-banner">
-                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
-                <p class="testimonial-quote-text">
-                  "The Python Deep Learning track was incredible. The mock interactive quizzes and community challenges pushed my skills to the point that I secured a software job within weeks of completing my certification."
-                </p>
-                <div class="testimonial-student-meta">
-                  <div class="student-large-avatar">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Aidan Chen">
-                  </div>
-                  <div style="text-align: left;">
-                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Aidan Chen</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Full Stack Engineer at Stripe</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Story 2 -->
-            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
-              <div class="testimonial-quote-banner">
-                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
-                <p class="testimonial-quote-text">
-                  "Dynamic AI outline engines and diagnostic tools pointed out my weak structural layout practices, which allowed me to focus my efforts. The design system curriculum is world-class."
-                </p>
-                <div class="testimonial-student-meta">
-                  <div class="student-large-avatar">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Sophia Lindqvist">
-                  </div>
-                  <div style="text-align: left;">
-                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Sophia Lindqvist</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">UX Consultant at IKEA</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Story 3 -->
-            <div class="slider-item" style="width: 100%; flex-shrink: 0; padding: 0 1rem;">
-              <div class="testimonial-quote-banner">
-                <span class="quote-icon-decor"><i class="fa-solid fa-quote-left"></i></span>
-                <p class="testimonial-quote-text">
-                  "EduForge provided me with the ultimate tools to package my curriculum. Revenue tracking tools and student control logs were extremely clean to configure."
-                </p>
-                <div class="testimonial-student-meta">
-                  <div class="student-large-avatar">
-                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;" alt="Dave Miller">
-                  </div>
-                  <div style="text-align: left;">
-                    <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0;">Dave Miller</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Founder, SaaS Academy</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Controls -->
-        <div class="slider-controls" style="margin-top: 2rem;">
-          <button class="slider-arrow" id="sliderPrev" aria-label="Previous Slide">
-            <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
-          </button>
-          <div class="slider-dots" id="sliderDots"></div>
-          <button class="slider-arrow" id="sliderNext" aria-label="Next Slide">
-            <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 8: Statistics Band --- -->
-  <section class="stats-band-wrapper">
-    <div class="container">
-      <div class="stats-band-grid">
-        <div class="stat-band-item">
-          <div class="stat-band-val" data-counter-target="15000" data-counter-suffix="+">0</div>
-          <div class="stat-band-lbl">Active Students</div>
-        </div>
-        <div class="stat-band-item">
-          <div class="stat-band-val" data-counter-target="250" data-counter-suffix="+">0</div>
-          <div class="stat-band-lbl">Expert Mentors</div>
-        </div>
-        <div class="stat-band-item">
-          <div class="stat-band-val" data-counter-target="98" data-counter-suffix="%">0</div>
-          <div class="stat-band-lbl">Graduation Rate</div>
-        </div>
-        <div class="stat-band-item">
-          <div class="stat-band-val" data-counter-target="1200000" data-counter-suffix="+">0</div>
-          <div class="stat-band-lbl">Hours Taught</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 9: Community Highlights (Split-Screen) --- -->
-  <section class="section-premium-spacing" style="position: relative; overflow: hidden;">
-    <div class="container">
-      <div class="showcase-split-grid" style="align-items: center;">
-        <div class="community-visual">
-          <div class="slack-window">
-            <div class="slack-sidebar">
-              <div class="slack-server-header">
-                EduForge Guild
-              </div>
-              <div class="slack-channels-list">
-                <div class="slack-channel active"><i data-lucide="hash" style="width:14px;height:14px;"></i> general</div>
-                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> ai-workshop</div>
-                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> design-critique</div>
-                <div class="slack-channel"><i data-lucide="hash" style="width:14px;height:14px;"></i> SaaS-marketing</div>
-              </div>
-            </div>
-            <div class="slack-chat-area">
-              <div class="slack-chat-header">
-                <i data-lucide="hash" style="width:16px;height:16px;"></i> general
-              </div>
-              <div class="slack-messages-feed">
-                <div class="slack-msg">
-                  <div class="slack-msg-avatar" style="background:#4f46e5; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:0.8rem; font-weight:700;">AC</div>
-                  <div class="slack-msg-content">
-                    <div class="slack-msg-meta">
-                      <span class="slack-msg-user">Aidan Chen</span>
-                      <span class="slack-msg-time">5m ago</span>
-                    </div>
-                    <span class="slack-msg-text">Has anyone compiled the TensorFlow model output on AWS Lambda? Getting cache warnings.</span>
-                  </div>
-                </div>
-                <div class="slack-msg">
-                  <div class="slack-msg-avatar" style="background:#06b6d4; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:0.8rem; font-weight:700;">MS</div>
-                  <div class="slack-msg-content">
-                    <div class="slack-msg-meta">
-                      <span class="slack-msg-user">Marcus Sterling</span>
-                      <span class="slack-msg-time">3m ago</span>
-                    </div>
-                    <span class="slack-msg-text">Make sure to package the cache layer within the edge directory config! Checked it yesterday.</span>
-                  </div>
-                </div>
-              </div>
-              <div class="slack-input-box">
-                <div class="slack-input-mock">Message #general</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="community-content" style="text-align: left;">
-          <span class="premium-tag"><i data-lucide="heart" style="width: 14px; height: 14px;"></i> Guild Network</span>
-          <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; text-align: left; color: var(--text-primary);">Collaborate Inside the EduForge Guild</h2>
-          <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 2rem;">
-            Join a thriving community of over 50,000 practitioners. Share code repositories, schedule live peer mockups, and receive direct critiques from professional leads.
-          </p>
-          <div style="display: flex; gap: 2rem; margin-bottom: 2.5rem; color: var(--text-secondary); font-size: 0.95rem;">
-            <div><strong style="color:var(--text-primary); font-size:1.2rem;">8.2K</strong><br>Online Now</div>
-            <div style="border-left:1px solid var(--border-color); padding-left:2rem;"><strong style="color:var(--text-primary); font-size:1.2rem;">120+</strong><br>Active Channels</div>
-            <div style="border-left:1px solid var(--border-color); padding-left:2rem;"><strong style="color:var(--text-primary); font-size:1.2rem;">500+</strong><br>Daily Submissions</div>
-          </div>
-          <a href="learner-dashboard.html" class="btn btn-primary">Join Discussion Forum <i data-lucide="message-square"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- --- Section 10: CTA Section --- -->
-  <section class="section-premium-spacing" style="background-color: var(--bg-surface); position: relative; overflow: hidden;">
-    <div class="container" style="position: relative; z-index: 1;">
-      <div style="text-align: center; max-width: 700px; margin: 0 auto;">
-        <span class="premium-tag" style="margin-left: auto; margin-right: auto;"><i data-lucide="zap" style="width: 14px; height: 14px;"></i> Get Started</span>
-        <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-primary);">Start Building Your Tech Legacy Today</h2>
-        <p style="font-size: 1.15rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-          Sign up for a free student profile, take your first curriculum diagnostic, and validate your career goals.
+        <h2 class="h1-section-title" style="color:white;">Numbers That Speak<br>for Themselves</h2>
+        <p style="color:rgba(255,255,255,0.6); font-size:1.05rem; max-width:500px; margin:0 auto; line-height:1.7;">
+          Real outcomes from real learners who trusted EduForge to level up their careers.
         </p>
-        <div style="max-width: 500px; margin: 0 auto;">
-          <form style="display: flex; padding: 0.4rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" onsubmit="event.preventDefault(); alert('Success! Welcome aboard.');">
-            <input type="email" placeholder="Enter your email address" class="form-control" style="flex: 1; min-width: 150px; background: transparent; border: none; padding: 0.6rem 1rem; font-size: 0.95rem; color: var(--text-primary);" required>
-            <button class="btn btn-primary" type="submit" style="padding: 0.6rem 1.5rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; white-space: nowrap;">Join Free</button>
-          </form>
+      </div>
+
+      <div class="h1-metrics-grid">
+        <div class="h1-metric-item h1-reveal h1-reveal-delay-1">
+          <div class="h1-metric-icon h1-metric-icon-1">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="h1-metric-value" data-count="50000" data-suffix="+">
+            <span>0</span>
+          </div>
+          <div class="h1-metric-label">Active Global Learners</div>
+        </div>
+
+        <div class="h1-metric-item h1-reveal h1-reveal-delay-2">
+          <div class="h1-metric-icon h1-metric-icon-2">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div class="h1-metric-value" data-count="120" data-suffix="K+">
+            <span>0</span>
+          </div>
+          <div class="h1-metric-label">Certificates Awarded</div>
+        </div>
+
+        <div class="h1-metric-item h1-reveal h1-reveal-delay-3">
+          <div class="h1-metric-icon h1-metric-icon-3">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div class="h1-metric-value" data-count="94" data-suffix="%">
+            <span>0</span>
+          </div>
+          <div class="h1-metric-label">Career Outcome Rate</div>
+        </div>
+
+        <div class="h1-metric-item h1-reveal h1-reveal-delay-4">
+          <div class="h1-metric-icon h1-metric-icon-4">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="h1-metric-value" data-count="48" data-suffix="/5.0" data-decimal="1">
+            <span>0</span>
+          </div>
+          <div class="h1-metric-label">Average Course Rating</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- --- Footer Section --- -->
+  <!-- ============================================
+       SECTION 7: INSTRUCTOR SPOTLIGHT
+  ============================================ -->
+  <section class="h1-section" id="instructor-spotlight">
+    <div class="container">
+      <div class="h1-section-header-center h1-reveal">
+        <div class="h1-section-eyebrow">
+          <i class="fa-solid fa-users"></i>
+          Expert Faculty
+        </div>
+        <h2 class="h1-section-title">Learn from People Who<br>Built What You Want to Build</h2>
+        <p class="h1-section-subtitle">Our instructors are practitioners from Google, Stripe, Spotify, and beyond — not
+          just academics. They bring real-world experience to every lesson.</p>
+      </div>
+
+      <div class="h1-instructor-layout">
+        <!-- Visual -->
+        <div class="h1-instructor-visual h1-reveal">
+          <div class="h1-instructor-portrait" id="instrPortrait">
+            <img id="instrPhoto"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
+              alt="Dr. Sarah Jenkins">
+            <div class="h1-instructor-portrait-overlay">
+              <div class="h1-instructor-portrait-name" id="instrPortraitName">Dr. Sarah Jenkins</div>
+              <div class="h1-instructor-portrait-role" id="instrPortraitRole">AI & Machine Learning Lead</div>
+            </div>
+          </div>
+
+          <div class="h1-instructor-floating-stat">
+            <div class="h1-inst-stat-val" id="instrStatVal">18.4K</div>
+            <div class="h1-inst-stat-lbl" id="instrStatLbl">Active Learners</div>
+          </div>
+
+          <!-- Selector -->
+          <div class="h1-instructor-selector">
+            <button class="h1-inst-thumb-btn active" onclick="selectInstructor('jenkins')" id="btn-jenkins"
+              aria-label="Dr. Sarah Jenkins">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop"
+                alt="Sarah Jenkins">
+            </button>
+            <button class="h1-inst-thumb-btn" onclick="selectInstructor('rostova')" id="btn-rostova"
+              aria-label="Elena Rostova">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop"
+                alt="Elena Rostova">
+            </button>
+            <button class="h1-inst-thumb-btn" onclick="selectInstructor('sterling')" id="btn-sterling"
+              aria-label="Marcus Sterling">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop"
+                alt="Marcus Sterling">
+            </button>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="h1-instructor-content h1-reveal h1-reveal-delay-2">
+          <div class="h1-inst-badge-row">
+            <span class="h1-verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Expert</span>
+            <span class="h1-company-badge" id="instrCompany">Ex-Google Brain Director</span>
+          </div>
+
+          <div class="h1-instructor-name" id="instrName">Dr. Sarah Jenkins</div>
+          <div class="h1-instructor-title" id="instrTitle">Principal AI Researcher & Course Creator</div>
+
+          <div class="h1-instructor-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span id="instrRating">4.95 rating</span>
+            <span id="instrReviews">(3,420 reviews)</span>
+          </div>
+
+          <div class="h1-instructor-quote" id="instrQuote">
+            "Teaching is about building the intuition to solve problems that don't exist yet."
+          </div>
+
+          <p class="h1-instructor-bio" id="instrBio">
+            With a PhD in Neural Networks and a decade leading deep learning initiatives at Google Brain, Dr. Jenkins
+            brings unmatched expertise to AI education. Her curriculum bridges theoretical foundations with
+            production-grade implementation.
+          </p>
+
+          <div class="h1-expertise-tags" id="instrTags">
+            <span class="h1-expertise-tag">Deep Learning</span>
+            <span class="h1-expertise-tag">NLP Architectures</span>
+            <span class="h1-expertise-tag">PyTorch / JAX</span>
+            <span class="h1-expertise-tag">ML Systems</span>
+          </div>
+
+          <div class="h1-instructor-impact">
+            <div class="h1-impact-item">
+              <div class="h1-impact-val" id="instrImpact1">18.4K+</div>
+              <div class="h1-impact-lbl" id="instrImpact1Lbl">Active Learners</div>
+            </div>
+            <div class="h1-impact-item">
+              <div class="h1-impact-val" id="instrImpact2">12+</div>
+              <div class="h1-impact-lbl" id="instrImpact2Lbl">AI Projects Built</div>
+            </div>
+            <div class="h1-impact-item">
+              <div class="h1-impact-val" id="instrImpact3">PhD</div>
+              <div class="h1-impact-lbl" id="instrImpact3Lbl">Neural Networks</div>
+            </div>
+          </div>
+
+          <a href="instructor-details.html" class="h1-btn-primary" id="view-instructor-btn">
+            <i class="fa-solid fa-arrow-right"></i>
+            View Full Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 8: STUDENT TESTIMONIALS
+  ============================================ -->
+  <section class="h1-section h1-section-alt" id="testimonials">
+    <div class="container">
+      <div class="h1-section-header-center h1-reveal">
+        <div class="h1-section-eyebrow">
+          <i class="fa-solid fa-quote-left"></i>
+          Alumni Stories
+        </div>
+        <h2 class="h1-section-title">Career Transformations<br>That Started Here</h2>
+        <p class="h1-section-subtitle">Thousands of learners have leveled up, landed jobs, and launched businesses using
+          skills they developed on EduForge.</p>
+      </div>
+
+      <div class="h1-testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="h1-testimonial-card h1-reveal h1-reveal-delay-1">
+          <div class="h1-testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="h1-testimonial-text">
+            "The AI & Deep Learning track was unlike anything I'd encountered. Hands-on labs, real datasets, and Dr.
+            Jenkins' mentorship helped me build production models. Landed a job at a top AI startup within 3 months of
+            completing."
+          </p>
+          <div class="h1-testimonial-author">
+            <img class="h1-test-avatar"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop"
+              alt="Aidan Chen">
+            <div>
+              <div class="h1-test-name">Aidan Chen</div>
+              <div class="h1-test-role">ML Engineer at Cohere</div>
+              <div class="h1-test-outcome"><i class="fa-solid fa-arrow-trend-up"></i> +$48K Salary Increase</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="h1-testimonial-card h1-reveal h1-reveal-delay-2">
+          <div class="h1-testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="h1-testimonial-text">
+            "Elena's UX Design course restructured how I approach product design entirely. The Figma library I built
+            during the course became my first freelance portfolio piece, which led to a full-time offer at IKEA's design
+            team."
+          </p>
+          <div class="h1-testimonial-author">
+            <img class="h1-test-avatar"
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop"
+              alt="Sophia Lindqvist">
+            <div>
+              <div class="h1-test-name">Sophia Lindqvist</div>
+              <div class="h1-test-role">UX Lead at IKEA Digital</div>
+              <div class="h1-test-outcome"><i class="fa-solid fa-arrow-trend-up"></i> Promoted in 6 Months</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="h1-testimonial-card h1-reveal h1-reveal-delay-3">
+          <div class="h1-testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="h1-testimonial-text">
+            "I used EduForge's course creation tools to launch my own SaaS training academy. Marcus's growth hacking
+            framework helped me hit $12K MRR in under 4 months. The platform quality is truly enterprise-grade."
+          </p>
+          <div class="h1-testimonial-author">
+            <img class="h1-test-avatar"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"
+              alt="Dave Miller">
+            <div>
+              <div class="h1-test-name">Dave Miller</div>
+              <div class="h1-test-role">Founder, SaaS Academy</div>
+              <div class="h1-test-outcome"><i class="fa-solid fa-arrow-trend-up"></i> $12K MRR in 4 Months</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 9: LEARNING COMMUNITY
+  ============================================ -->
+  <section class="h1-section" id="community">
+    <div class="container">
+      <div class="h1-community-layout">
+        <!-- Content -->
+        <div class="h1-community-content h1-reveal">
+          <div class="h1-section-eyebrow">
+            <i class="fa-solid fa-heart"></i>
+            Learning Community
+          </div>
+          <h2 class="h1-section-title">Learn Together, Grow<br>Faster — Together</h2>
+          <p class="h1-section-subtitle">
+            Join 50,000+ practitioners in the EduForge Guild. Share projects, get feedback from mentors, collaborate on
+            challenges, and build lasting professional relationships.
+          </p>
+
+          <div class="h1-community-stats">
+            <div class="h1-comm-stat">
+              <div class="h1-comm-stat-val">50K+</div>
+              <div class="h1-comm-stat-lbl">Members</div>
+            </div>
+            <div class="h1-comm-stat">
+              <div class="h1-comm-stat-val">120+</div>
+              <div class="h1-comm-stat-lbl">Channels</div>
+            </div>
+            <div class="h1-comm-stat">
+              <div class="h1-comm-stat-val">8.2K</div>
+              <div class="h1-comm-stat-lbl">Online Now</div>
+            </div>
+          </div>
+
+          <div class="h1-community-perks">
+            <div class="h1-perk">
+              <div class="h1-perk-dot"><i class="fa-solid fa-check"></i></div>
+              <span>Weekly live Q&amp;A sessions with instructors and industry experts</span>
+            </div>
+            <div class="h1-perk">
+              <div class="h1-perk-dot"><i class="fa-solid fa-check"></i></div>
+              <span>Dedicated channels for every course track and skill level</span>
+            </div>
+            <div class="h1-perk">
+              <div class="h1-perk-dot"><i class="fa-solid fa-check"></i></div>
+              <span>Monthly peer project challenges with prizes &amp; portfolio recognition</span>
+            </div>
+            <div class="h1-perk">
+              <div class="h1-perk-dot"><i class="fa-solid fa-check"></i></div>
+              <span>Job board exclusive to EduForge certified graduates</span>
+            </div>
+          </div>
+
+          <a href="learner-dashboard.html" class="h1-btn-primary" id="join-community-btn">
+            <i class="fa-solid fa-users"></i>
+            Join the Community
+          </a>
+        </div>
+
+        <!-- Visual -->
+        <div class="h1-community-visual h1-reveal h1-reveal-delay-2">
+          <div class="h1-community-chat">
+            <div class="h1-chat-topbar">
+              <i class="fa-solid fa-hashtag" style="color:var(--primary); font-size:0.9rem;"></i>
+              <span class="h1-chat-channel-name">ai-workshop</span>
+              <div class="h1-chat-online-count">
+                <span class="h1-chat-online-dot"></span>
+                1,420 online
+              </div>
+            </div>
+
+            <div class="h1-chat-messages">
+              <div class="h1-chat-msg">
+                <div class="h1-chat-avatar h1-chat-av-purple">AC</div>
+                <div class="h1-chat-bubble">
+                  <div class="h1-chat-meta">
+                    <span class="h1-chat-user">Aidan Chen</span>
+                    <span class="h1-chat-time">3 min ago</span>
+                  </div>
+                  <div class="h1-chat-text">Has anyone tried fine-tuning Llama 3 on custom datasets? I keep running into
+                    VRAM issues with 8B on a single A100 🤔</div>
+                </div>
+              </div>
+
+              <div class="h1-chat-msg">
+                <div class="h1-chat-avatar h1-chat-av-cyan">SJ</div>
+                <div class="h1-chat-bubble">
+                  <div class="h1-chat-meta">
+                    <span class="h1-chat-user">Dr. Sarah Jenkins</span>
+                    <span class="h1-chat-time">1 min ago</span>
+                  </div>
+                  <div class="h1-chat-text">Try using QLoRA with 4-bit quantization — cuts VRAM usage by ~70% with
+                    minimal accuracy loss. Check Module 7 resources for the notebook 🚀</div>
+                </div>
+              </div>
+
+              <div class="h1-chat-msg">
+                <div class="h1-chat-avatar h1-chat-av-green">SL</div>
+                <div class="h1-chat-bubble">
+                  <div class="h1-chat-meta">
+                    <span class="h1-chat-user">Sophia Lindqvist</span>
+                    <span class="h1-chat-time">just now</span>
+                  </div>
+                  <div class="h1-chat-text">Also sharing my project from Week 6 in #project-gallery — feedback welcome!
+                    🎉</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="h1-chat-input-area">
+              <div class="h1-chat-input-mock">Message #ai-workshop...</div>
+              <button class="h1-chat-send" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane" style="font-size:0.8rem;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 10: CONVERSION CTA
+  ============================================ -->
+  <section class="h1-cta-section" id="cta-section">
+    <div class="h1-cta-bg"></div>
+    <div class="container">
+      <div class="h1-cta-content h1-reveal">
+        <div class="h1-cta-eyebrow">
+          <i class="fa-solid fa-rocket"></i>
+          Start Learning Today
+        </div>
+        <h2 class="h1-cta-headline">Your Next Career Chapter<br>Starts Right Now</h2>
+        <p class="h1-cta-sub">
+          Join 50,000+ learners who are building the skills, projects, and credentials that employers actually want.
+          First 7 days are completely free.
+        </p>
+
+        <form class="h1-cta-form" onsubmit="event.preventDefault(); window.location.href='register.html';"
+          id="cta-email-form">
+          <input class="h1-cta-input" type="email" placeholder="Enter your email address..." required
+            id="cta-email-input">
+          <button class="h1-cta-submit" type="submit" id="cta-submit-btn">Start Free Trial</button>
+        </form>
+
+        <p class="h1-cta-assurance">
+          <i class="fa-solid fa-shield-check"></i>
+          No credit card required &nbsp;·&nbsp; Cancel anytime &nbsp;·&nbsp; 30-day money-back guarantee
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -746,100 +3999,276 @@
           <a href="home-1.html" class="logo footer-logo">
             <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
           </a>
-          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
-          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
-            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-github"></i></a>
-            <a href="#"><i class="fa-brands fa-discord"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <p style="font-size:0.92rem; line-height:1.7; margin-bottom:1.5rem; color:var(--text-secondary);">
+            Premium AI-powered learning platform for skills that matter. Build projects, earn credentials, and
+            accelerate your career.
+          </p>
+          <div style="display:flex; gap:1rem; font-size:1.1rem; color:var(--text-muted);">
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
+              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
+              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-github"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
+              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
+              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
+              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-youtube"></i></a>
           </div>
         </div>
-        
+
         <div>
-          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Platform</h4>
           <ul class="footer-links">
             <li><a href="courses.html">Course Catalog</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
             <li><a href="services.html">Platform Services</a></li>
             <li><a href="success-stories.html">Success Stories</a></li>
+            <li><a href="instructors.html">Become Instructor</a></li>
           </ul>
         </div>
-        
+
         <div>
-          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Company</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">About EduForge</a></li>
             <li><a href="blog.html">Resources Blog</a></li>
-            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="faq.html">FAQ &amp; Help</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
-        
+
         <div>
-          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
-          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
-          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
-            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
-            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Newsletter</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--text-secondary); line-height:1.6;">Weekly insights
+            on EdTech trends, new courses, and career advice.</p>
+          <form style="display:flex; gap:0.5rem; flex-direction:column;"
+            onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#10b981;font-size:0.85rem;\'>✓ Subscribed! Check your inbox.</p>';">
+            <input type="email" placeholder="Your email" class="form-control"
+              style="padding:0.6rem 0.9rem; font-size:0.85rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit" style="justify-content:center;">Subscribe</button>
           </form>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
-        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div>&copy; 2026 EduForge Inc. — Premium EdTech Platform. All rights reserved.</div>
         <div style="display:flex; gap:1.5rem;">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Lucide Script -->
+  <!-- Scripts -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Main Common Controller JS -->
   <script src="assets/js/main.js"></script>
-  <!-- Instructor Spotlight Switcher -->
+
   <script>
-    function switchSpotlight(educator) {
-      const data = {
+    /* ============================================
+       HOME-1 PAGE-SPECIFIC JAVASCRIPT
+    ============================================ */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Scroll Reveal Observer ---
+      const reveals = document.querySelectorAll('.h1-reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      reveals.forEach(el => revealObserver.observe(el));
+
+      // --- Animated Skill Bars ---
+      const skillBarsContainer = document.getElementById('skillBars');
+      if (skillBarsContainer) {
+        const skillObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const bars = entry.target.querySelectorAll('.h1-skill-bar-fill');
+              bars.forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width');
+                setTimeout(() => { bar.style.width = targetWidth; }, 200);
+              });
+              skillObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        skillObserver.observe(skillBarsContainer);
+      }
+
+      // --- Animated Counters ---
+      const metricItems = document.querySelectorAll('.h1-metric-value[data-count]');
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count'));
+            const suffix = el.getAttribute('data-suffix') || '';
+            const isDecimal = el.getAttribute('data-decimal') === '1';
+            const span = el.querySelector('span');
+            const duration = 2000;
+            const steps = 60;
+            const increment = target / steps;
+            let current = 0;
+            let step = 0;
+
+            const timer = setInterval(() => {
+              step++;
+              current = Math.min(current + increment, target);
+              if (isDecimal) {
+                span.textContent = (current / 10).toFixed(1) + suffix;
+              } else if (target >= 1000) {
+                span.textContent = (current >= 1000 ? (current / 1000).toFixed(0) + 'K' : Math.round(current).toString()) + suffix;
+                if (target >= 50000) {
+                  span.textContent = Math.round(current / 1000) + 'K' + suffix;
+                }
+              } else {
+                span.textContent = Math.round(current) + suffix;
+              }
+              if (step >= steps) clearInterval(timer);
+            }, duration / steps);
+
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      metricItems.forEach(el => counterObserver.observe(el));
+
+      // --- Course Tab Filter ---
+      window.filterCourses = function (category) {
+        const cards = document.querySelectorAll('#coursesGrid .h1-course-card');
+        const tabs = document.querySelectorAll('.h1-tab-btn');
+
+        tabs.forEach(tab => tab.classList.remove('active'));
+        document.getElementById('tab-' + category)?.classList.add('active');
+
+        cards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          if (category === 'all' || cardCat === category) {
+            card.style.display = 'flex';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(12px)';
+            requestAnimationFrame(() => {
+              card.style.transition = 'opacity 0.3s, transform 0.3s';
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      };
+
+      // --- Instructor Spotlight Switcher ---
+      const instructorData = {
         jenkins: {
-          name: "Dr. Sarah Jenkins",
-          title: "Principal AI Researcher",
-          desc: "Ex-Google AI Lab Director, specializing in predictive modeling and deep learning architectures.",
-          photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop"
+          name: 'Dr. Sarah Jenkins',
+          title: 'Principal AI Researcher & Course Creator',
+          company: 'Ex-Google Brain Director',
+          portraitRole: 'AI & Machine Learning Lead',
+          rating: '4.95 rating',
+          reviews: '(3,420 reviews)',
+          quote: '"Teaching is about building the intuition to solve problems that don\'t exist yet."',
+          bio: 'With a PhD in Neural Networks and a decade leading deep learning initiatives at Google Brain, Dr. Jenkins brings unmatched expertise to AI education. Her curriculum bridges theoretical foundations with production-grade implementation.',
+          photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop',
+          statVal: '18.4K',
+          statLbl: 'Active Learners',
+          tags: ['Deep Learning', 'NLP Architectures', 'PyTorch / JAX', 'ML Systems'],
+          impact1: '18.4K+', impact1Lbl: 'Active Learners',
+          impact2: '12+', impact2Lbl: 'AI Projects Built',
+          impact3: 'PhD', impact3Lbl: 'Neural Networks'
         },
         rostova: {
-          name: "Elena Rostova",
-          title: "Design Lead",
-          desc: "Ex-Spotify Designer, builder of global interaction models and scalable graphic libraries.",
-          photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"
+          name: 'Elena Rostova',
+          title: 'Lead Interaction Designer & Design Systems Expert',
+          company: 'Ex-Spotify UX Lead',
+          portraitRole: 'UI/UX Design Masterclass Lead',
+          rating: '4.98 rating',
+          reviews: '(2,980 reviews)',
+          quote: '"Design is not what it looks like — it\'s how it feels and flows in a user\'s hands."',
+          bio: 'Elena led Spotify\'s global design system team for five years, building component libraries used by 400+ designers worldwide. She teaches dynamic interaction models, accessibility, and the balance between product strategy and beautiful visual systems.',
+          photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
+          statVal: '14.2K',
+          statLbl: 'Active Learners',
+          tags: ['Design Systems', 'Figma Advanced', 'Interaction Design', 'Accessibility'],
+          impact1: '14.2K+', impact1Lbl: 'Active Learners',
+          impact2: '40+', impact2Lbl: 'Design Systems Built',
+          impact3: 'MFA', impact3Lbl: 'Interaction Design'
         },
         sterling: {
-          name: "Marcus Sterling",
-          title: "SaaS Architect",
-          desc: "SaaS Developer with 15+ years of production experience in high-performance cloud backends.",
-          photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop"
+          name: 'Marcus Sterling',
+          title: 'Cloud SaaS Architect & Growth Strategist',
+          company: 'Ex-Stripe Founding Engineer',
+          portraitRole: 'Cloud & SaaS Track Lead',
+          rating: '4.92 rating',
+          reviews: '(4,110 reviews)',
+          quote: '"Scalability isn\'t a feature — it\'s the foundation every high-growth system is built upon."',
+          bio: 'As a founding engineer at multiple high-growth SaaS companies, Marcus specializes in Kubernetes, serverless infrastructure, and high-performance APIs handling millions of daily transactions. He brings boardroom strategy and engineering rigor to every lesson.',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
+          statVal: '22.1K',
+          statLbl: 'Active Learners',
+          tags: ['Kubernetes / Docker', 'AWS Solutions', 'API Optimization', 'SaaS Architecture'],
+          impact1: '22.1K+', impact1Lbl: 'Active Learners',
+          impact2: '32M+', impact2Lbl: 'API Req. Managed',
+          impact3: '15+ Yrs', impact3Lbl: 'Cloud Architecture'
         }
       };
 
-      const item = data[educator];
-      if (!item) return;
+      window.selectInstructor = function (key) {
+        const d = instructorData[key];
+        if (!d) return;
 
-      document.getElementById("spotlightPhoto").src = item.photo;
-      document.getElementById("spotlightName").textContent = item.name;
-      document.getElementById("spotlightTitle").textContent = item.title;
-      document.getElementById("spotlightDesc").textContent = item.desc;
+        // Fade out
+        const content = document.querySelector('.h1-instructor-content');
+        const visual = document.querySelector('.h1-instructor-portrait');
+        if (content) { content.style.opacity = '0'; content.style.transform = 'translateX(10px)'; content.style.transition = 'all 0.25s'; }
+        if (visual) { visual.style.opacity = '0'; visual.style.transition = 'opacity 0.25s'; }
 
-      // Toggle active class on list capsules
-      const capsules = document.querySelectorAll(".instructor-small-capsule");
-      capsules.forEach((capsule) => {
-        capsule.classList.remove("active");
-      });
+        setTimeout(() => {
+          document.getElementById('instrPhoto').src = d.photo;
+          document.getElementById('instrPhoto').alt = d.name;
+          document.getElementById('instrPortraitName').textContent = d.name;
+          document.getElementById('instrPortraitRole').textContent = d.portraitRole;
+          document.getElementById('instrStatVal').textContent = d.statVal;
+          document.getElementById('instrStatLbl').textContent = d.statLbl;
+          document.getElementById('instrCompany').textContent = d.company;
+          document.getElementById('instrName').textContent = d.name;
+          document.getElementById('instrTitle').textContent = d.title;
+          document.getElementById('instrRating').textContent = d.rating;
+          document.getElementById('instrReviews').textContent = d.reviews;
+          document.getElementById('instrQuote').textContent = d.quote;
+          document.getElementById('instrBio').textContent = d.bio;
+          document.getElementById('instrImpact1').textContent = d.impact1;
+          document.getElementById('instrImpact1Lbl').textContent = d.impact1Lbl;
+          document.getElementById('instrImpact2').textContent = d.impact2;
+          document.getElementById('instrImpact2Lbl').textContent = d.impact2Lbl;
+          document.getElementById('instrImpact3').textContent = d.impact3;
+          document.getElementById('instrImpact3Lbl').textContent = d.impact3Lbl;
 
-      // Find clicked capsule
-      event.currentTarget.classList.add("active");
-    }
+          const tagsEl = document.getElementById('instrTags');
+          if (tagsEl) {
+            tagsEl.innerHTML = d.tags.map(t => `<span class="h1-expertise-tag">${t}</span>`).join('');
+          }
+
+          // Update selector buttons
+          document.querySelectorAll('.h1-inst-thumb-btn').forEach(btn => btn.classList.remove('active'));
+          document.getElementById('btn-' + key)?.classList.add('active');
+
+          // Fade in
+          if (content) { content.style.opacity = '1'; content.style.transform = 'translateX(0)'; }
+          if (visual) { visual.style.opacity = '1'; }
+        }, 250);
+      };
+    });
   </script>
+
 </body>
+
 </html>

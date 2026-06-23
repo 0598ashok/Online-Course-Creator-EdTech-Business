@@ -8,59 +8,99 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body style="min-height:100vh; display:block;">
+<body class="auth-page" style="position:relative;">
+
+  <!-- Top Bar Actions -->
+  <div style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.75rem; z-index: 10;">
+    <button class="toggle-btn rtl-toggle" id="rtlToggle" aria-label="Toggle RTL"><span>RTL</span></button>
+    <button class="toggle-btn dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
+  </div>
 
   <div class="auth-split">
     
     <!-- Left Banner -->
     <div class="auth-banner">
-      <a href="home-1.html" class="logo" style="color:#ffffff;">
-        <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
-      </a>
-      
       <div>
         <h1 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-display);">Forge Knowledge Into SaaS Reality</h1>
         <p style="color: rgba(255,255,255,0.85); font-size: 1.05rem; line-height: 1.6;">"The interactive dashboards and automatic certificate engines changed how we onboard developers at our agency."</p>
         <span style="font-weight:700; display:block; margin-top:0.75rem;">- Marcus Sterling, Founder of SaaS Labs</span>
       </div>
 
-      <div style="font-size:0.85rem; color: rgba(255,255,255,0.7);">
+      <div style="position: absolute; bottom: 2rem; left: 3rem; font-size:0.85rem; color: rgba(255,255,255,0.7);">
         &copy; 2026 EduForge Inc. Pixel perfect design layouts.
       </div>
     </div>
 
     <!-- Right Box -->
     <div class="auth-box">
-      <div style="width:100%; max-width:400px; text-align:center;">
+      <!-- Clean Natural Form Container -->
+      <div style="width:100%; max-width:440px; text-align:center;">
         
-        <h2 style="margin-bottom:0.5rem; font-family:var(--font-display);">Welcome Back</h2>
-        <p style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:2rem;">Log in to access your dashboard courses.</p>
+        <!-- Centered Logo -->
+        <div style="margin-bottom: 1.25rem; display: flex; justify-content: center;">
+          <a href="home-1.html" class="logo" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.6rem;">
+            <i class="fa-solid fa-graduation-cap" style="color:var(--primary); font-size:1.85rem; filter:drop-shadow(0 2px 8px rgba(142,62,234,0.2)); flex-shrink:0;"></i>
+            <span style="font-family:var(--font-display); font-weight:800; font-size:1.85rem; color:var(--text-primary); letter-spacing:-0.03em;">Edu<span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Forge</span></span>
+          </a>
+        </div>
+        
+        <h2 style="margin-bottom:0.25rem; font-family:var(--font-display); color:var(--text-primary);">Welcome Back</h2>
+        <p style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:1.25rem;">Log in to access your dashboard courses.</p>
 
         <form onsubmit="event.preventDefault(); window.location.href='learner-dashboard.html';">
-          <div class="form-group">
-            <label class="form-label">Email Address</label>
-            <input type="email" placeholder="name@company.com" class="form-control" required>
+          <!-- Email Input with Icon -->
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label" style="margin-bottom: 0.35rem;">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" placeholder="name@company.com" class="form-control" required>
+            </div>
           </div>
           
-          <div class="form-group">
-            <div style="display:flex; justify-content:between; align-items:baseline; margin-bottom:0.5rem;">
+          <!-- Password Input with Icon -->
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">
               <label class="form-label" style="margin:0;">Password</label>
             </div>
-            <input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" class="form-control" required>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" placeholder="••••••••" class="form-control" required>
+            </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; font-size:0.85rem;">
-            <label style="display:flex; align-items:center; gap:0.5rem; color:var(--text-secondary);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.15rem; font-size:0.85rem;">
+            <label style="display:flex; align-items:center; gap:0.5rem; color:var(--text-secondary); cursor:pointer;">
               <input type="checkbox"> Remember me
             </label>
-            <a href="forgot-password.html" style="color:var(--primary); font-weight:600;">Forgot Password?</a>
+            <a href="forgot-password.html" style="color:var(--primary); font-weight:600; text-decoration:none;">Forgot Password?</a>
           </div>
 
-          <button class="btn btn-primary" style="width:100%;" type="submit">Sign In</button>
+          <button class="btn btn-primary" style="width:100%; height:2.75rem; font-weight:700;" type="submit">Sign In</button>
+
+          <!-- Social Logins inside Form -->
+          <div class="social-login-container" style="margin-top: 1.15rem;">
+            <div class="social-divider" style="display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem;">
+              <span style="height: 1px; background: var(--border-color); flex-grow: 1;"></span>
+              <span style="padding: 0 0.75rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Or sign in with</span>
+              <span style="height: 1px; background: var(--border-color); flex-grow: 1;"></span>
+            </div>
+            
+            <div class="social-buttons-row" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+              <a href="#" class="btn social-btn" aria-label="Sign in with Google">
+                <i class="fa-brands fa-google" style="color: #ea4335;"></i>
+              </a>
+              <a href="#" class="btn social-btn" aria-label="Sign in with Facebook">
+                <i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i>
+              </a>
+              <a href="#" class="btn social-btn" aria-label="Sign in with Apple">
+                <i class="fa-brands fa-apple" style="color: var(--text-primary);"></i>
+              </a>
+            </div>
+          </div>
         </form>
 
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:2rem; margin-bottom:0;">
-          Do not have an account? <a href="register.html" style="color:var(--primary); font-weight:600;">Create Free Account</a>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:1.25rem; margin-bottom:0;">
+          Do not have an account? <a href="register.html" style="color:var(--primary); font-weight:600; text-decoration:none;">Create Free Account</a>
         </p>
 
       </div>

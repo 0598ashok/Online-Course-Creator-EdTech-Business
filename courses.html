@@ -3,76 +3,1421 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EduForge Courses - Search and filter our advanced technical curriculums.">
-  <title>EduForge | Course Catalog</title>
+  <meta name="description" content="EduForge Course Catalog — Browse 150+ premium courses in tech, design, business, and AI. Learn from world-class instructors and earn verifiable credentials.">
+  <meta name="keywords" content="online courses, EdTech, programming, design, business, AI courses, certifications, skill development">
+  <title>EduForge | Course Catalog — 150+ Premium Courses</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* ============================================================
+       COURSES PAGE — PREMIUM DESIGN SYSTEM
+    ============================================================ */
+
+    /* ---- Page Hero ---- */
+    .cp-hero {
+      background: linear-gradient(135deg, hsl(268, 80%, 12%) 0%, hsl(268, 60%, 18%) 50%, hsl(255, 85%, 10%) 100%);
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .cp-hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(142, 62, 234,0.2), transparent 70%);
+      top: -200px; right: -100px;
+      pointer-events: none;
+    }
+
+    .cp-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cp-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+
+    .cp-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .cp-hero-title .cp-grad {
+      background: linear-gradient(135deg, #a5b4fc, #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cp-hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    /* Search bar */
+    .cp-search-bar {
+      display: flex;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 580px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s;
+    }
+
+    .cp-search-bar:focus-within {
+      border-color: rgba(165,180,252,0.5);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .cp-search-bar input {
+      flex: 1;
+      padding: 1rem 1.25rem;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      outline: none;
+    }
+
+    .cp-search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+
+    .cp-search-btn {
+      padding: 0.85rem 1.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .cp-search-btn:hover { background: var(--primary-dark, #3730a3); }
+
+    /* Hero stat pills */
+    .cp-hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .cp-hero-stat i { color: #a5b4fc; }
+    .cp-hero-stat strong { color: rgba(255,255,255,0.9); }
+
+    /* Hero right — decorative course card stack */
+    .cp-hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cp-floating-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 220px;
+    }
+
+    .cp-fc-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .cp-fc-val { font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 0.2rem; }
+    .cp-fc-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.45); }
+
+    .cp-fc-1 { position: relative; z-index: 3; animation: cpFloat 5s ease-in-out infinite alternate; }
+    .cp-fc-2 { position: absolute; top: -20px; right: -20px; z-index: 2; animation: cpFloat 5s ease-in-out infinite alternate-reverse; }
+    .cp-fc-3 { position: absolute; bottom: -20px; left: 10px; z-index: 1; animation: cpFloat 6s ease-in-out infinite alternate; }
+
+    @keyframes cpFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-12px); }
+    }
+
+    /* ---- Category Tabs ---- */
+    .cp-cats {
+      padding: 1.25rem 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+
+    .cp-cat-track {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .cp-cat-track::-webkit-scrollbar { display: none; }
+
+    .cp-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      background: transparent;
+      font-family: var(--font-body);
+    }
+
+    .cp-cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cp-cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .cp-cat-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .cp-cat-btn.active .cp-cat-count { background: rgba(255,255,255,0.2); color: white; }
+    .cp-cat-btn:not(.active) .cp-cat-count { background: var(--bg-surface); color: var(--text-muted); }
+
+    /* ---- Section Headers ---- */
+    .cp-section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .cp-section-tag::before {
+      content: '';
+      width: 16px; height: 2px;
+      background: var(--primary);
+      border-radius: 1px;
+    }
+
+    .cp-section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .cp-section-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .cp-split-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.6rem 1.25rem;
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .cp-view-all:hover { background: var(--primary); color: white; }
+
+    /* ---- COURSE CARDS ---- */
+    .cp-course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .cp-course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cp-course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      border-color: var(--primary);
+    }
+
+    .cp-card-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .cp-card-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .cp-course-card:hover .cp-card-thumb img { transform: scale(1.06); }
+
+    .cp-card-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cp-badge-dev { background: rgba(142, 62, 234,0.9); color: white; }
+    .cp-badge-design { background: rgba(153, 123, 244,0.9); color: white; }
+    .cp-badge-biz { background: rgba(207, 71, 235,0.9); color: white; }
+    .cp-badge-ai { background: rgba(139,92,246,0.9); color: white; }
+    .cp-badge-marketing { background: rgba(244,63,94,0.9); color: white; }
+    .cp-badge-data { background: rgba(16,185,129,0.9); color: white; }
+
+    .cp-card-rating-overlay {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(0,0,0,0.65);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .cp-card-rating-overlay i { color: #cf47eb; font-size: 0.7rem; }
+
+    .cp-card-wishlist {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .cp-card-wishlist:hover { background: white; color: #f43f5e; }
+    .cp-card-wishlist.liked { color: #f43f5e; }
+
+    .cp-card-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+    .cp-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cp-meta-item i { font-size: 0.7rem; }
+
+    .cp-level-pill {
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .cp-level-beginner { background: rgba(16,185,129,0.12); color: #059669; }
+    .cp-level-intermediate { background: rgba(207, 71, 235,0.12); color: #d97706; }
+    .cp-level-advanced { background: rgba(239,68,68,0.12); color: #dc2626; }
+
+    .cp-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+      text-decoration: none;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .cp-card-title:hover { color: var(--primary); }
+
+    .cp-card-instructor {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      margin-top: auto;
+    }
+
+    .cp-instructor-avatar {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .cp-instructor-name {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .cp-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.4rem;
+      border-top: 1px solid var(--border-color);
+      gap: 0.75rem;
+    }
+
+    .cp-price-block { display: flex; align-items: baseline; gap: 0.4rem; }
+    .cp-price { font-size: 1.2rem; font-weight: 900; color: var(--primary); }
+    .cp-price-original { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; }
+
+    .cp-enroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      font-family: var(--font-body);
+      white-space: nowrap;
+    }
+
+    .cp-enroll-btn:hover { background: var(--primary-dark, #3730a3); transform: translateY(-1px); }
+
+    /* ---- FEATURED COURSE (Wide Hero Card) ---- */
+    .cp-featured-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      margin-bottom: 2rem;
+      transition: box-shadow 0.3s;
+    }
+
+    .cp-featured-hero:hover { box-shadow: 0 24px 60px rgba(142, 62, 234,0.12); }
+
+    .cp-featured-img {
+      position: relative;
+      min-height: 360px;
+    }
+
+    .cp-featured-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .cp-featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(142, 62, 234,0.6) 0%, rgba(153, 123, 244,0.3) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+
+    .cp-featured-play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .cp-featured-play:hover { transform: translate(-50%,-50%) scale(1.1); background: white; }
+
+    .cp-featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(207, 71, 235,0.9);
+      color: white;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 0.75rem;
+    }
+
+    .cp-featured-overlay h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1.3;
+    }
+
+    .cp-featured-body {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cp-featured-title { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); line-height: 1.3; margin-bottom: 1rem; }
+
+    .cp-featured-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.25rem; }
+
+    .cp-featured-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cp-featured-points li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .cp-featured-points li i { color: var(--primary); font-size: 0.75rem; }
+
+    .cp-featured-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cp-featured-stats {
+      display: flex;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-featured-stat-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
+    .cp-featured-stat-item i { color: var(--primary); }
+
+    /* ---- POPULAR CATEGORIES ---- */
+    .cp-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cp-category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.75rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-category-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .cp-category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+
+    .cp-category-card:hover::before { opacity: 1; }
+
+    .cp-cat-card-1::before { background: linear-gradient(90deg, #8e3eea, #cf47eb); }
+    .cp-cat-card-2::before { background: linear-gradient(90deg, #754cf0, #997bf4); }
+    .cp-cat-card-3::before { background: linear-gradient(90deg, #d97706, #cf47eb); }
+    .cp-cat-card-4::before { background: linear-gradient(90deg, #cf47eb, #e879f9); }
+    .cp-cat-card-5::before { background: linear-gradient(90deg, #dc2626, #f43f5e); }
+    .cp-cat-card-6::before { background: linear-gradient(90deg, #059669, #10b981); }
+    .cp-cat-card-7::before { background: linear-gradient(90deg, #0284c7, #0ea5e9); }
+    .cp-cat-card-8::before { background: linear-gradient(90deg, #9333ea, #c026d3); }
+
+    .cp-cat-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .cp-cat-icon-purple { background: rgba(142, 62, 234,0.1); color: #8e3eea; }
+    .cp-cat-icon-cyan { background: rgba(153, 123, 244,0.1); color: #754cf0; }
+    .cp-cat-icon-amber { background: rgba(207, 71, 235,0.1); color: #d97706; }
+    .cp-cat-icon-violet { background: rgba(207, 71, 235,0.1); color: #cf47eb; }
+    .cp-cat-icon-rose { background: rgba(244,63,94,0.1); color: #dc2626; }
+    .cp-cat-icon-green { background: rgba(16,185,129,0.1); color: #059669; }
+    .cp-cat-icon-blue { background: rgba(14,165,233,0.1); color: #0284c7; }
+    .cp-cat-icon-fuchsia { background: rgba(192,38,211,0.1); color: #9333ea; }
+
+    .cp-cat-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .cp-cat-count-lbl { font-size: 0.75rem; color: var(--text-muted); }
+
+    .cp-cat-arrow {
+      margin-top: auto;
+      align-self: flex-end;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .cp-category-card:hover .cp-cat-arrow { color: var(--primary); transform: translateX(3px); }
+
+    /* ---- LEARNING PATHS ---- */
+    .cp-paths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .cp-path-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .cp-path-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+
+    .cp-path-header {
+      padding: 1.75rem 1.75rem 1.25rem;
+      position: relative;
+    }
+
+    .cp-path-gradient-1 { background: linear-gradient(135deg, rgba(142, 62, 234,0.08), rgba(207, 71, 235,0.05)); }
+    .cp-path-gradient-2 { background: linear-gradient(135deg, rgba(153, 123, 244,0.08), rgba(14,165,233,0.05)); }
+    .cp-path-gradient-3 { background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.05)); }
+
+    .cp-path-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cp-path-title { font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem; }
+    .cp-path-desc { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1rem; }
+
+    .cp-path-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cp-path-step {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1.75rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .cp-path-step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .cp-path-step.done .cp-path-step-num {
+      background: rgba(16,185,129,0.12);
+      border-color: rgba(16,185,129,0.3);
+      color: #059669;
+    }
+
+    .cp-path-step-label { flex: 1; font-weight: 500; }
+    .cp-path-step-hrs { color: var(--text-muted); font-size: 0.72rem; }
+
+    .cp-path-footer {
+      padding: 1.25rem 1.75rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cp-path-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .cp-path-meta strong { color: var(--text-primary); }
+
+    /* ---- TOP INSTRUCTORS ---- */
+    .cp-instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cp-instructor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .cp-instructor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+
+    .cp-instr-avatar-wrap {
+      position: relative;
+      width: 80px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .cp-instr-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border-color);
+      transition: border-color 0.3s;
+    }
+
+    .cp-instructor-card:hover .cp-instr-avatar { border-color: var(--primary); }
+
+    .cp-instr-verified {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 22px; height: 22px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 2px solid var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      color: white;
+    }
+
+    .cp-instr-name { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem; }
+    .cp-instr-role { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+    .cp-instr-stats {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cp-instr-stat { text-align: center; }
+    .cp-instr-stat-val { font-size: 0.9rem; font-weight: 800; color: var(--text-primary); }
+    .cp-instr-stat-lbl { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .cp-instr-courses-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      background: rgba(142, 62, 234,0.08);
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ---- STUDENT SUCCESS STORIES ---- */
+    .cp-testimonials-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .cp-testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .cp-testimonial-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 12px 40px rgba(142, 62, 234,0.08);
+    }
+
+    .cp-testimonial-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem; left: 1.5rem;
+      font-size: 6rem;
+      font-family: Georgia, serif;
+      color: var(--primary);
+      opacity: 0.08;
+      line-height: 1;
+    }
+
+    .cp-testimonial-card.featured {
+      background: linear-gradient(135deg, rgba(142, 62, 234,0.06), rgba(207, 71, 235,0.04));
+      border-color: rgba(142, 62, 234,0.2);
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cp-stars { color: #cf47eb; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 1px; }
+    .cp-testimonial-text { font-size: 0.88rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 1.5rem; font-style: italic; }
+    .cp-testimonial-card.featured .cp-testimonial-text { font-size: 1rem; line-height: 1.75; }
+
+    .cp-testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cp-author-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .cp-author-name { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.15rem; }
+    .cp-author-meta { font-size: 0.73rem; color: var(--text-muted); }
+
+    .cp-outcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    .cp-outcome-green { background: rgba(16,185,129,0.1); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+
+    /* ---- COURSE BENEFITS ---- */
+    .cp-benefits-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .cp-benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cp-benefit-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .cp-benefit-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .cp-benefit-title { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem; }
+    .cp-benefit-desc { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* Visual mock panel */
+    .cp-benefits-visual {
+      position: relative;
+    }
+
+    .cp-cert-mockup {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+    }
+
+    .cp-cert-logo { font-size: 1.1rem; font-weight: 900; color: var(--primary); margin-bottom: 1.5rem; }
+
+    .cp-cert-seal {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #cf47eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 8px 24px rgba(142, 62, 234,0.3);
+    }
+
+    .cp-cert-title-text { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    .cp-cert-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem; }
+    .cp-cert-course { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .cp-cert-divider { height: 1px; background: var(--border-color); margin: 1rem 0; }
+    .cp-cert-meta { display: flex; justify-content: space-around; }
+    .cp-cert-meta-item { text-align: center; }
+    .cp-cert-meta-val { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+    .cp-cert-meta-lbl { font-size: 0.65rem; color: var(--text-muted); }
+
+    .cp-cert-floating-badge {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cp-cert-floating-badge-1 { bottom: -20px; left: -40px; }
+    .cp-cert-floating-badge-2 { top: -20px; right: -30px; }
+
+    .cp-cert-badge-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* ---- CERT PROCESS ---- */
+    .cp-cert-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .cp-cert-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), #cf47eb, #997bf4);
+      z-index: 0;
+    }
+
+    .cp-cert-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cp-cert-step-circle {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s;
+      box-shadow: 0 0 0 6px var(--bg-body);
+    }
+
+    .cp-cert-step:hover .cp-cert-step-circle {
+      border-color: var(--primary);
+      background: rgba(142, 62, 234,0.06);
+      box-shadow: 0 0 0 6px var(--bg-body), 0 0 20px rgba(142, 62, 234,0.15);
+    }
+
+    .cp-cert-step-title { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.4rem; }
+    .cp-cert-step-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* ---- FAQ ---- */
+    .cp-faq-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .cp-faq-sticky { position: sticky; top: 160px; }
+
+    .cp-faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .cp-faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .cp-faq-item.open { border-color: var(--primary); }
+
+    .cp-faq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .cp-faq-q { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+    .cp-faq-item.open .cp-faq-q { color: var(--primary); }
+
+    .cp-faq-toggle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    .cp-faq-item.open .cp-faq-toggle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      transform: rotate(45deg);
+    }
+
+    .cp-faq-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .cp-faq-ans { padding: 0 1.5rem 1.2rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ---- CTA SECTION ---- */
+    .cp-cta {
+      background: linear-gradient(135deg, hsl(268, 80%, 20%) 0%, hsl(290, 80%, 20%) 50%, hsl(255, 85%, 15%) 100%);
+      border-radius: 24px;
+      padding: 4.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .cp-cta-content { position: relative; z-index: 1; }
+
+    .cp-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .cp-cta-sub { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 540px; margin: 0 auto 2rem; }
+
+    .cp-cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+
+    .cp-cta-btn-primary {
+      padding: 0.95rem 2rem;
+      background: white;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .cp-cta-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+
+    .cp-cta-btn-outline {
+      padding: 0.95rem 2rem;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .cp-cta-btn-outline:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+    .cp-cta-trust {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .cp-cta-trust-item i { color: rgba(165,180,252,0.8); }
+
+    /* ---- SCROLL REVEAL ---- */
+    .cp-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .cp-reveal.from-left { transform: translateX(-24px); }
+    .cp-reveal.from-right { transform: translateX(24px); }
+    .cp-reveal.visible { opacity: 1; transform: translate(0); }
+
+    .cp-d1 { transition-delay: 0.1s; }
+    .cp-d2 { transition-delay: 0.18s; }
+    .cp-d3 { transition-delay: 0.26s; }
+    .cp-d4 { transition-delay: 0.34s; }
+    .cp-d5 { transition-delay: 0.42s; }
+    .cp-d6 { transition-delay: 0.5s; }
+
+    /* ---- FILTER BAR ---- */
+    .cp-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      flex-wrap: wrap;
+    }
+
+    .cp-filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cp-sort-select {
+      padding: 0.5rem 1rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      margin-left: auto;
+    }
+
+    .cp-results-count {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .cp-results-count strong { color: var(--text-primary); }
+
+    /* Section spacing */
+    .cp-section { padding: 5rem 0; }
+    .cp-section-alt { padding: 5rem 0; background: var(--bg-surface); }
+
+    /* Dark mode adjustments */
+    .dark .cp-hero { background: linear-gradient(135deg, hsl(268, 60%, 8%) 0%, hsl(268, 50%, 12%) 50%, hsl(255, 70%, 8%) 100%); }
+    .dark .cp-cta { background: linear-gradient(135deg, hsl(268, 80%, 14%) 0%, hsl(290, 80%, 14%) 50%, hsl(255, 85%, 10%) 100%); }
+    .dark .cp-cert-mockup { background: var(--bg-card); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1200px) {
+      .cp-course-grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-instructors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .cp-categories-grid { grid-template-columns: repeat(4, 1fr); }
+      .cp-paths-grid { grid-template-columns: 1fr 1fr; }
+      .cp-featured-hero { grid-template-columns: 1fr; }
+      .cp-featured-img { min-height: 260px; }
+      .cp-benefits-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .cp-faq-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cp-faq-sticky { position: static; }
+      .cp-testimonials-layout { grid-template-columns: 1fr; }
+      .cp-testimonial-card.featured { grid-row: span 1; }
+      .cp-cert-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .cp-cert-steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .cp-course-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .cp-categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-paths-grid { grid-template-columns: 1fr; }
+      .cp-instructors-grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-split-header { flex-direction: column; align-items: flex-start; }
+      .cp-hero-stats { gap: 1.25rem; }
+      .cp-cert-steps { grid-template-columns: repeat(2, 1fr); }
+      .cp-cta { padding: 3rem 1.5rem; }
+      .cp-hero { padding: 3.5rem 0 3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .cp-categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-instructors-grid { grid-template-columns: 1fr 1fr; }
+      .cp-cert-steps { grid-template-columns: 1fr; }
+      .cp-course-grid { max-width: 100%; }
+      .cp-cta-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- --- Sticky Navbar --- -->
+  <!-- ============================================================ NAVBAR ============================================================ -->
   <header class="header">
     <div class="container nav-wrapper">
       <a href="home-1.html" class="logo">
         <i data-lucide="graduation-cap"></i>
         Edu<span>Forge</span>
       </a>
-      
-      <!-- Nav Items -->
       <nav>
         <ul class="nav-menu" id="navMenu">
           <li class="dropdown">
             <a href="#" class="nav-link">Home <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="home-1.html" class="dropdown-item">
-                <div class="dropdown-icon primary-light">
-                  <i data-lucide="cpu"></i>
-                </div>
+                <div class="dropdown-icon primary-light"><i data-lucide="cpu"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Home 1 (AI Platform)</div>
-                  <div class="dropdown-desc">AI-powered course creator & engine</div>
+                  <div class="dropdown-desc">AI-powered course creator &amp; engine</div>
                 </div>
               </a>
               <a href="home-2.html" class="dropdown-item">
-                <div class="dropdown-icon secondary-light">
-                  <i data-lucide="users"></i>
-                </div>
+                <div class="dropdown-icon secondary-light"><i data-lucide="users"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Home 2 (Creator Economy)</div>
-                  <div class="dropdown-desc">Monetize content & scale learning</div>
+                  <div class="dropdown-desc">Monetize content &amp; scale learning</div>
                 </div>
               </a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="courses.html" class="nav-link active">Courses</a></li>
           <li><a href="blog.html" class="nav-link">Blog</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li class="dropdown">
             <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="admin-dashboard.html" class="dropdown-item">
-                <div class="dropdown-icon accent-light">
-                  <i data-lucide="shield"></i>
-                </div>
+                <div class="dropdown-icon accent-light"><i data-lucide="shield"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Admin Dashboard</div>
-                  <div class="dropdown-desc">Manage users, metrics & billing</div>
+                  <div class="dropdown-desc">Manage users, metrics &amp; billing</div>
                 </div>
               </a>
               <a href="learner-dashboard.html" class="dropdown-item">
-                <div class="dropdown-icon primary-light">
-                  <i data-lucide="book-open"></i>
-                </div>
+                <div class="dropdown-icon primary-light"><i data-lucide="book-open"></i></div>
                 <div class="dropdown-content">
                   <div class="dropdown-title">Learner Dashboard</div>
-                  <div class="dropdown-desc">Track progress, certificates & quizzes</div>
+                  <div class="dropdown-desc">Track progress, certificates &amp; quizzes</div>
                 </div>
               </a>
             </div>
           </li>
-          <!-- Mobile Specific Actions -->
           <li class="nav-actions mobile-active" id="navActions">
             <div class="mobile-actions-grid">
               <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
@@ -85,275 +1430,1077 @@
           </li>
         </ul>
       </nav>
-
-      <!-- Right Header Actions -->
       <div class="nav-actions">
         <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
         <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
         <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
-        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Enroll Now</a>
       </div>
-
-      <!-- Hamburger mobile toggle -->
       <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
         <i data-lucide="menu"></i>
       </button>
     </div>
   </header>
 
-  <!-- Hero header -->
-  <section class="section-padding" style="background: var(--bg-surface); padding-top: 3rem; padding-bottom: 3rem;">
+  <!-- ============================================================
+       SECTION 1: HERO
+  ============================================================ -->
+  <section class="cp-hero" id="cp-hero">
+    <div class="cp-hero-glow"></div>
     <div class="container">
-      <h1>Courses <span class="text-gradient">Catalog</span></h1>
-      <p style="margin:0;">Explore professional learning materials calibrated for real-world application.</p>
-    </div>
-  </section>
+      <div style="display:grid; grid-template-columns:1fr auto; gap:4rem; align-items:center;" class="cp-hero-inner">
+        <div class="cp-reveal">
+          <span class="cp-hero-tag">
+            <i class="fa-solid fa-graduation-cap"></i>
+            150+ Premium Courses Available
+          </span>
+          <h1 class="cp-hero-title">
+            Learn Skills That<br>
+            <span class="cp-grad">Open Doors</span> to Your<br>
+            Dream Career.
+          </h1>
+          <p class="cp-hero-sub">
+            World-class courses in tech, design, business, and AI — taught by industry experts, verified by top companies, and built for real career results.
+          </p>
 
-  <!-- Filter & Catalog Main -->
-  <section class="section-padding">
-    <div class="container">
-      <div style="display:grid; grid-template-columns: 280px 1fr; gap:2.5rem; align-items: flex-start;" id="catalogGrid">
-        
-        <!-- Sidebar Filters -->
-        <aside class="card" style="padding:1.5rem; position:sticky; top:6rem;">
-          <h4 style="margin-bottom:1.25rem;"><i data-lucide="sliders" style="width:18px;height:18px;vertical-align:middle;"></i> Filters</h4>
-          
-          <!-- Search box -->
-          <div class="form-group">
-            <label class="form-label">Search</label>
-            <input type="text" id="courseSearch" placeholder="Type keyword..." class="form-control" oninput="filterCourses()">
+          <div class="cp-search-bar" role="search">
+            <input type="text" id="cpHeroSearch" placeholder="Search courses, topics, or instructors..." aria-label="Search courses">
+            <button class="cp-search-btn" onclick="cpRunSearch()" id="cp-search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
           </div>
 
-          <!-- Category -->
-          <div class="form-group">
-            <label class="form-label">Category</label>
-            <div style="display:flex; flex-direction:column; gap:0.5rem;">
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="category" value="Development" onchange="filterCourses()"> Software Dev
-              </label>
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="category" value="Design" onchange="filterCourses()"> UI/UX Design
-              </label>
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="category" value="Marketing" onchange="filterCourses()"> Marketing & SaaS
-              </label>
+          <div class="cp-hero-stats">
+            <div class="cp-hero-stat">
+              <i class="fa-solid fa-book-open"></i>
+              <span><strong>150+</strong> Courses</span>
+            </div>
+            <div class="cp-hero-stat">
+              <i class="fa-solid fa-users"></i>
+              <span><strong>50K+</strong> Learners</span>
+            </div>
+            <div class="cp-hero-stat">
+              <i class="fa-solid fa-star"></i>
+              <span><strong>4.9</strong> Avg. Rating</span>
+            </div>
+            <div class="cp-hero-stat">
+              <i class="fa-solid fa-certificate"></i>
+              <span><strong>120K+</strong> Certs Issued</span>
             </div>
           </div>
+        </div>
 
-          <!-- Difficulty -->
-          <div class="form-group">
-            <label class="form-label">Difficulty</label>
-            <div style="display:flex; flex-direction:column; gap:0.5rem;">
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="difficulty" value="Beginner" onchange="filterCourses()"> Beginner
-              </label>
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="difficulty" value="Intermediate" onchange="filterCourses()"> Intermediate
-              </label>
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.95rem;">
-                <input type="checkbox" name="difficulty" value="Advanced" onchange="filterCourses()"> Advanced
-              </label>
-            </div>
-          </div>
-
-          <!-- Price filter toggle -->
-          <div class="form-group">
-            <label class="form-label">Pricing Mode</label>
-            <select class="form-control" id="priceFilter" onchange="filterCourses()">
-              <option value="all">All Pricing</option>
-              <option value="under100">Under $100</option>
-              <option value="over100">Over $100</option>
-            </select>
-          </div>
-
-          <button class="btn btn-secondary btn-sm" style="width:100%; margin-top:1rem;" onclick="resetFilters()">Reset Filters</button>
-        </aside>
-
-        <!-- Course Cards Area -->
-        <div>
-          <!-- Results Count -->
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;" id="resultsHeading">
-            <div style="color:var(--text-secondary);" id="catalogCount">Showing 3 courses</div>
+        <!-- Hero Visual Cards -->
+        <div class="cp-hero-visual cp-reveal cp-d2" style="position:relative; width:280px; height:260px; flex-shrink:0;">
+          <div class="cp-floating-card cp-fc-1">
+            <div class="cp-fc-icon" style="background:rgba(165,180,252,0.15);color:#a5b4fc;"><i class="fa-solid fa-chart-line"></i></div>
             <div>
-              <select class="form-control" style="padding:0.4rem 0.8rem; font-size:0.9rem;" id="sortSelect" onchange="sortCourses()">
-                <option value="default">Sort: Default</option>
-                <option value="priceLow">Price: Low to High</option>
-                <option value="priceHigh">Price: High to Low</option>
-              </select>
+              <div class="cp-fc-val">94%</div>
+              <div class="cp-fc-lbl">Career Success Rate</div>
             </div>
           </div>
-
-          <!-- Catalog List Grid -->
-          <div class="card-grid" id="catalogCoursesGrid">
-            <!-- Course Card 1 -->
-            <div class="card course-card-item" data-category="Development" data-difficulty="Advanced" data-price="199">
-              <div class="card-img">
-                <span class="badge badge-primary card-tag">Development</span>
-                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" alt="Python AI">
-              </div>
-              <div class="card-body">
-                <div class="card-meta">
-                  <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 42 Hours</span>
-                  <span><i data-lucide="star" style="width:14px;height:14px;display:inline;color:var(--accent);"></i> 4.9 (1.2K)</span>
-                </div>
-                <h3 class="card-title"><a href="course-details.html">Python Deep Learning & AI Algorithms Masterclass</a></h3>
-                <p class="card-desc">Construct neural networks, utilize TensorFlow models, and deploy intelligence models globally.</p>
-              </div>
-              <div class="card-footer">
-                <span>By <strong>Dr. Sarah Jenkins</strong></span>
-                <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$199</span>
-              </div>
-            </div>
-
-            <!-- Course Card 2 -->
-            <div class="card course-card-item" data-category="Design" data-difficulty="Intermediate" data-price="149">
-              <div class="card-img">
-                <span class="badge badge-secondary card-tag">Design</span>
-                <img src="https://images.unsplash.com/photo-1561070791-26c113006238?q=80&w=600&auto=format&fit=crop" alt="UX Design">
-              </div>
-              <div class="card-body">
-                <div class="card-meta">
-                  <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 28 Hours</span>
-                  <span><i data-lucide="star" style="width:14px;height:14px;display:inline;color:var(--accent);"></i> 4.8 (850)</span>
-                </div>
-                <h3 class="card-title"><a href="course-details.html">Enterprise Product UX/UI Masterclass</a></h3>
-                <p class="card-desc">Master design psychology, system libraries, Figma structures, and prototyping methods.</p>
-              </div>
-              <div class="card-footer">
-                <span>By <strong>Alex Carter</strong></span>
-                <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$149</span>
-              </div>
-            </div>
-
-            <!-- Course Card 3 -->
-            <div class="card course-card-item" data-category="Marketing" data-difficulty="Beginner" data-price="99">
-              <div class="card-img">
-                <span class="badge badge-accent card-tag">Marketing</span>
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" alt="SaaS Marketing">
-              </div>
-              <div class="card-body">
-                <div class="card-meta">
-                  <span><i data-lucide="clock" style="width:14px;height:14px;display:inline;"></i> 20 Hours</span>
-                  <span><i data-lucide="star" style="width:14px;height:14px;display:inline;color:var(--accent);"></i> 4.6 (430)</span>
-                </div>
-                <h3 class="card-title"><a href="course-details.html">SaaS Growth Funnels & SEO Scaling</a></h3>
-                <p class="card-desc">Generate organic sales pipelines, deploy email drip funnels, and capture analytic metrics.</p>
-              </div>
-              <div class="card-footer">
-                <span>By <strong>Maria Silva</strong></span>
-                <span style="font-weight:700; color:var(--primary); font-size:1.15rem;">$99</span>
-              </div>
+          <div class="cp-floating-card cp-fc-2">
+            <div class="cp-fc-icon" style="background:rgba(16,185,129,0.15);color:#10b981;"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <div class="cp-fc-val">4.9 ★</div>
+              <div class="cp-fc-lbl">Course Quality</div>
             </div>
           </div>
-
-          <!-- Pagination -->
-          <div style="display:flex; justify-content:center; gap:0.5rem; margin-top:4rem;">
-            <button class="btn btn-secondary btn-sm" disabled><i data-lucide="chevron-left"></i></button>
-            <button class="btn btn-primary btn-sm">1</button>
-            <button class="btn btn-secondary btn-sm" onclick="alert('Navigating to Page 2...')">2</button>
-            <button class="btn btn-secondary btn-sm" onclick="alert('Navigating to Page 3...')">3</button>
-            <button class="btn btn-secondary btn-sm" onclick="alert('Navigating to Page 2...')"><i data-lucide="chevron-right"></i></button>
+          <div class="cp-floating-card cp-fc-3">
+            <div class="cp-fc-icon" style="background:rgba(207, 71, 235,0.15);color:#cf47eb;"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <div class="cp-fc-val">48h</div>
+              <div class="cp-fc-lbl">Avg. to Certificate</div>
+            </div>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Inline Filtering Script -->
-  <script>
-    function filterCourses() {
-      const query = document.getElementById("courseSearch").value.toLowerCase();
-      const priceFilter = document.getElementById("priceFilter").value;
-      
-      // Get category checkboxes
-      const catCheckboxes = document.querySelectorAll('input[name="category"]:checked');
-      const selectedCats = Array.from(catCheckboxes).map(cb => cb.value);
+  <!-- ============================================================
+       STICKY CATEGORY FILTER TABS
+  ============================================================ -->
+  <div class="cp-cats" id="cp-cats">
+    <div class="container">
+      <div class="cp-cat-track" id="cpCatTrack">
+        <button class="cp-cat-btn active" data-cat="all" onclick="cpFilterByCategory('all', this)" id="cat-all">
+          <i class="fa-solid fa-border-all" style="font-size:0.75rem;"></i> All Courses <span class="cp-cat-count">150</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="Development" onclick="cpFilterByCategory('Development', this)" id="cat-dev">
+          <i class="fa-solid fa-code" style="font-size:0.75rem;"></i> Development <span class="cp-cat-count">48</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="Design" onclick="cpFilterByCategory('Design', this)" id="cat-design">
+          <i class="fa-solid fa-pen-ruler" style="font-size:0.75rem;"></i> Design <span class="cp-cat-count">32</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="AI" onclick="cpFilterByCategory('AI', this)" id="cat-ai">
+          <i class="fa-solid fa-brain" style="font-size:0.75rem;"></i> AI &amp; ML <span class="cp-cat-count">28</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="Business" onclick="cpFilterByCategory('Business', this)" id="cat-biz">
+          <i class="fa-solid fa-briefcase" style="font-size:0.75rem;"></i> Business <span class="cp-cat-count">22</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="Marketing" onclick="cpFilterByCategory('Marketing', this)" id="cat-mkt">
+          <i class="fa-solid fa-bullhorn" style="font-size:0.75rem;"></i> Marketing <span class="cp-cat-count">14</span>
+        </button>
+        <button class="cp-cat-btn" data-cat="Data" onclick="cpFilterByCategory('Data', this)" id="cat-data">
+          <i class="fa-solid fa-database" style="font-size:0.75rem;"></i> Data Science <span class="cp-cat-count">6</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
-      // Get difficulty checkboxes
-      const diffCheckboxes = document.querySelectorAll('input[name="difficulty"]:checked');
-      const selectedDiffs = Array.from(diffCheckboxes).map(cb => cb.value);
+  <!-- ============================================================
+       SECTION 2: FEATURED COURSE (Hero Card)
+  ============================================================ -->
+  <section class="cp-section" id="cp-featured">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Featured This Week</div>
+          <h2 class="cp-section-title">Editor's Pick</h2>
+        </div>
+      </div>
 
-      const items = document.querySelectorAll(".course-card-item");
-      let visibleCount = 0;
+      <!-- Featured Wide Card -->
+      <div class="cp-featured-hero cp-reveal cp-d1">
+        <div class="cp-featured-img">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=900&auto=format&fit=crop" alt="Deep Learning & AI">
+          <div class="cp-featured-overlay">
+            <div class="cp-featured-play" id="featured-play-btn" onclick="alert('Launching course preview...')">
+              <i class="fa-solid fa-play" style="margin-left:4px;"></i>
+            </div>
+            <div class="cp-featured-badge"><i class="fa-solid fa-fire"></i> Bestseller 2026</div>
+            <h3>Preview the curriculum — 42 hours of expert-led content</h3>
+          </div>
+        </div>
+        <div class="cp-featured-body">
+          <div>
+            <div style="display:flex; gap:0.6rem; margin-bottom:1rem; flex-wrap:wrap;">
+              <span class="cp-card-badge cp-badge-ai">AI &amp; ML</span>
+              <span class="cp-level-pill cp-level-advanced">Advanced</span>
+              <div class="cp-meta-item" style="color:var(--text-muted);"><i class="fa-solid fa-star" style="color:#cf47eb;"></i> 4.9 <span style="color:var(--text-muted);">(1,284 reviews)</span></div>
+            </div>
+            <div class="cp-featured-title">Deep Learning &amp; AI Algorithms Masterclass with Python &amp; TensorFlow</div>
+            <p class="cp-featured-desc">Build production-ready neural networks, deploy computer vision models, and master NLP pipelines. The most comprehensive AI course on EduForge, trusted by engineers at Google, Meta, and DeepMind.</p>
+            <ul class="cp-featured-points">
+              <li><i class="fa-solid fa-circle-check"></i> Build 12 real-world AI projects from scratch</li>
+              <li><i class="fa-solid fa-circle-check"></i> TensorFlow 2.x, PyTorch, Scikit-Learn deep dives</li>
+              <li><i class="fa-solid fa-circle-check"></i> Deploy models to AWS, GCP &amp; Azure cloud</li>
+              <li><i class="fa-solid fa-circle-check"></i> Verifiable certificate upon completion</li>
+            </ul>
+            <div class="cp-featured-stats">
+              <div class="cp-featured-stat-item"><i class="fa-solid fa-clock"></i> 42 Hours</div>
+              <div class="cp-featured-stat-item"><i class="fa-solid fa-users"></i> 18,400 enrolled</div>
+              <div class="cp-featured-stat-item"><i class="fa-solid fa-book"></i> 186 Lessons</div>
+              <div class="cp-featured-stat-item"><i class="fa-solid fa-infinity"></i> Lifetime Access</div>
+            </div>
+          </div>
+          <div class="cp-featured-cta" style="margin-top:1.5rem;">
+            <div class="cp-price-block">
+              <span class="cp-price" style="font-size:1.5rem;">$199</span>
+              <span class="cp-price-original">$349</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" style="padding:0.75rem 1.5rem; font-size:0.9rem;" id="featured-enroll">
+              <i class="fa-solid fa-rocket" style="font-size:0.75rem;"></i> Enroll Now
+            </a>
+            <button style="padding:0.75rem; background:transparent; border:1.5px solid var(--border-color); border-radius:8px; cursor:pointer; color:var(--text-secondary); transition:all 0.2s;" title="Add to Wishlist" class="cp-card-wishlist" style="position:static;">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border-color);">
+            <img class="cp-instr-avatar" style="width:36px;height:36px;" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=80&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+            <span style="font-size:0.83rem; color:var(--text-secondary);">By <strong style="color:var(--text-primary);">Dr. Sarah Jenkins</strong> — AI Researcher at Stanford</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      items.forEach(item => {
-        const title = item.querySelector(".card-title").textContent.toLowerCase();
-        const desc = item.querySelector(".card-desc").textContent.toLowerCase();
-        const category = item.getAttribute("data-category");
-        const difficulty = item.getAttribute("data-difficulty");
-        const price = parseFloat(item.getAttribute("data-price"));
+  <!-- ============================================================
+       SECTION 3: ALL COURSES GRID with Filters
+  ============================================================ -->
+  <section class="cp-section-alt" id="cp-all-courses">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Course Catalog</div>
+          <h2 class="cp-section-title">All Courses</h2>
+          <p class="cp-section-sub">Explore our full library of premium, instructor-led courses across all disciplines.</p>
+        </div>
+        <a href="#cp-all-courses" class="cp-view-all" id="view-all-courses">
+          View All 150+ <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i>
+        </a>
+      </div>
 
-        // Match search query
-        const matchesQuery = title.includes(query) || desc.includes(query);
-        
-        // Match category
-        const matchesCategory = selectedCats.length === 0 || selectedCats.includes(category);
+      <!-- Filter bar -->
+      <div class="cp-filter-bar cp-reveal cp-d1">
+        <div class="cp-filter-label"><i class="fa-solid fa-sliders"></i> Sort by:</div>
+        <select class="cp-sort-select" id="cpSortSelect" onchange="cpSortCourses()" aria-label="Sort courses">
+          <option value="default">Most Popular</option>
+          <option value="rating">Highest Rated</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+        </select>
+        <div class="cp-results-count" id="cpResultsCount"><strong>9</strong> courses found</div>
+      </div>
 
-        // Match difficulty
-        const matchesDifficulty = selectedDiffs.length === 0 || selectedDiffs.includes(difficulty);
+      <!-- Course Grid -->
+      <div class="cp-course-grid" id="cpCourseGrid">
 
-        // Match price
-        let matchesPrice = true;
-        if (priceFilter === "under100") {
-          matchesPrice = price <= 100;
-        } else if (priceFilter === "over100") {
-          matchesPrice = price > 100;
-        }
+        <!-- Card 1 -->
+        <div class="cp-course-card cp-reveal cp-d1 course-item" data-cat="AI" data-price="199" data-rating="4.9" data-date="2026-05">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-ai">AI &amp; ML</span>
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" alt="Deep Learning & AI">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.9 (1.2K)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 42 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 18.4K</span>
+              <span class="cp-level-pill cp-level-advanced">Advanced</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Deep Learning &amp; AI Algorithms Masterclass with TensorFlow</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=80&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+              <span class="cp-instructor-name">Dr. Sarah Jenkins</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$199</span>
+              <span class="cp-price-original">$349</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-ai-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-        if (matchesQuery && matchesCategory && matchesDifficulty && matchesPrice) {
-          item.style.display = "flex";
-          visibleCount++;
-        } else {
-          item.style.display = "none";
-        }
-      });
+        <!-- Card 2 -->
+        <div class="cp-course-card cp-reveal cp-d2 course-item" data-cat="Design" data-price="149" data-rating="4.98" data-date="2026-06">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-design">UI/UX Design</span>
+            <img src="https://images.unsplash.com/photo-1561070791-26c113006238?q=80&w=600&auto=format&fit=crop" alt="UX Design Masterclass">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.98 (850)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 35 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 6.2K</span>
+              <span class="cp-level-pill cp-level-intermediate">Intermediate</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Enterprise UI/UX Design Systems &amp; Figma Mastery</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop" alt="Elena Rostova">
+              <span class="cp-instructor-name">Elena Rostova</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$149</span>
+              <span class="cp-price-original">$249</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-design-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-      document.getElementById("catalogCount").textContent = `Showing ${visibleCount} courses`;
-    }
+        <!-- Card 3 -->
+        <div class="cp-course-card cp-reveal cp-d3 course-item" data-cat="Business" data-price="119" data-rating="4.92" data-date="2026-04">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-biz">Business</span>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" alt="SaaS Growth Marketing">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.92 (720)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 28 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 9.8K</span>
+              <span class="cp-level-pill cp-level-intermediate">Intermediate</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">SaaS Growth Hacking &amp; Performance Marketing Masterclass</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80&auto=format&fit=crop" alt="Marcus Sterling">
+              <span class="cp-instructor-name">Marcus Sterling</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$119</span>
+              <span class="cp-price-original">$199</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-biz-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-    function resetFilters() {
-      document.getElementById("courseSearch").value = "";
-      document.getElementById("priceFilter").value = "all";
-      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-      filterCourses();
-    }
+        <!-- Card 4 -->
+        <div class="cp-course-card cp-reveal cp-d1 course-item" data-cat="Development" data-price="169" data-rating="4.9" data-date="2026-05">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-dev">Development</span>
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=600&auto=format&fit=crop" alt="Next.js & React">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.9 (2.1K)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 38 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 12.5K</span>
+              <span class="cp-level-pill cp-level-advanced">Advanced</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Next.js 14 &amp; React — Full-Stack Web Performance Architecture</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=80&auto=format&fit=crop" alt="Devin Cole">
+              <span class="cp-instructor-name">Devin Cole</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$169</span>
+              <span class="cp-price-original">$299</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-dev-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-    function sortCourses() {
-      const grid = document.getElementById("catalogCoursesGrid");
-      const items = Array.from(grid.querySelectorAll(".course-card-item"));
-      const sortVal = document.getElementById("sortSelect").value;
+        <!-- Card 5 -->
+        <div class="cp-course-card cp-reveal cp-d2 course-item" data-cat="Data" data-price="189" data-rating="4.85" data-date="2026-03">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-data">Data Science</span>
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop" alt="Data Science with Python">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.85 (960)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 52 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 7.8K</span>
+              <span class="cp-level-pill cp-level-advanced">Advanced</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Data Science with Python — Pandas, Matplotlib &amp; Machine Learning</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=80&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+              <span class="cp-instructor-name">Dr. Sarah Jenkins</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$189</span>
+              <span class="cp-price-original">$329</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-data-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-      if (sortVal === "priceLow") {
-        items.sort((a, b) => parseFloat(a.getAttribute("data-price")) - parseFloat(b.getAttribute("data-price")));
-      } else if (sortVal === "priceHigh") {
-        items.sort((a, b) => parseFloat(b.getAttribute("data-price")) - parseFloat(a.getAttribute("data-price")));
-      }
+        <!-- Card 6 -->
+        <div class="cp-course-card cp-reveal cp-d3 course-item" data-cat="Marketing" data-price="99" data-rating="4.8" data-date="2026-06">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-marketing">Marketing</span>
+            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=600&auto=format&fit=crop" alt="Content Marketing">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.8 (430)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 20 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 4.1K</span>
+              <span class="cp-level-pill cp-level-beginner">Beginner</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Content Marketing &amp; SEO — Drive Organic Growth to 100K+</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80&auto=format&fit=crop" alt="Marcus Sterling">
+              <span class="cp-instructor-name">Marcus Sterling</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$99</span>
+              <span class="cp-price-original">$179</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-mkt-1"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-      // Re-append items
-      items.forEach(item => grid.appendChild(item));
-    }
-  </script>
+        <!-- Card 7 -->
+        <div class="cp-course-card cp-reveal cp-d1 course-item" data-cat="Development" data-price="129" data-rating="4.88" data-date="2026-04">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-dev">Development</span>
+            <img src="https://images.unsplash.com/photo-1619410283995-43d9134e7656?q=80&w=600&auto=format&fit=crop" alt="Flutter Mobile">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.88 (615)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 44 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 5.3K</span>
+              <span class="cp-level-pill cp-level-intermediate">Intermediate</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Flutter &amp; Dart — Build Cross-Platform iOS &amp; Android Apps</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop" alt="Aidan Chen">
+              <span class="cp-instructor-name">Aidan Chen</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$129</span>
+              <span class="cp-price-original">$229</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-flutter"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
 
-  <!-- Footer Section -->
+        <!-- Card 8 -->
+        <div class="cp-course-card cp-reveal cp-d2 course-item" data-cat="Design" data-price="79" data-rating="4.75" data-date="2026-06">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-design">Design</span>
+            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600&auto=format&fit=crop" alt="Brand Identity">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.75 (380)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 18 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 2.8K</span>
+              <span class="cp-level-pill cp-level-beginner">Beginner</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Brand Identity Design — Visual Systems &amp; Logo Architecture</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop" alt="Elena Rostova">
+              <span class="cp-instructor-name">Elena Rostova</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$79</span>
+              <span class="cp-price-original">$149</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-brand"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="cp-course-card cp-reveal cp-d3 course-item" data-cat="Business" data-price="109" data-rating="4.82" data-date="2026-05">
+          <div class="cp-card-thumb">
+            <span class="cp-card-badge cp-badge-biz">Business</span>
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop" alt="SaaS Startup">
+            <div class="cp-card-rating-overlay"><i class="fa-solid fa-star"></i> 4.82 (540)</div>
+            <button class="cp-card-wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="cp-card-body">
+            <div class="cp-card-meta">
+              <span class="cp-meta-item"><i class="fa-solid fa-clock"></i> 24 hrs</span>
+              <span class="cp-meta-item"><i class="fa-solid fa-users"></i> 3.9K</span>
+              <span class="cp-level-pill cp-level-intermediate">Intermediate</span>
+            </div>
+            <a href="course-details.html" class="cp-card-title">Indie Hacking — Build &amp; Launch a SaaS Product from Scratch</a>
+            <div class="cp-card-instructor">
+              <img class="cp-instructor-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80&auto=format&fit=crop" alt="Marcus Sterling">
+              <span class="cp-instructor-name">Marcus Sterling</span>
+            </div>
+          </div>
+          <div class="cp-card-footer">
+            <div class="cp-price-block">
+              <span class="cp-price">$109</span>
+              <span class="cp-price-original">$199</span>
+            </div>
+            <a href="course-details.html" class="cp-enroll-btn" id="enroll-saas"><i class="fa-solid fa-rocket" style="font-size:0.7rem;"></i> Enroll</a>
+          </div>
+        </div>
+
+      </div><!-- end course grid -->
+
+      <!-- Load More -->
+      <div style="text-align:center; margin-top:2.5rem;" class="cp-reveal">
+        <button class="cp-enroll-btn" style="padding:0.85rem 2.5rem; font-size:0.9rem; background:transparent; color:var(--primary); border:1.5px solid var(--primary); border-radius:12px;" id="load-more-btn" onclick="this.innerHTML='<i class=\'fa-solid fa-spinner fa-spin\'></i> Loading...'; setTimeout(()=>{this.innerHTML=\'<i class=\'fa-solid fa-check\'></i> All courses loaded\'; this.disabled=true;}, 1500);">
+          Load More Courses <i class="fa-solid fa-arrow-down" style="font-size:0.75rem;"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: POPULAR CATEGORIES
+  ============================================================ -->
+  <section class="cp-section" id="cp-categories">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Browse by Topic</div>
+          <h2 class="cp-section-title">Popular Categories</h2>
+          <p class="cp-section-sub">Dive into the subjects that matter most for today's job market.</p>
+        </div>
+      </div>
+
+      <div class="cp-categories-grid">
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-1 cp-reveal cp-d1" onclick="cpFilterByCategory('Development', document.getElementById('cat-dev'))">
+          <div class="cp-cat-icon cp-cat-icon-purple"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <div class="cp-cat-name">Web Development</div>
+            <div class="cp-cat-count-lbl">48 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-2 cp-reveal cp-d2" onclick="cpFilterByCategory('Design', document.getElementById('cat-design'))">
+          <div class="cp-cat-icon cp-cat-icon-cyan"><i class="fa-solid fa-pen-ruler"></i></div>
+          <div>
+            <div class="cp-cat-name">UI/UX Design</div>
+            <div class="cp-cat-count-lbl">32 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-3 cp-reveal cp-d3" onclick="cpFilterByCategory('AI', document.getElementById('cat-ai'))">
+          <div class="cp-cat-icon cp-cat-icon-amber"><i class="fa-solid fa-brain"></i></div>
+          <div>
+            <div class="cp-cat-name">AI &amp; Machine Learning</div>
+            <div class="cp-cat-count-lbl">28 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-4 cp-reveal cp-d4" onclick="cpFilterByCategory('Business', document.getElementById('cat-biz'))">
+          <div class="cp-cat-icon cp-cat-icon-violet"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <div class="cp-cat-name">Business &amp; SaaS</div>
+            <div class="cp-cat-count-lbl">22 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-5 cp-reveal cp-d1" onclick="cpFilterByCategory('Marketing', document.getElementById('cat-mkt'))">
+          <div class="cp-cat-icon cp-cat-icon-rose"><i class="fa-solid fa-bullhorn"></i></div>
+          <div>
+            <div class="cp-cat-name">Digital Marketing</div>
+            <div class="cp-cat-count-lbl">14 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-6 cp-reveal cp-d2" onclick="cpFilterByCategory('Data', document.getElementById('cat-data'))">
+          <div class="cp-cat-icon cp-cat-icon-green"><i class="fa-solid fa-database"></i></div>
+          <div>
+            <div class="cp-cat-name">Data Science</div>
+            <div class="cp-cat-count-lbl">6 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-7 cp-reveal cp-d3">
+          <div class="cp-cat-icon cp-cat-icon-blue"><i class="fa-brands fa-aws"></i></div>
+          <div>
+            <div class="cp-cat-name">Cloud &amp; DevOps</div>
+            <div class="cp-cat-count-lbl">18 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a href="#cp-all-courses" class="cp-category-card cp-cat-card-8 cp-reveal cp-d4">
+          <div class="cp-cat-icon cp-cat-icon-fuchsia"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div>
+            <div class="cp-cat-name">Mobile Development</div>
+            <div class="cp-cat-count-lbl">12 courses</div>
+          </div>
+          <div class="cp-cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: LEARNING PATHS
+  ============================================================ -->
+  <section class="cp-section-alt" id="cp-paths">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Structured Roadmaps</div>
+          <h2 class="cp-section-title">Learning Paths</h2>
+          <p class="cp-section-sub">Follow a curated sequence of courses designed to take you from zero to job-ready in high-demand careers.</p>
+        </div>
+        <a href="#cp-all-courses" class="cp-view-all" id="view-all-paths">View All Paths <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i></a>
+      </div>
+
+      <div class="cp-paths-grid">
+        <!-- Path 1: Full Stack -->
+        <div class="cp-path-card cp-reveal cp-d1">
+          <div class="cp-path-header cp-path-gradient-1">
+            <div class="cp-path-icon-wrap" style="background:rgba(142, 62, 234,0.12);color:#8e3eea;"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="cp-path-title">Full-Stack Engineer Track</div>
+            <p class="cp-path-desc">Master front-end, back-end, databases, and deployment. Launch production apps confidently.</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <span style="font-size:0.72rem; font-weight:700; color:#8e3eea; background:rgba(142, 62, 234,0.08); padding:0.2rem 0.6rem; border-radius:4px;">5 Courses</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">110 Hours</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">Certificate Included</span>
+            </div>
+          </div>
+          <div class="cp-path-steps">
+            <div class="cp-path-step done"><div class="cp-path-step-num"><i class="fa-solid fa-check" style="font-size:0.55rem;"></i></div><span class="cp-path-step-label">HTML, CSS &amp; JavaScript Foundations</span><span class="cp-path-step-hrs">20h</span></div>
+            <div class="cp-path-step done"><div class="cp-path-step-num"><i class="fa-solid fa-check" style="font-size:0.55rem;"></i></div><span class="cp-path-step-label">React &amp; Next.js Mastery</span><span class="cp-path-step-hrs">30h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">3</div><span class="cp-path-step-label">Node.js &amp; Express APIs</span><span class="cp-path-step-hrs">25h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">4</div><span class="cp-path-step-label">PostgreSQL &amp; MongoDB</span><span class="cp-path-step-hrs">20h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">5</div><span class="cp-path-step-label">DevOps: Docker &amp; CI/CD</span><span class="cp-path-step-hrs">15h</span></div>
+          </div>
+          <div class="cp-path-footer">
+            <div class="cp-path-meta"><strong>$449</strong> bundle (Save 35%)</div>
+            <a href="course-details.html" class="cp-enroll-btn" id="path-fullstack">Start Path</a>
+          </div>
+        </div>
+
+        <!-- Path 2: AI & ML -->
+        <div class="cp-path-card cp-reveal cp-d2">
+          <div class="cp-path-header cp-path-gradient-2">
+            <div class="cp-path-icon-wrap" style="background:rgba(153, 123, 244,0.12);color:#754cf0;"><i class="fa-solid fa-brain"></i></div>
+            <div class="cp-path-title">AI &amp; Machine Learning Engineer</div>
+            <p class="cp-path-desc">Go from Python basics to deploying production ML models at scale for enterprise teams.</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <span style="font-size:0.72rem; font-weight:700; color:#754cf0; background:rgba(153, 123, 244,0.08); padding:0.2rem 0.6rem; border-radius:4px;">4 Courses</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">130 Hours</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">Certificate Included</span>
+            </div>
+          </div>
+          <div class="cp-path-steps">
+            <div class="cp-path-step"><div class="cp-path-step-num">1</div><span class="cp-path-step-label">Python for Data Science</span><span class="cp-path-step-hrs">25h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">2</div><span class="cp-path-step-label">Machine Learning Fundamentals</span><span class="cp-path-step-hrs">35h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">3</div><span class="cp-path-step-label">Deep Learning &amp; Neural Networks</span><span class="cp-path-step-hrs">42h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">4</div><span class="cp-path-step-label">MLOps &amp; Model Deployment</span><span class="cp-path-step-hrs">28h</span></div>
+          </div>
+          <div class="cp-path-footer">
+            <div class="cp-path-meta"><strong>$529</strong> bundle (Save 38%)</div>
+            <a href="course-details.html" class="cp-enroll-btn" id="path-aiml">Start Path</a>
+          </div>
+        </div>
+
+        <!-- Path 3: Product Designer -->
+        <div class="cp-path-card cp-reveal cp-d3">
+          <div class="cp-path-header cp-path-gradient-3">
+            <div class="cp-path-icon-wrap" style="background:rgba(16,185,129,0.12);color:#059669;"><i class="fa-solid fa-pen-ruler"></i></div>
+            <div class="cp-path-title">Product Designer Track</div>
+            <p class="cp-path-desc">Learn UX research, visual design, prototyping, and design systems used at world-class companies.</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <span style="font-size:0.72rem; font-weight:700; color:#059669; background:rgba(16,185,129,0.08); padding:0.2rem 0.6rem; border-radius:4px;">3 Courses</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">80 Hours</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); background:var(--bg-card); padding:0.2rem 0.6rem; border-radius:4px;">Certificate Included</span>
+            </div>
+          </div>
+          <div class="cp-path-steps">
+            <div class="cp-path-step"><div class="cp-path-step-num">1</div><span class="cp-path-step-label">UX Research &amp; Design Thinking</span><span class="cp-path-step-hrs">20h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">2</div><span class="cp-path-step-label">UI Design &amp; Figma Mastery</span><span class="cp-path-step-hrs">35h</span></div>
+            <div class="cp-path-step"><div class="cp-path-step-num">3</div><span class="cp-path-step-label">Design Systems &amp; Brand Identity</span><span class="cp-path-step-hrs">25h</span></div>
+          </div>
+          <div class="cp-path-footer">
+            <div class="cp-path-meta"><strong>$299</strong> bundle (Save 30%)</div>
+            <a href="course-details.html" class="cp-enroll-btn" id="path-design">Start Path</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: TOP INSTRUCTORS
+  ============================================================ -->
+  <section class="cp-section" id="cp-instructors">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Meet The Experts</div>
+          <h2 class="cp-section-title">Top Instructors</h2>
+          <p class="cp-section-sub">Learn directly from practitioners with real-world experience at leading tech companies.</p>
+        </div>
+        <a href="#" class="cp-view-all" id="view-all-instructors">All Instructors <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i></a>
+      </div>
+
+      <div class="cp-instructors-grid">
+        <div class="cp-instructor-card cp-reveal cp-d1">
+          <div class="cp-instr-avatar-wrap">
+            <img class="cp-instr-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=160&auto=format&fit=crop" alt="Dr. Sarah Jenkins">
+            <div class="cp-instr-verified"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="cp-instr-courses-count"><i class="fa-solid fa-book" style="font-size:0.65rem;"></i> 3 Courses</div>
+          <div class="cp-instr-name">Dr. Sarah Jenkins</div>
+          <div class="cp-instr-role">AI Researcher · Stanford PhD</div>
+          <div class="cp-instr-stats">
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">18K</div>
+              <div class="cp-instr-stat-lbl">Students</div>
+            </div>
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">4.95★</div>
+              <div class="cp-instr-stat-lbl">Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-instructor-card cp-reveal cp-d2">
+          <div class="cp-instr-avatar-wrap">
+            <img class="cp-instr-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=160&auto=format&fit=crop" alt="Elena Rostova">
+            <div class="cp-instr-verified"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="cp-instr-courses-count"><i class="fa-solid fa-book" style="font-size:0.65rem;"></i> 5 Courses</div>
+          <div class="cp-instr-name">Elena Rostova</div>
+          <div class="cp-instr-role">UX Architect · Ex-Airbnb</div>
+          <div class="cp-instr-stats">
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">6.2K</div>
+              <div class="cp-instr-stat-lbl">Students</div>
+            </div>
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">4.98★</div>
+              <div class="cp-instr-stat-lbl">Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-instructor-card cp-reveal cp-d3">
+          <div class="cp-instr-avatar-wrap">
+            <img class="cp-instr-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=160&auto=format&fit=crop" alt="Marcus Sterling">
+            <div class="cp-instr-verified"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="cp-instr-courses-count"><i class="fa-solid fa-book" style="font-size:0.65rem;"></i> 8 Courses</div>
+          <div class="cp-instr-name">Marcus Sterling</div>
+          <div class="cp-instr-role">SaaS Founder · 3x Exited</div>
+          <div class="cp-instr-stats">
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">22K</div>
+              <div class="cp-instr-stat-lbl">Students</div>
+            </div>
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">4.92★</div>
+              <div class="cp-instr-stat-lbl">Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-instructor-card cp-reveal cp-d4">
+          <div class="cp-instr-avatar-wrap">
+            <img class="cp-instr-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=160&auto=format&fit=crop" alt="Devin Cole">
+            <div class="cp-instr-verified"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="cp-instr-courses-count"><i class="fa-solid fa-book" style="font-size:0.65rem;"></i> 4 Courses</div>
+          <div class="cp-instr-name">Devin Cole</div>
+          <div class="cp-instr-role">Senior Engineer · Ex-Vercel</div>
+          <div class="cp-instr-stats">
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">12.5K</div>
+              <div class="cp-instr-stat-lbl">Students</div>
+            </div>
+            <div class="cp-instr-stat">
+              <div class="cp-instr-stat-val">4.9★</div>
+              <div class="cp-instr-stat-lbl">Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: STUDENT SUCCESS STORIES
+  ============================================================ -->
+  <section class="cp-section-alt" id="cp-stories">
+    <div class="container">
+      <div class="cp-split-header cp-reveal">
+        <div>
+          <div class="cp-section-tag">Student Success</div>
+          <h2 class="cp-section-title">Real Results from<br>Real Learners</h2>
+        </div>
+        <p class="cp-section-sub" style="align-self:flex-end;">Unfiltered outcomes from students who invested in themselves — and got career-changing results.</p>
+      </div>
+
+      <div class="cp-testimonials-layout">
+        <!-- Featured testimonial -->
+        <div class="cp-testimonial-card featured cp-reveal from-left">
+          <div>
+            <div class="cp-stars">★★★★★</div>
+            <p class="cp-testimonial-text">"I came to EduForge knowing only basic HTML. Six months later, after completing the Full-Stack Engineer track, I landed a React Developer role at a Series B startup in Berlin — with a 180% salary increase compared to my previous job. The curriculum is genuinely the most practical I've encountered. Every lesson translates directly to real work."</p>
+          </div>
+          <div>
+            <div class="cp-testimonial-author">
+              <img class="cp-author-img" style="width:52px;height:52px;" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="Aidan Chen">
+              <div>
+                <div class="cp-author-name">Aidan Chen</div>
+                <div class="cp-author-meta">React Developer — Berlin, Germany</div>
+              </div>
+            </div>
+            <span class="cp-outcome-badge cp-outcome-green"><i class="fa-solid fa-arrow-trend-up"></i> +$48K Annual Salary Increase</span>
+          </div>
+        </div>
+
+        <!-- Secondary testimonials -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="cp-testimonial-card cp-reveal from-right cp-d1">
+            <div class="cp-stars">★★★★★</div>
+            <p class="cp-testimonial-text">"The UI/UX masterclass with Elena changed how I approach every design decision. I went from freelancing for $25/hr to landing a full-time Product Designer role at $95K. The Figma design system module alone was worth the entire course price."</p>
+            <div class="cp-testimonial-author">
+              <img class="cp-author-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Sophia Lindqvist">
+              <div>
+                <div class="cp-author-name">Sophia Lindqvist</div>
+                <div class="cp-author-meta">Product Designer — Stockholm</div>
+              </div>
+            </div>
+            <span class="cp-outcome-badge cp-outcome-green"><i class="fa-solid fa-arrow-trend-up"></i> Promoted in 4 Months</span>
+          </div>
+
+          <div class="cp-testimonial-card cp-reveal from-right cp-d2">
+            <div class="cp-stars">★★★★★</div>
+            <p class="cp-testimonial-text">"Marcus's SaaS Growth course is genuinely elite-level knowledge. I applied the acquisition funnel framework to my startup and hit $12K MRR within 90 days of launch. No fluff — just actionable, high-leverage strategies."</p>
+            <div class="cp-testimonial-author">
+              <img class="cp-author-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Omar Al-Fayed">
+              <div>
+                <div class="cp-author-name">Omar Al-Fayed</div>
+                <div class="cp-author-meta">SaaS Founder — Dubai</div>
+              </div>
+            </div>
+            <span class="cp-outcome-badge cp-outcome-green"><i class="fa-solid fa-arrow-trend-up"></i> $12K MRR in 90 Days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: COURSE BENEFITS
+  ============================================================ -->
+  <section class="cp-section" id="cp-benefits">
+    <div class="container">
+      <div class="cp-benefits-layout">
+        <!-- Left: Benefits list -->
+        <div class="cp-reveal from-left">
+          <div class="cp-section-tag">Why EduForge</div>
+          <h2 class="cp-section-title">Everything You Need to<br>Succeed as a Learner</h2>
+          <p class="cp-section-sub" style="margin-bottom:2.5rem;">We've engineered every aspect of learning to maximize your outcomes — not just your completion rate.</p>
+
+          <div class="cp-benefits-list">
+            <div class="cp-benefit-item">
+              <div class="cp-benefit-icon" style="background:rgba(142, 62, 234,0.1);color:#8e3eea;"><i class="fa-solid fa-infinity"></i></div>
+              <div>
+                <div class="cp-benefit-title">Lifetime Access to All Content</div>
+                <p class="cp-benefit-desc">Pay once, access forever. All future updates to a course are included at no extra charge. Content is yours indefinitely.</p>
+              </div>
+            </div>
+            <div class="cp-benefit-item">
+              <div class="cp-benefit-icon" style="background:rgba(16,185,129,0.1);color:#059669;"><i class="fa-solid fa-certificate"></i></div>
+              <div>
+                <div class="cp-benefit-title">Blockchain-Verified Certificates</div>
+                <p class="cp-benefit-desc">Earn credentials that are cryptographically unique and publicly verifiable — trusted by 500+ hiring companies worldwide.</p>
+              </div>
+            </div>
+            <div class="cp-benefit-item">
+              <div class="cp-benefit-icon" style="background:rgba(153, 123, 244,0.1);color:#754cf0;"><i class="fa-solid fa-comments"></i></div>
+              <div>
+                <div class="cp-benefit-title">Live Q&amp;A with Instructors</div>
+                <p class="cp-benefit-desc">Every course includes direct access to the instructor through weekly live Q&amp;A sessions and a dedicated community forum.</p>
+              </div>
+            </div>
+            <div class="cp-benefit-item">
+              <div class="cp-benefit-icon" style="background:rgba(207, 71, 235,0.1);color:#d97706;"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div>
+                <div class="cp-benefit-title">Learn on Any Device</div>
+                <p class="cp-benefit-desc">Stream videos on mobile, tablet, laptop, or TV. Download for offline learning. Progress syncs automatically across all devices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Certificate mockup -->
+        <div class="cp-benefits-visual cp-reveal from-right cp-d2">
+          <div style="position:relative; padding:20px 30px 30px 10px;">
+            <div class="cp-cert-mockup">
+              <div class="cp-cert-logo">🎓 EduForge</div>
+              <div class="cp-cert-seal"><i class="fa-solid fa-award"></i></div>
+              <div class="cp-cert-title-text">Certificate of Completion</div>
+              <div class="cp-cert-name">Alexandra Rivera</div>
+              <div class="cp-cert-course">Deep Learning &amp; AI Algorithms Masterclass</div>
+              <div class="cp-cert-divider"></div>
+              <div class="cp-cert-meta">
+                <div class="cp-cert-meta-item"><div class="cp-cert-meta-val">June 2026</div><div class="cp-cert-meta-lbl">Completed</div></div>
+                <div class="cp-cert-meta-item"><div class="cp-cert-meta-val">42 Hours</div><div class="cp-cert-meta-lbl">Duration</div></div>
+                <div class="cp-cert-meta-item"><div class="cp-cert-meta-val">4.9 / 5</div><div class="cp-cert-meta-lbl">Score</div></div>
+              </div>
+              <div style="margin-top:1.25rem; padding:0.6rem 1rem; background:rgba(16,185,129,0.08); border-radius:8px; border:1px solid rgba(16,185,129,0.2); display:flex; align-items:center; gap:0.5rem; font-size:0.72rem; color:#059669; font-weight:700;">
+                <i class="fa-solid fa-shield-check"></i> Blockchain Verified · ID: EF-2026-78432
+              </div>
+            </div>
+
+            <!-- Floating badges -->
+            <div class="cp-cert-floating-badge cp-cert-floating-badge-1">
+              <div class="cp-cert-badge-icon" style="background:rgba(207, 71, 235,0.12);color:#d97706;"><i class="fa-solid fa-star"></i></div>
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary);">Trusted by 500+</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Hiring Companies</div>
+              </div>
+            </div>
+
+            <div class="cp-cert-floating-badge cp-cert-floating-badge-2">
+              <div class="cp-cert-badge-icon" style="background:rgba(142, 62, 234,0.12);color:#8e3eea;"><i class="fa-solid fa-link"></i></div>
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary);">LinkedIn Ready</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">One-click share</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: CERTIFICATION PROCESS
+  ============================================================ -->
+  <section class="cp-section-alt" id="cp-certification">
+    <div class="container">
+      <div class="cp-section-header-centered" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+        <div class="cp-section-tag" style="justify-content:center;" class="cp-reveal">Certification Process</div>
+        <h2 class="cp-section-title cp-reveal">4 Steps to Your Verified Certificate</h2>
+        <p class="cp-section-sub cp-reveal cp-d1" style="margin:0 auto;">Every EduForge certificate is issued after a rigorous evaluation process — making it genuinely meaningful to employers.</p>
+      </div>
+
+      <div class="cp-cert-steps">
+        <div class="cp-cert-step cp-reveal cp-d1">
+          <div class="cp-cert-step-circle"><i class="fa-solid fa-book-open" style="color:#8e3eea;"></i></div>
+          <div class="cp-cert-step-title">Complete the Course</div>
+          <p class="cp-cert-step-desc">Watch all lessons, complete all exercises, and participate in community discussions. Minimum 80% completion required.</p>
+        </div>
+        <div class="cp-cert-step cp-reveal cp-d2">
+          <div class="cp-cert-step-circle"><i class="fa-solid fa-pencil" style="color:#cf47eb;"></i></div>
+          <div class="cp-cert-step-title">Pass the Final Assessment</div>
+          <p class="cp-cert-step-desc">Complete the proctored final exam with a minimum score of 75%. Three attempts allowed with 24-hour cooldown between each.</p>
+        </div>
+        <div class="cp-cert-step cp-reveal cp-d3">
+          <div class="cp-cert-step-circle"><i class="fa-solid fa-file-code" style="color:#754cf0;"></i></div>
+          <div class="cp-cert-step-title">Submit Capstone Project</div>
+          <p class="cp-cert-step-desc">Build a real-world project demonstrating your skills. Peer-reviewed by two certified graduates and the instructor.</p>
+        </div>
+        <div class="cp-cert-step cp-reveal cp-d4">
+          <div class="cp-cert-step-circle"><i class="fa-solid fa-award" style="color:#059669;"></i></div>
+          <div class="cp-cert-step-title">Receive Your Certificate</div>
+          <p class="cp-cert-step-desc">Your blockchain-verified certificate is issued within 24 hours. Share to LinkedIn, download as PDF, or embed anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 10: FAQ
+  ============================================================ -->
+  <section class="cp-section" id="cp-faq">
+    <div class="container">
+      <div class="cp-faq-layout">
+        <div class="cp-faq-sticky cp-reveal from-left">
+          <div class="cp-section-tag">FAQ</div>
+          <h2 class="cp-section-title" style="font-size:clamp(1.6rem,2.5vw,2rem);">Frequently Asked<br>Questions</h2>
+          <p class="cp-section-sub" style="margin-bottom:2rem; font-size:0.9rem;">Everything you need to know before enrolling in your first EduForge course.</p>
+          <a href="contact.html" class="cp-enroll-btn" style="background:transparent; color:var(--primary); border:1.5px solid var(--primary); border-radius:10px; padding:0.75rem 1.5rem; font-size:0.85rem; display:inline-flex;" id="faq-contact">
+            <i class="fa-solid fa-headset" style="font-size:0.75rem;"></i> Ask Us Directly
+          </a>
+        </div>
+
+        <div class="cp-faq-list cp-reveal from-right cp-d1">
+          <div class="cp-faq-item open" id="cfaq-1">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-1')">
+              <span class="cp-faq-q">Do I get lifetime access after purchasing a course?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body" style="max-height:200px;">
+              <p class="cp-faq-ans">Yes — all course purchases include permanent, lifetime access. This includes any future content updates the instructor adds, bonus lessons, and downloadable resources. Your access never expires, and you can revisit content as many times as you like.</p>
+            </div>
+          </div>
+
+          <div class="cp-faq-item" id="cfaq-2">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-2')">
+              <span class="cp-faq-q">Are the certificates recognized by employers?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body">
+              <p class="cp-faq-ans">EduForge certificates are trusted by 500+ hiring companies across 60+ countries, including startups and Fortune 500 firms. Each certificate carries a blockchain verification ID that employers can validate instantly via our public portal. Many hiring managers actively look for EduForge credentials.</p>
+            </div>
+          </div>
+
+          <div class="cp-faq-item" id="cfaq-3">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-3')">
+              <span class="cp-faq-q">Can I get a refund if the course isn't what I expected?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body">
+              <p class="cp-faq-ans">We offer a 30-day, no-questions-asked money-back guarantee on all courses. If you're not satisfied, contact our support team within 30 days of purchase and you'll receive a full refund processed within 5-7 business days to your original payment method.</p>
+            </div>
+          </div>
+
+          <div class="cp-faq-item" id="cfaq-4">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-4')">
+              <span class="cp-faq-q">How long do I have to complete a course?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body">
+              <p class="cp-faq-ans">There are no deadlines. You learn entirely at your own pace. However, certain cohort-based features (live Q&amp;A sessions, peer reviews, sprint events) follow a scheduled calendar. You can still access recordings of all live sessions if you miss them.</p>
+            </div>
+          </div>
+
+          <div class="cp-faq-item" id="cfaq-5">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-5')">
+              <span class="cp-faq-q">Are courses accessible on mobile devices?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body">
+              <p class="cp-faq-ans">Yes — all courses are fully accessible on mobile, tablet, laptop, and smart TV through any modern browser. Our platform uses adaptive bitrate streaming that automatically adjusts video quality based on your connection speed, ensuring smooth playback even on slower networks.</p>
+            </div>
+          </div>
+
+          <div class="cp-faq-item" id="cfaq-6">
+            <div class="cp-faq-header" onclick="toggleCpFaq('cfaq-6')">
+              <span class="cp-faq-q">What payment methods are accepted?</span>
+              <div class="cp-faq-toggle"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="cp-faq-body">
+              <p class="cp-faq-ans">We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, Apple Pay, Google Pay, and local payment methods in 120+ countries. All transactions are secured with SSL encryption and PCI-DSS compliance. Team and corporate invoicing is available on Academy plans.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 11: CTA
+  ============================================================ -->
+  <section class="cp-section" id="cp-cta-section">
+    <div class="container">
+      <div class="cp-cta cp-reveal">
+        <div class="cp-cta-content">
+          <div class="cp-section-tag" style="justify-content:center; color:rgba(255,255,255,0.6);">Start Today</div>
+          <h2 class="cp-cta-title">The Best Time to Start<br>Learning Is Right Now.</h2>
+          <p class="cp-cta-sub">Join 50,000+ learners who've already transformed their careers. Your first step is just one click away.</p>
+          <div class="cp-cta-actions">
+            <a href="courses.html" class="cp-cta-btn-primary" id="cta-browse-courses">
+              <i class="fa-solid fa-rocket"></i> Browse All Courses
+            </a>
+            <a href="register.html" class="cp-cta-btn-outline" id="cta-free-trial">
+              Start Free Trial
+            </a>
+          </div>
+          <div class="cp-cta-trust">
+            <div class="cp-cta-trust-item"><i class="fa-solid fa-shield-check"></i> 30-Day Money Back</div>
+            <div class="cp-cta-trust-item"><i class="fa-solid fa-infinity"></i> Lifetime Access</div>
+            <div class="cp-cta-trust-item"><i class="fa-solid fa-certificate"></i> Verified Certificates</div>
+            <div class="cp-cta-trust-item"><i class="fa-solid fa-mobile-screen"></i> All Devices</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FOOTER ============================================================ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="home-1.html" class="logo footer-logo">
-            <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
-          </a>
-          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
-          <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
-            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-github"></i></a>
-            <a href="#"><i class="fa-brands fa-discord"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="home-1.html" class="logo footer-logo"><i data-lucide="graduation-cap"></i> Edu<span>Forge</span></a>
+          <p style="font-size:0.92rem; line-height:1.7; margin-bottom:1.5rem; color:var(--text-secondary);">Premium AI-powered learning platform for skills that matter. Build real projects, earn credentials, and accelerate your career.</p>
+          <div style="display:flex; gap:1rem; font-size:1.1rem; color:var(--text-muted);">
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-github"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-linkedin"></i></a>
           </div>
         </div>
-        
         <div>
-          <h4 style="margin-bottom:1.5rem;">Platform</h4>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Platform</h4>
           <ul class="footer-links">
             <li><a href="courses.html">Course Catalog</a></li>
             <li><a href="pricing.html">Pricing Plans</a></li>
@@ -361,29 +2508,26 @@
             <li><a href="success-stories.html">Success Stories</a></li>
           </ul>
         </div>
-        
         <div>
-          <h4 style="margin-bottom:1.5rem;">Company</h4>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Company</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">About EduForge</a></li>
             <li><a href="blog.html">Resources Blog</a></li>
-            <li><a href="faq.html">FAQ Help</a></li>
+            <li><a href="faq.html">FAQ &amp; Help</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
-        
         <div>
-          <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
-          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
-          <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
-            <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
-            <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          <h4 style="margin-bottom:1.5rem; font-weight:700;">Newsletter</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--text-secondary); line-height:1.6;">Get weekly course recommendations and EdTech insights.</p>
+          <form style="display:flex; flex-direction:column; gap:0.5rem;" onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#10b981;font-size:0.85rem;\'>✓ You\'re subscribed!</p>';">
+            <input type="email" placeholder="Your email" class="form-control" style="padding:0.6rem 0.9rem; font-size:0.85rem;" required>
+            <button class="btn btn-primary btn-sm" type="submit" style="justify-content:center;">Subscribe</button>
           </form>
         </div>
       </div>
-      
       <div class="footer-bottom">
-        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div>&copy; 2026 EduForge Inc. All rights reserved.</div>
         <div style="display:flex; gap:1.5rem;">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
@@ -392,7 +2536,123 @@
     </div>
   </footer>
 
+  <!-- Scripts -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="assets/js/main.js"></script>
+
+  <script>
+    /* ============================================================
+       COURSES PAGE — JAVASCRIPT
+    ============================================================ */
+
+    // --- Scroll Reveal ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.cp-reveal').forEach(el => obs.observe(el));
+    });
+
+    // --- Category filter ---
+    function cpFilterByCategory(cat, btn) {
+      // Update active button
+      document.querySelectorAll('.cp-cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.course-item');
+      let count = 0;
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-cat');
+        const show = cat === 'all' || cardCat === cat;
+        card.style.display = show ? 'flex' : 'none';
+        card.style.flexDirection = show ? 'column' : '';
+        if (show) count++;
+      });
+
+      document.getElementById('cpResultsCount').innerHTML = `<strong>${count}</strong> course${count !== 1 ? 's' : ''} found`;
+
+      // Scroll to courses section
+      if (cat !== 'all') {
+        document.getElementById('cp-all-courses').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // --- Sort courses ---
+    function cpSortCourses() {
+      const grid = document.getElementById('cpCourseGrid');
+      const val = document.getElementById('cpSortSelect').value;
+      const items = Array.from(grid.querySelectorAll('.course-item'));
+
+      items.sort((a, b) => {
+        if (val === 'priceLow') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        if (val === 'priceHigh') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+        if (val === 'rating') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+        if (val === 'newest') return b.dataset.date.localeCompare(a.dataset.date);
+        return 0;
+      });
+
+      items.forEach(item => { item.style.display = 'flex'; item.style.flexDirection = 'column'; grid.appendChild(item); });
+    }
+
+    // --- Hero search ---
+    function cpRunSearch() {
+      const query = document.getElementById('cpHeroSearch').value.toLowerCase().trim();
+      if (!query) return;
+
+      const cards = document.querySelectorAll('.course-item');
+      let count = 0;
+
+      // Reset category buttons
+      document.querySelectorAll('.cp-cat-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('cat-all').classList.add('active');
+
+      cards.forEach(card => {
+        const title = card.querySelector('.cp-card-title').textContent.toLowerCase();
+        const show = title.includes(query);
+        card.style.display = show ? 'flex' : 'none';
+        card.style.flexDirection = show ? 'column' : '';
+        if (show) count++;
+      });
+
+      document.getElementById('cpResultsCount').innerHTML = `<strong>${count}</strong> result${count !== 1 ? 's' : ''} for "<em>${query}</em>"`;
+      document.getElementById('cp-all-courses').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Allow Enter key to search
+    document.getElementById('cpHeroSearch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') cpRunSearch();
+    });
+
+    // --- Wishlist toggle ---
+    function toggleWishlist(btn) {
+      btn.classList.toggle('liked');
+      const icon = btn.querySelector('i');
+      if (btn.classList.contains('liked')) {
+        icon.className = 'fa-solid fa-heart';
+        btn.style.color = '#f43f5e';
+      } else {
+        icon.className = 'fa-regular fa-heart';
+        btn.style.color = '';
+      }
+    }
+
+    // --- FAQ ---
+    function toggleCpFaq(id) {
+      const item = document.getElementById(id);
+      const body = item.querySelector('.cp-faq-body');
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.cp-faq-item').forEach(fi => {
+        fi.classList.remove('open');
+        fi.querySelector('.cp-faq-body').style.maxHeight = '0';
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    }
+  </script>
+
 </body>
 </html>

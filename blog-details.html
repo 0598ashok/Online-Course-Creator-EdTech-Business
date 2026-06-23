@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="blog-details-page">
 
   <!-- --- Sticky Navbar --- -->
   <header class="header">
@@ -102,66 +102,188 @@
   </header>
 
   <!-- Article Layout -->
-  <article class="section-padding">
-    <div class="container max-w-2xl">
-      <span class="badge badge-primary" style="margin-bottom:1rem;">SAAS DESIGN</span>
-      <h1 style="font-size:clamp(2rem, 5vw, 3rem); line-height:1.2; margin-bottom:1.5rem;">Designing High-Converting SaaS Checkout Workflows</h1>
-      
-      <!-- Author meta -->
-      <div style="display:flex; align-items:center; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border-color); margin-bottom:2.5rem;">
-        <div style="width:48px; height:48px; border-radius:50%; overflow:hidden; background-color:#eaeaea;">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Elena Rostova">
-        </div>
-        <div>
-          <h4 style="margin:0; font-size:1rem;">Elena Rostova</h4>
-          <span style="font-size:0.8rem; color:var(--text-muted);">June 12, 2026 &bull; 8 min read</span>
-        </div>
-      </div>
+  <article class="blog-details-shell">
+    <section class="blog-details-hero section-padding">
+      <div class="container">
+        <div class="blog-details-hero-grid">
+          <div class="blog-details-hero-copy">
+            <div class="blog-details-badges">
+              <span class="badge badge-primary">SAAS DESIGN</span>
+              <span class="blog-details-kicker">Conversion Systems</span>
+            </div>
+            <h1>Designing High-Converting SaaS Checkout Workflows</h1>
+            <p>Checkout UX is where product trust, pricing clarity, and purchase momentum meet. This guide breaks down the layout decisions that reduce friction and keep more buyers moving to completion.</p>
 
-      <!-- Rich text body mockup -->
-      <div style="font-size:1.05rem; line-height:1.8; color:var(--text-primary); display:flex; flex-direction:column; gap:1.5rem; margin-bottom:4rem;">
-        <p>In enterprise-grade SaaS platforms, checkouts represent the ultimate point of friction. Even a single additional form fields parameter can reduce checkout completions by up to 14%. Therefore, scaling conversion rates requires careful layouts structuring.</p>
-        
-        <h2>1. Limit Cognitive Friction</h2>
-        <p>Ensure billing inputs contain only mandatory variables: name, card numbers, expiration parameters, and secure passwords. Skip unnecessary company descriptors or auxiliary inputs unless explicitly requested by user setups.</p>
-        
-        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" style="border-radius:8px; margin:1rem 0;" alt="Design Workflow">
+            <div class="blog-details-meta-strip">
+              <div class="blog-details-author">
+                <div class="blog-details-author-avatar">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Elena Rostova">
+                </div>
+                <div>
+                  <strong>Elena Rostova</strong>
+                  <span>Product Designer, EduForge Labs</span>
+                </div>
+              </div>
 
-        <h2>2. Incorporate Sticky Summary Frames</h2>
-        <p>Always keep price indices, checkout summaries, money-back guarantees, and cryptographic certification logos visible. Dynamic calculations of discounts (via applied coupon codes) must update within milliseconds to avoid cart abandonment.</p>
-      </div>
-
-      <!-- Social Share -->
-      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color); padding:1rem 0; margin-bottom:4rem; flex-wrap:wrap; gap:1rem;">
-        <div style="font-weight:600; color:var(--text-secondary);">Share this article:</div>
-        <div style="display:flex; gap:1rem; font-size:1.1rem; color:var(--text-secondary);">
-          <a href="#" onclick="alert('Shared on Twitter!')"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#" onclick="alert('Shared on LinkedIn!')"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="#" onclick="alert('Link copied to clipboard!')"><i class="fa-solid fa-link"></i></a>
-        </div>
-      </div>
-
-      <!-- Comment Section -->
-      <h3>Leave a Response</h3>
-      <form style="margin-top:1.5rem;" onsubmit="event.preventDefault(); alert('Response submitted. Moderation pending.'); this.reset();">
-        <div class="form-group">
-          <label class="form-label">Message</label>
-          <textarea class="form-control" rows="5" placeholder="Write your comments here..." required></textarea>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control" required>
+              <div class="blog-details-meta-pills">
+                <span><i data-lucide="calendar-days"></i> June 12, 2026</span>
+                <span><i data-lucide="clock-3"></i> 8 min read</span>
+                <span><i data-lucide="eye"></i> 12.8k views</span>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Email Address</label>
-            <input type="email" class="form-control" required>
+
+          <div class="blog-details-highlight card">
+            <span class="blog-details-card-label">Article Snapshot</span>
+            <h3>What you will learn</h3>
+            <ul class="blog-details-highlight-list">
+              <li>How to reduce friction inside checkout forms.</li>
+              <li>Why persistent summaries improve completion rates.</li>
+              <li>Which reassurance elements help buyers feel safe.</li>
+            </ul>
           </div>
         </div>
-        <button class="btn btn-primary btn-sm" type="submit" style="margin-top:1rem;">Submit Response</button>
-      </form>
+      </div>
+    </section>
 
-    </div>
+    <section class="blog-details-main section-padding">
+      <div class="container">
+        <div class="blog-details-grid">
+          <div class="blog-details-primary">
+            <div class="blog-details-cover">
+              <img src="assets/img/blog_checkout.png" alt="SaaS Checkout Cover">
+            </div>
+
+            <div class="blog-details-content card">
+              <div class="blog-details-intro">
+                <p>In enterprise-grade SaaS platforms, checkout is the final trust test. Even small blockers like too many fields, unclear price breakdowns, or hidden terms can interrupt momentum and reduce completion rates. High-performing checkout pages feel short, transparent, and confidently guided.</p>
+              </div>
+
+              <div class="blog-details-body">
+                <h2 id="friction">1. Limit Cognitive Friction</h2>
+                <p>Ask only for information that directly supports payment or account creation. Buyers should not need to pause and interpret what each field means. Use strong labels, short helper text, and sensible defaults so the form feels familiar from the first interaction.</p>
+                <p>When optional business details are necessary, tuck them behind an expandable panel rather than placing them in the critical path. This keeps individual creators and small teams moving quickly while still supporting larger procurement flows.</p>
+
+                <div class="blog-details-inline-media">
+                  <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=900&auto=format&fit=crop" alt="Checkout design workflow">
+                </div>
+
+                <h2 id="summary">2. Keep The Order Summary Visible</h2>
+                <p>A persistent summary panel reduces doubt. Users should always see what plan they selected, which add-ons are included, whether discounts are applied, and what they will pay today versus later. This avoids mental backtracking and helps the pricing model feel honest.</p>
+                <p>On desktop layouts, a sticky summary panel works especially well. On mobile, the same content should compress into an expandable summary bar that stays easy to revisit without overwhelming the form.</p>
+
+                <blockquote class="blog-details-quote">
+                  Trust grows when pricing, security, and next steps are visible at the exact moment users are deciding to pay.
+                </blockquote>
+
+                <h2 id="signals">3. Add Reassurance Signals At Decision Points</h2>
+                <p>Guarantees, secure payment messaging, invoice expectations, and cancellation terms should sit near the CTA, not buried in the footer. If a user is asking "What happens next?" the page should answer that immediately.</p>
+                <p>Pair those trust cues with clear CTA language such as "Start Secure Checkout" or "Complete Purchase." Specific buttons outperform vague ones because they reduce uncertainty around the outcome of the click.</p>
+
+                <div class="blog-details-takeaways">
+                  <h4>Key Takeaways</h4>
+                  <ul>
+                    <li>Reduce the number of decisions a buyer must make during checkout.</li>
+                    <li>Keep price visibility and trust cues close to the conversion button.</li>
+                    <li>Design desktop and mobile summaries differently, but with the same clarity.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-details-share">
+              <div class="blog-details-share-copy">
+                <strong>Share this article</strong>
+                <span>Help other course creators improve their conversion flows.</span>
+              </div>
+              <div class="blog-details-share-links">
+                <a href="#" onclick="alert('Shared on Twitter!')" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" onclick="alert('Shared on LinkedIn!')" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" onclick="alert('Link copied to clipboard!')" aria-label="Copy link"><i class="fa-solid fa-link"></i></a>
+              </div>
+            </div>
+
+            <div class="blog-details-comment card">
+              <div class="blog-details-comment-heading">
+                <span class="blog-details-card-label">Discussion</span>
+                <h3>Leave a Response</h3>
+                <p>Share your perspective, implementation ideas, or checkout lessons from your own platform.</p>
+              </div>
+
+              <form onsubmit="event.preventDefault(); alert('Response submitted. Moderation pending.'); this.reset();">
+                <div class="form-group">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" rows="6" placeholder="Write your comments here..." required></textarea>
+                </div>
+                <div class="blog-details-form-grid">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" placeholder="Your full name" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="you@example.com" required>
+                  </div>
+                </div>
+                <button class="btn btn-primary" type="submit">Submit Response</button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="blog-details-sidebar">
+            <div class="card blog-details-sidecard">
+              <span class="blog-details-card-label">On This Page</span>
+              <h4>Quick Navigation</h4>
+              <ul class="blog-details-toc">
+                <li><a href="#friction">Limit Cognitive Friction</a></li>
+                <li><a href="#summary">Keep The Order Summary Visible</a></li>
+                <li><a href="#signals">Add Reassurance Signals</a></li>
+              </ul>
+            </div>
+
+            <div class="card blog-details-sidecard">
+              <span class="blog-details-card-label">Article Stats</span>
+              <div class="blog-details-stats">
+                <div>
+                  <strong>3</strong>
+                  <span>Core strategies</span>
+                </div>
+                <div>
+                  <strong>8 min</strong>
+                  <span>Reading time</span>
+                </div>
+                <div>
+                  <strong>2026</strong>
+                  <span>Published</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card blog-details-sidecard">
+              <span class="blog-details-card-label">Topics</span>
+              <div class="blog-details-tags">
+                <a href="#">Checkout UX</a>
+                <a href="#">SaaS Pricing</a>
+                <a href="#">Conversion Design</a>
+                <a href="#">Growth Systems</a>
+              </div>
+            </div>
+
+            <div class="card blog-details-sidecard blog-details-subscribe">
+              <span class="blog-details-card-label">Weekly Updates</span>
+              <h4>Get more growth articles</h4>
+              <p>Receive practical breakdowns on course product design, funnels, and SaaS learning experiences.</p>
+              <form onsubmit="event.preventDefault(); alert('Subscribed!'); this.reset();">
+                <div class="form-group">
+                  <input type="email" class="form-control" placeholder="Your email address" required>
+                </div>
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </article>
 
   <!-- Footer Section -->

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="contact-page">
 
   <!-- --- Sticky Navbar --- -->
   <header class="header">
@@ -102,74 +102,178 @@
   </header>
 
   <!-- Section 1: Hero Banner -->
-  <section class="section-padding" style="background: var(--bg-surface); text-align:center;">
-    <div class="container max-w-2xl">
-      <span class="badge badge-primary" style="margin-bottom:1rem;">GET IN TOUCH</span>
-      <h1>Contact Our Support Team</h1>
-      <p style="margin:0;">Do you have inquiries about account setups, creator billing, or corporate certifications? Submit a ticket below.</p>
+  <section class="contact-hero section-padding">
+    <div class="container">
+      <div class="contact-hero-grid">
+        <div class="contact-hero-copy">
+          <span class="badge badge-primary contact-hero-badge">GET IN TOUCH</span>
+          <h1>Contact Our Support Team</h1>
+          <p>Need help with creator onboarding, subscription billing, team training, or learner support? Reach out and our specialists will guide you to the right solution fast.</p>
+
+          <div class="contact-hero-actions">
+            <a href="#contactForm" class="btn btn-primary">Send A Message</a>
+            <a href="mailto:helpdesk@eduforge.com" class="contact-inline-link">
+              <i data-lucide="mail"></i>
+              helpdesk@eduforge.com
+            </a>
+          </div>
+
+          <div class="contact-trust-grid">
+            <div class="contact-trust-card">
+              <strong>&lt; 24 hrs</strong>
+              <span>Average response time for support tickets.</span>
+            </div>
+            <div class="contact-trust-card">
+              <strong>Global teams</strong>
+              <span>Support for educators, admins, and enterprise buyers.</span>
+            </div>
+            <div class="contact-trust-card">
+              <strong>Launch ready</strong>
+              <span>Fast guidance for course setup and platform rollout.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-hero-panel card">
+          <div class="contact-panel-heading">
+            <span class="contact-panel-kicker">Support Snapshot</span>
+            <h3>How we can help</h3>
+            <p>Share your goal and we will route your message to the right product, billing, or training specialist.</p>
+          </div>
+
+          <div class="contact-panel-list">
+            <div class="contact-panel-item">
+              <div class="contact-panel-icon primary-light">
+                <i data-lucide="rocket"></i>
+              </div>
+              <div>
+                <h5>Course Launch Support</h5>
+                <p>Guidance for setup, publishing, and learner onboarding workflows.</p>
+              </div>
+            </div>
+
+            <div class="contact-panel-item">
+              <div class="contact-panel-icon secondary-light">
+                <i data-lucide="credit-card"></i>
+              </div>
+              <div>
+                <h5>Billing & Plans</h5>
+                <p>Questions about subscriptions, invoices, and upgrading your workspace.</p>
+              </div>
+            </div>
+
+            <div class="contact-panel-item">
+              <div class="contact-panel-icon accent-light">
+                <i data-lucide="building-2"></i>
+              </div>
+              <div>
+                <h5>Enterprise Training</h5>
+                <p>Talk to us about certifications, team seats, and compliance learning paths.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Contact Form & Info -->
-  <section class="section-padding">
+  <section class="section-padding contact-main-section">
     <div class="container">
       <div class="contact-grid">
-        
+
         <!-- Section 2: Contact Form -->
-        <div class="card" style="padding:2.5rem;">
-          <h3 style="margin-bottom:1.5rem;">Send A Message</h3>
+        <div class="card contact-form-card" id="contactForm">
+          <div class="contact-section-heading">
+            <span class="contact-section-eyebrow">Contact Form</span>
+            <h3>Send A Message</h3>
+            <p>Tell us what you need and we will get back to you with the best next step.</p>
+          </div>
           <form onsubmit="event.preventDefault(); alert('Message dispatched successfully! A representative will respond within 24 hours.'); this.reset();">
-            <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input type="text" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input type="email" class="form-control" required>
+            <div class="contact-form-grid">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="name@company.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+1 (555) 000-0000">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Inquiry Type</label>
+                <select class="form-control" required>
+                  <option value="" selected disabled>Select a topic</option>
+                  <option>Course Launch Support</option>
+                  <option>Billing & Subscriptions</option>
+                  <option>Enterprise Training</option>
+                  <option>Technical Help</option>
+                </select>
+              </div>
             </div>
             <div class="form-group">
               <label class="form-label">Subject</label>
-              <input type="text" class="form-control" required>
+              <input type="text" class="form-control" placeholder="How can we help?" required>
             </div>
             <div class="form-group">
               <label class="form-label">Message</label>
-              <textarea class="form-control" rows="5" required></textarea>
+              <textarea class="form-control" rows="6" placeholder="Share a few details about your request..." required></textarea>
             </div>
-            <button class="btn btn-primary" type="submit" style="width:100%; margin-top:1rem;">Submit Inquiry</button>
+            <div class="contact-form-footer">
+              <p class="contact-form-note">By submitting this form, you agree to let our team contact you about your request.</p>
+              <button class="btn btn-primary contact-submit-btn" type="submit">Submit Inquiry</button>
+            </div>
           </form>
         </div>
 
         <!-- Section 3: Contact Information -->
-        <div style="display:flex; flex-direction:column; gap:2rem;">
-          
-          <div class="card" style="padding:1.5rem; display:flex; align-items:center; gap:1.25rem;">
-            <div style="background-color:rgba(79,70,229,0.1); width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">
+        <div class="contact-sidebar">
+          <div class="card contact-info-card">
+            <div class="contact-info-icon primary-light">
               <i data-lucide="mail"></i>
             </div>
-            <div>
-              <h5 style="margin:0;">Support Email</h5>
-              <span style="color:var(--text-secondary); font-size:0.95rem;">helpdesk@eduforge.com</span>
+            <div class="contact-info-copy">
+              <h5>Support Email</h5>
+              <a href="mailto:helpdesk@eduforge.com">helpdesk@eduforge.com</a>
+              <p>Best for account help, creator setup, and general platform questions.</p>
             </div>
           </div>
 
-          <div class="card" style="padding:1.5rem; display:flex; align-items:center; gap:1.25rem;">
-            <div style="background-color:rgba(6,182,212,0.1); width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--secondary); flex-shrink:0;">
+          <div class="card contact-info-card">
+            <div class="contact-info-icon secondary-light">
               <i data-lucide="phone"></i>
             </div>
-            <div>
-              <h5 style="margin:0;">Direct Hotline</h5>
-              <span style="color:var(--text-secondary); font-size:0.95rem;">+1 (800) 555-0199</span>
+            <div class="contact-info-copy">
+              <h5>Direct Hotline</h5>
+              <a href="tel:+18005550199">+1 (800) 555-0199</a>
+              <p>Speak with a product specialist for urgent billing or rollout questions.</p>
             </div>
           </div>
 
-          <div class="card" style="padding:1.5rem; display:flex; align-items:center; gap:1.25rem;">
-            <div style="background-color:rgba(245,158,11,0.1); width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0;">
+          <div class="card contact-info-card">
+            <div class="contact-info-icon accent-light">
               <i data-lucide="map-pin"></i>
             </div>
-            <div>
-              <h5 style="margin:0;">HQ Coordinates</h5>
-              <span style="color:var(--text-secondary); font-size:0.95rem;">100 Pine Street, San Francisco, CA</span>
+            <div class="contact-info-copy">
+              <h5>HQ Coordinates</h5>
+              <span>100 Pine Street, San Francisco, CA 94111</span>
+              <p>Visit our headquarters for partnership meetings and enterprise consultations.</p>
             </div>
+          </div>
+
+          <div class="card contact-support-card">
+            <div class="contact-section-heading">
+              <span class="contact-section-eyebrow">Availability</span>
+              <h4>Support Hours</h4>
+            </div>
+            <ul class="contact-support-list">
+              <li><span>Monday - Friday</span><strong>8:00 AM - 6:00 PM</strong></li>
+              <li><span>Saturday</span><strong>9:00 AM - 1:00 PM</strong></li>
+              <li><span>Response Channel</span><strong>Email, Phone, Live Ops</strong></li>
+            </ul>
           </div>
 
         </div>
@@ -179,14 +283,27 @@
   </section>
 
   <!-- Section 4: Google Map -->
-  <section class="section-padding" style="padding-top:0;">
+  <section class="section-padding contact-map-section">
     <div class="container">
-      <div class="max-w-2xl text-center" style="margin-bottom:2rem;">
-        <h3>Find Our Office</h3>
-      </div>
-      <div class="map-container">
-        <!-- Responsive Styled Google Map Embed -->
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.969132223707!2d-122.40149028468196!3d37.793012979756625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858062b1bf386b%3A0x86134b2257d0d6ad!2s100%20Pine%20St%2C%20San%20Francisco%2C%20CA%2094111%2C%20USA!5e0!3m2!1sen!2s!4v1624021481519!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+      <div class="contact-map-layout">
+        <div class="contact-map-copy">
+          <span class="contact-section-eyebrow">Visit Us</span>
+          <h3>Find Our Office</h3>
+          <p>Our San Francisco headquarters supports creator partnerships, onboarding workshops, and enterprise learning strategy sessions.</p>
+          <div class="contact-map-details">
+            <div>
+              <strong>Address</strong>
+              <span>100 Pine Street, San Francisco, CA 94111</span>
+            </div>
+            <div>
+              <strong>Appointments</strong>
+              <span>Available by scheduled consultation.</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.969132223707!2d-122.40149028468196!3d37.793012979756625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858062b1bf386b%3A0x86134b2257d0d6ad!2s100%20Pine%20St%2C%20San%20Francisco%2C%20CA%2094111%2C%20USA!5e0!3m2!1sen!2s!4v1624021481519!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
       </div>
     </div>
   </section>
