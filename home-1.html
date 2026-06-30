@@ -73,11 +73,11 @@
     }
 
     .h1-hero-orb-1 {
-      width: 600px;
+      /* width: 600px; */
       height: 600px;
       background: radial-gradient(circle, hsl(268, 80%, 58%), transparent 70%);
       top: -200px;
-      right: -100px;
+      /* right: -100px; */
     }
 
     .h1-hero-orb-2 {
@@ -90,7 +90,7 @@
     }
 
     .h1-hero-orb-3 {
-      width: 250px;
+      width: auto;
       height: 250px;
       background: radial-gradient(circle, hsl(290, 80%, 60%), transparent 70%);
       top: 60%;
@@ -780,6 +780,7 @@
       padding: 2rem;
       transition: all 0.3s;
       cursor: default;
+      margin-top: 10px;
     }
 
     .h1-journey-card:hover {
@@ -1957,6 +1958,7 @@
       padding: 0.4rem;
       gap: 0.4rem;
     }
+
 
     .h1-cta-input {
       flex: 1;
@@ -4044,8 +4046,8 @@
             on EdTech trends, new courses, and career advice.</p>
           <form style="display:flex; gap:0.5rem; flex-direction:column;"
             onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#10b981;font-size:0.85rem;\'>✓ Subscribed! Check your inbox.</p>';">
-            <input type="email" placeholder="Your email" class="form-control"
-              style="padding:0.6rem 0.9rem; font-size:0.85rem;" required>
+            <input type="email" placeholder="Your email"
+              style="padding:0.6rem 0.9rem; font-size:0.85rem;border-radius: 10px;border: 1px solid;" required />
             <button class="btn btn-primary btn-sm" type="submit" style="justify-content:center;">Subscribe</button>
           </form>
         </div>
@@ -4053,7 +4055,7 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 EduForge Inc. — Premium EdTech Platform. All rights reserved.</div>
-        <div style="display:flex; gap:1.5rem;">
+        <div style="display:flex; gap:1.5rem;" class="pp">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
           <a href="#">Cookie Settings</a>

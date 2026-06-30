@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
+  <!-- Latest compiled and minified CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- jQuery library -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+  <!-- Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+  <!-- Latest compiled JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="EduForge Services - Platform capabilities and custom EdTech features.">
@@ -30,21 +45,21 @@
       justify-content: center;
       /* Dark mode default gradient */
       background: linear-gradient(135deg,
-        #0f0c29 0%,
-        #1a0f4e 25%,
-        #1e1054 45%,
-        #0d1f5c 70%,
-        #0a1628 100%);
+          #0f0c29 0%,
+          #1a0f4e 25%,
+          #1e1054 45%,
+          #0d1f5c 70%,
+          #0a1628 100%);
     }
 
     /* Light mode override */
     html:not(.dark) .srv-hero {
       background: linear-gradient(135deg,
-        #1a1060 0%,
-        #2d1b8e 20%,
-        #3730a3 45%,
-        #1e40af 70%,
-        #0f172a 100%);
+          #1a1060 0%,
+          #2d1b8e 20%,
+          #3730a3 45%,
+          #1e40af 70%,
+          #0f172a 100%);
     }
 
     /* ── Grid line overlay ──────────────────── */
@@ -52,8 +67,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 55px 55px;
       pointer-events: none;
       z-index: 1;
@@ -69,30 +84,41 @@
     }
 
     .srv-glow-1 {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(99,102,241,0.45) 0%, transparent 65%);
-      top: -200px; left: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.45) 0%, transparent 65%);
+      top: -200px;
+      left: -100px;
       animation: srvFloat 14s ease-in-out infinite alternate;
     }
 
     .srv-glow-2 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(153, 123, 244,0.35) 0%, transparent 65%);
-      bottom: -150px; right: -50px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(153, 123, 244, 0.35) 0%, transparent 65%);
+      bottom: -150px;
+      right: -50px;
       animation: srvFloat 11s ease-in-out infinite alternate-reverse;
     }
 
     .srv-glow-3 {
-      width: 380px; height: 380px;
-      background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 65%);
-      top: 40%; left: 40%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 65%);
+      top: 40%;
+      left: 40%;
       transform: translate(-50%, -50%);
       animation: srvFloat 18s ease-in-out infinite alternate;
     }
 
     @keyframes srvFloat {
-      0%   { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-50px) scale(1.12); }
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        transform: translateY(-50px) scale(1.12);
+      }
     }
 
     /* ── Floating particles ─────────────────── */
@@ -107,15 +133,28 @@
     .srv-particle {
       position: absolute;
       border-radius: 50%;
-      background: rgba(255,255,255,0.6);
+      background: rgba(255, 255, 255, 0.6);
       animation: srvParticleDrift linear infinite;
     }
 
     @keyframes srvParticleDrift {
-      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-      10%  { opacity: 1; }
-      90%  { opacity: 0.5; }
-      100% { transform: translateY(-120px) scale(1); opacity: 0; }
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(-120px) scale(1);
+        opacity: 0;
+      }
     }
 
     /* ── Content layout ─────────────────────── */
@@ -137,8 +176,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(99,102,241,0.18);
-      border: 1px solid rgba(99,102,241,0.35);
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.35);
       color: #a5b4fc;
       font-size: 0.72rem;
       font-weight: 700;
@@ -150,7 +189,8 @@
     }
 
     .srv-overline-dot {
-      width: 6px; height: 6px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #818cf8;
       display: inline-block;
@@ -158,8 +198,17 @@
     }
 
     @keyframes srvPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.7); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+      }
     }
 
     .srv-hero-h1 {
@@ -181,7 +230,7 @@
     .srv-hero-desc {
       font-size: 0.97rem;
       line-height: 1.65;
-      color: rgba(255,255,255,0.72);
+      color: rgba(255, 255, 255, 0.72);
       margin-bottom: 1.25rem;
       max-width: 500px;
     }
@@ -206,14 +255,14 @@
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .srv-btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(99,102,241,0.6);
+      box-shadow: 0 14px 32px rgba(99, 102, 241, 0.6);
       color: #fff;
       text-decoration: none;
     }
@@ -222,20 +271,20 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(255,255,255,0.06);
-      color: rgba(255,255,255,0.88);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
       padding: 0.6rem 1.4rem;
       border-radius: 9px;
       font-weight: 600;
       font-size: 0.88rem;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       transition: background 0.22s ease, border-color 0.22s ease;
     }
 
     .srv-btn-ghost:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.3);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
       color: #fff;
       text-decoration: none;
     }
@@ -267,7 +316,7 @@
 
     .srv-trust-label {
       font-size: 0.68rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255, 255, 255, 0.5);
       margin-top: 0.2rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -275,7 +324,7 @@
 
     .srv-trust-divider {
       width: 1px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       align-self: stretch;
     }
 
@@ -291,8 +340,8 @@
     }
 
     .srv-cap-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 13px;
       padding: 0.9rem 1rem;
       backdrop-filter: blur(14px);
@@ -302,8 +351,8 @@
     }
 
     .srv-cap-card:hover {
-      background: rgba(255,255,255,0.09);
-      border-color: rgba(99,102,241,0.4);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(99, 102, 241, 0.4);
       transform: translateY(-4px);
     }
 
@@ -312,7 +361,8 @@
     }
 
     .srv-cap-icon {
-      width: 34px; height: 34px;
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
       display: flex;
       align-items: center;
@@ -322,11 +372,30 @@
       flex-shrink: 0;
     }
 
-    .srv-cap-icon.ic-indigo  { background: rgba(99,102,241,0.2);  color: #a5b4fc; }
-    .srv-cap-icon.ic-cyan    { background: rgba(153, 123, 244,0.2);   color: #67e8f9; }
-    .srv-cap-icon.ic-violet  { background: rgba(139,92,246,0.2);  color: #c4b5fd; }
-    .srv-cap-icon.ic-emerald { background: rgba(16,185,129,0.2);  color: #6ee7b7; }
-    .srv-cap-icon.ic-amber   { background: rgba(207, 71, 235,0.2);  color: #fcd34d; }
+    .srv-cap-icon.ic-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+    }
+
+    .srv-cap-icon.ic-cyan {
+      background: rgba(153, 123, 244, 0.2);
+      color: #67e8f9;
+    }
+
+    .srv-cap-icon.ic-violet {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+
+    .srv-cap-icon.ic-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .srv-cap-icon.ic-amber {
+      background: rgba(207, 71, 235, 0.2);
+      color: #fcd34d;
+    }
 
     .srv-cap-title {
       font-size: 0.8rem;
@@ -337,7 +406,7 @@
 
     .srv-cap-desc {
       font-size: 0.7rem;
-      color: rgba(255,255,255,0.52);
+      color: rgba(255, 255, 255, 0.52);
       line-height: 1.4;
     }
 
@@ -357,8 +426,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      background: rgba(16,185,129,0.15);
-      border: 1px solid rgba(16,185,129,0.3);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       color: #34d399;
       font-size: 0.62rem;
       font-weight: 800;
@@ -370,7 +439,8 @@
     }
 
     .srv-live-dot {
-      width: 5px; height: 5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #34d399;
       animation: srvPulse 1.5s infinite;
@@ -399,27 +469,67 @@
         min-height: 100svh;
         padding: 6.5rem 0 4rem;
       }
+
       .srv-hero-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
         text-align: center;
       }
-      .srv-overline { margin-left: auto; margin-right: auto; }
-      .srv-hero-desc { margin-left: auto; margin-right: auto; }
-      .srv-cta-row { justify-content: center; }
-      .srv-trust-row { justify-content: center; }
-      .srv-cap-grid { max-width: 480px; margin: 0 auto; }
+
+      .srv-overline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .srv-hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .srv-cta-row {
+        justify-content: center;
+      }
+
+      .srv-trust-row {
+        justify-content: center;
+      }
+
+      .srv-cap-grid {
+        max-width: 480px;
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 640px) {
-      .srv-hero { padding: 5.5rem 0 3rem; }
-      .srv-cap-grid { grid-template-columns: 1fr; }
-      .srv-cap-card.srv-cap-wide { grid-column: span 1; }
-      .srv-hero-h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
-      .srv-trust-row { gap: 1.25rem; }
+      .srv-hero {
+        padding: 5.5rem 0 3rem;
+      }
+
+      .srv-cap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .srv-cap-card.srv-cap-wide {
+        grid-column: span 1;
+      }
+
+      .srv-hero-h1 {
+        font-size: clamp(1.6rem, 6vw, 2.2rem);
+      }
+
+      .srv-trust-row {
+        gap: 1.25rem;
+      }
+    }
+
+    @media screen and (min-width:0px) and (max-width:992px) {
+      body {
+        width: fit-content;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- --- Sticky Navbar --- -->
@@ -429,7 +539,7 @@
         <i data-lucide="graduation-cap"></i>
         Edu<span>Forge</span>
       </a>
-      
+
       <!-- Nav Items -->
       <nav>
         <ul class="nav-menu" id="navMenu">
@@ -462,7 +572,8 @@
           <li><a href="blog.html" class="nav-link">Blog</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li class="dropdown">
-            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down"
+                style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="admin-dashboard.html" class="dropdown-item">
                 <div class="dropdown-icon accent-light">
@@ -516,7 +627,8 @@
   <!-- ============================================================
        Section 1: PREMIUM HERO BANNER
   ============================================================ -->
-  <section class="srv-hero" style="display:flex; flex-direction:column; justify-content:center; width:100%; max-width:100%; margin:0;">
+  <section class="srv-hero"
+    style="display:flex; flex-direction:column; justify-content:center; width:100%; max-width:100%; margin:0;">
 
     <!-- Background Layers -->
     <div class="srv-hero-grid"></div>
@@ -545,7 +657,8 @@
           </h1>
 
           <p class="srv-hero-desc">
-            Discover our comprehensive SaaS tools engineered to publish curriculums, organize teams, moderate discussions, and distribute cryptographic credentials at any scale.
+            Discover our comprehensive SaaS tools engineered to publish curriculums, organize teams, moderate
+            discussions, and distribute cryptographic credentials at any scale.
           </p>
 
           <div class="srv-cta-row">
@@ -631,7 +744,8 @@
                 </div>
                 <div>
                   <div class="srv-cap-title">Stripe Revenue Engine</div>
-                  <div class="srv-cap-desc">Subscriptions, one-time payments, coupon codes & detailed earnings reports — keep 100% of your revenue.</div>
+                  <div class="srv-cap-desc">Subscriptions, one-time payments, coupon codes & detailed earnings reports —
+                    keep 100% of your revenue.</div>
                   <div class="srv-live-badge">
                     <span class="srv-live-dot"></span> Zero Commission
                   </div>
@@ -649,14 +763,14 @@
     <!-- Wave Divider -->
     <div class="srv-hero-wave">
       <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z" fill="var(--bg-base)"/>
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z" fill="var(--bg-base)" />
       </svg>
     </div>
   </section>
 
   <script>
     /* Spawn floating particles */
-    (function() {
+    (function () {
       const container = document.getElementById('srvParticles');
       if (!container) return;
       const sizes = [2, 2.5, 3, 1.5, 2];
@@ -682,60 +796,94 @@
   <!-- Section 2: Course Creation Platform -->
   <div id="services-content"></div>
   <section class="section-padding" style="background-color: var(--bg-surface);">
-    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
-      <div>
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Course Builder Preview">
+    <div class="container" style="grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+      <div class="row">
+        <div class="col-md-6">
+          <div>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop"
+              style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Course Builder Preview">
+          </div>
+
+        </div>
+        <div class="col-md-6 mt-3">
+          <div>
+            <span class="badge badge-primary" style="margin-bottom:1rem;">01. CURRICULUM DEV</span>
+            <h2>Advanced Course Creation Studio</h2>
+            <p>Build video courses, structured text logs, file downloads, code templates, and nested syllabi instantly.
+              Our
+              cloud systems transcode video streams automatically to fit all device viewports seamlessly.</p>
+            <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+              <li>Automated markdown parsing to slides</li>
+              <li>Unlimited video file transfers</li>
+              <li>Custom drip scheduling algorithms</li>
+            </ul>
+            <a href="register.html" class="btn btn-primary btn-sm">Launch Editor</a>
+          </div>
+        </div>
       </div>
-      <div>
-        <span class="badge badge-primary" style="margin-bottom:1rem;">01. CURRICULUM DEV</span>
-        <h2>Advanced Course Creation Studio</h2>
-        <p>Build video courses, structured text logs, file downloads, code templates, and nested syllabi instantly. Our cloud systems transcode video streams automatically to fit all device viewports seamlessly.</p>
-        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
-          <li>Automated markdown parsing to slides</li>
-          <li>Unlimited video file transfers</li>
-          <li>Custom drip scheduling algorithms</li>
-        </ul>
-        <a href="register.html" class="btn btn-primary btn-sm">Launch Editor</a>
-      </div>
+
+
+
     </div>
   </section>
 
   <!-- Section 3: Certification Programs -->
   <section class="section-padding">
-    <div class="container" style="display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
-      <div>
-        <span class="badge badge-success" style="margin-bottom:1rem;">02. COMPLIANCE</span>
-        <h2>Cryptographic Graduation Credentials</h2>
-        <p>Deploy secure, tamper-proof learning badges that employers can audit with a single click. Every certificate matches a unique URL record, displaying scores, graduation date, and syllabus checkpoints.</p>
-        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
-          <li>Verifiable public-link certificate registry</li>
-          <li>Custom branding background styles</li>
-          <li>LinkedIn direct profile additions</li>
-        </ul>
-        <a href="register.html" class="btn btn-primary btn-sm">Explore Verification</a>
-      </div>
-      <div>
-        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Digital Certificate Visual">
+    <div class="container" style="grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
+
+
+
+      <div class="row">
+        <div class="col-md-6">
+          <div>
+            <span class="badge badge-success" style="margin-bottom:1rem;">02. COMPLIANCE</span>
+            <h2>Cryptographic Graduation Credentials</h2>
+            <p>Deploy secure, tamper-proof learning badges that employers can audit with a single click. Every
+              certificate
+              matches a unique URL record, displaying scores, graduation date, and syllabus checkpoints.</p>
+            <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+              <li>Verifiable public-link certificate registry</li>
+              <li>Custom branding background styles</li>
+              <li>LinkedIn direct profile additions</li>
+            </ul>
+            <a href="register.html" class="btn btn-primary btn-sm">Explore Verification</a>
+          </div>
+        </div>
+        <div class="col-md-6 mt-3">
+          <div>
+            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop"
+              style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Digital Certificate Visual">
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Section 4: Corporate Cohort Training -->
   <section class="section-padding" style="background-color: var(--bg-surface);">
-    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
-      <div>
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Corporate Group Study">
-      </div>
-      <div>
-        <span class="badge badge-accent" style="margin-bottom:1rem;">03. FOR ENTERPRISES</span>
-        <h2>Custom Corporate Academies</h2>
-        <p>Scale technical training across engineering and design divisions. Set admin sub-logins, track team progress graphs, compile custom reporting charts, and set security parameters.</p>
-        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
-          <li>SSO authentication support</li>
-          <li>Detailed department completion metrics</li>
-          <li>Curriculum access filters</li>
-        </ul>
-        <a href="pricing.html" class="btn btn-primary btn-sm">Request Demo</a>
+    <div class="container" style=" grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+      <div class="row">
+        <div class="col-md-6">
+          <div>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop"
+              style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Corporate Group Study">
+          </div>
+        </div>
+        <div class="col-md-6 mt-3">
+          <div>
+            <span class="badge badge-accent" style="margin-bottom:1rem;">03. FOR ENTERPRISES</span>
+            <h2>Custom Corporate Academies</h2>
+            <p>Scale technical training across engineering and design divisions. Set admin sub-logins, track team
+              progress
+              graphs, compile custom reporting charts, and set security parameters.</p>
+            <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+              <li>SSO authentication support</li>
+              <li>Detailed department completion metrics</li>
+              <li>Curriculum access filters</li>
+            </ul>
+            <a href="pricing.html" class="btn btn-primary btn-sm">Request Demo</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -746,21 +894,38 @@
       <div class="max-w-2xl text-center" style="margin-bottom:4rem;">
         <span class="badge badge-primary" style="margin-bottom:1rem;">04. ANALYTICS</span>
         <h2>Dynamic Skill Diagnostic Exams</h2>
-        <p>Ensure learners study what they need. Our modular evaluation brackets analyze weaknesses instantly to skip redundant lessons.</p>
+        <p>Ensure learners study what they need. Our modular evaluation brackets analyze weaknesses instantly to skip
+          redundant lessons.</p>
       </div>
 
       <div class="equal-height-grid">
-        <div class="card" style="padding:2rem;">
-          <h4>Pre-assessments</h4>
-          <p style="margin:0; font-size:0.95rem;">Outline baseline knowledge indicators across syntax, logical structures, and tools.</p>
-        </div>
-        <div class="card" style="padding:2rem;">
-          <h4>Diagnostic Adaptive Engine</h4>
-          <p style="margin:0; font-size:0.95rem;">Adapts video playlists and lesson goals dynamically after each quiz review.</p>
-        </div>
-        <div class="card" style="padding:2rem;">
-          <h4>Final Brackets</h4>
-          <p style="margin:0; font-size:0.95rem;">Checks capability metrics to award verified professional accreditation.</p>
+
+
+
+
+        <div class="row">
+          <div class="col-md-4 mt-3">
+            <div class="card" style="padding:2rem;">
+              <h4>Pre-assessments</h4>
+              <p style="margin:0; font-size:0.95rem;">Outline baseline knowledge indicators across syntax, logical
+                structures, and tools.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mt-3">
+            <div class="card" style="padding:2rem;">
+              <h4>Diagnostic Adaptive Engine</h4>
+              <p style="margin:0; font-size:0.95rem;">Adapts video playlists and lesson goals dynamically after each
+                quiz
+                review.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mt-3">
+            <div class="card" style="padding:2rem;">
+              <h4>Final Brackets</h4>
+              <p style="margin:0; font-size:0.95rem;">Checks capability metrics to award verified professional
+                accreditation.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -768,40 +933,64 @@
 
   <!-- Section 6: Learning Guild Communities -->
   <section class="section-padding" style="background-color: var(--bg-surface);">
-    <div class="container" style="display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
-      <div>
-        <span class="badge badge-secondary" style="margin-bottom:1rem;">05. SYNERGY</span>
-        <h2>Community Channel Boards</h2>
-        <p>Build cohort discussions directly below learning playlists. Learners exchange markdown blocks, post error logs, rate assignments, and build study streaks.</p>
-        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
-          <li>Live Markdown formatting in chat</li>
-          <li>Streak tracker integration</li>
-          <li>Guild moderated discussion channels</li>
-        </ul>
-        <a href="learner-dashboard.html" class="btn btn-outline btn-sm">View Forums</a>
-      </div>
-      <div>
-        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Community Visual">
+    <div class="container" style="grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;">
+
+
+
+      <div class="row">
+        <div class="col-md-6">
+          <div>
+            <span class="badge badge-secondary" style="margin-bottom:1rem;">05. SYNERGY</span>
+            <h2>Community Channel Boards</h2>
+            <p>Build cohort discussions directly below learning playlists. Learners exchange markdown blocks, post error
+              logs, rate assignments, and build study streaks.</p>
+            <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+              <li>Live Markdown formatting in chat</li>
+              <li>Streak tracker integration</li>
+              <li>Guild moderated discussion channels</li>
+            </ul>
+            <a href="learner-dashboard.html" class="btn btn-outline btn-sm">View Forums</a>
+          </div>
+        </div>
+        <div class="col-md-6 mt-3">
+          <div>
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=600&auto=format&fit=crop"
+              style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Community Visual">
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Section 7: Mentorship Programs -->
   <section class="section-padding">
-    <div class="container" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
-      <div>
-        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Mentorship Preview">
-      </div>
-      <div>
-        <span class="badge badge-accent" style="margin-bottom:1rem;">06. GUIDANCE</span>
-        <h2>Direct Mentorship Networking</h2>
-        <p>Connect student cohorts with verified senior professionals. Allow students to book review sessions, schedule portfolio audits, and ask questions directly.</p>
-        <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
-          <li>Inline meeting booking calendar</li>
-          <li>Secure video call scheduling logs</li>
-          <li>Live feedback whiteboard files</li>
-        </ul>
-        <a href="register.html" class="btn btn-primary btn-sm">Find a Mentor</a>
+    <div class="container" style="grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center;">
+
+
+
+
+      <div class="row">
+        <div class="col-md-6">
+          <div>
+            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop"
+              style="border-radius:12px; box-shadow:var(--shadow-md);" alt="Mentorship Preview">
+          </div>
+        </div>
+        <div class="col-md-6 mt-3">
+          <div>
+            <span class="badge badge-accent" style="margin-bottom:1rem;">06. GUIDANCE</span>
+            <h2>Direct Mentorship Networking</h2>
+            <p>Connect student cohorts with verified senior professionals. Allow students to book review sessions,
+              schedule
+              portfolio audits, and ask questions directly.</p>
+            <ul style="padding-left:1.5rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+              <li>Inline meeting booking calendar</li>
+              <li>Secure video call scheduling logs</li>
+              <li>Live feedback whiteboard files</li>
+            </ul>
+            <a href="register.html" class="btn btn-primary btn-sm">Find a Mentor</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -815,15 +1004,21 @@
         <p>Our dual-track services focus on getting students jobs and helping creators build robust SaaS businesses.</p>
       </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2.5rem;">
-        <div class="card" style="padding:2.5rem;">
-          <h4 style="color:var(--primary);"><i data-lucide="briefcase" style="vertical-align:middle; margin-right:0.5rem;"></i> Portfolio Auditing & Placements</h4>
-          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">We map student portfolios directly to our corporate partner hiring pipelines, facilitating automated recruiter screening. Get feedback on repositories and UI manuals directly from experts.</p>
+      <div style="grid-template-columns: 1fr 1fr; gap:2.5rem;">
+        <div class="card" style="padding:1.5rem;">
+          <h4 style="color:var(--primary);"><i data-lucide="briefcase"
+              style="vertical-align:middle; margin-right:0.5rem;"></i> Portfolio Auditing & Placements</h4>
+          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">We map student portfolios directly
+            to our corporate partner hiring pipelines, facilitating automated recruiter screening. Get feedback on
+            repositories and UI manuals directly from experts.</p>
         </div>
 
-        <div class="card" style="padding:2.5rem;">
-          <h4 style="color:var(--primary);"><i data-lucide="credit-card" style="vertical-align:middle; margin-right:0.5rem;"></i> SaaS Billing & Stripe Channels</h4>
-          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">Configure recurring monthly subscriptions, annual memberships, or single-course payments. Leverage analytical charts tracking total earnings, transaction logs, coupon setups, and billing summaries.</p>
+        <div class="card mt-3" style="padding:1.5rem;">
+          <h4 style="color:var(--primary);"><i data-lucide="credit-card"
+              style="vertical-align:middle; margin-right:0.5rem;"></i> SaaS Billing & Stripe Channels</h4>
+          <p style="color:var(--text-secondary); margin-bottom:0; font-size:0.95rem;">Configure recurring monthly
+            subscriptions, annual memberships, or single-course payments. Leverage analytical charts tracking total
+            earnings, transaction logs, coupon setups, and billing summaries.</p>
         </div>
       </div>
     </div>
@@ -837,7 +1032,8 @@
           <a href="home-1.html" class="logo footer-logo">
             <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
           </a>
-          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions, skill mappings, and dynamic student reporting engines.</p>
+          <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">SaaS course building, cohort discussions,
+            skill mappings, and dynamic student reporting engines.</p>
           <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--text-secondary);">
             <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
             <a href="#"><i class="fa-brands fa-github"></i></a>
@@ -845,7 +1041,7 @@
             <a href="#"><i class="fa-brands fa-linkedin"></i></a>
           </div>
         </div>
-        
+
         <div>
           <h4 style="margin-bottom:1.5rem;">Platform</h4>
           <ul class="footer-links">
@@ -855,7 +1051,7 @@
             <li><a href="success-stories.html">Success Stories</a></li>
           </ul>
         </div>
-        
+
         <div>
           <h4 style="margin-bottom:1.5rem;">Company</h4>
           <ul class="footer-links">
@@ -865,17 +1061,18 @@
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
-        
+
         <div>
           <h4 style="margin-bottom:1.5rem;">Stay Updated</h4>
-          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS methods.</p>
+          <p style="font-size:0.9rem; margin-bottom:1rem;">Receive articles on course architectures, layouts, and SaaS
+            methods.</p>
           <form style="display:flex; gap:0.5rem;" onsubmit="event.preventDefault(); alert('Subscribed!');">
             <input type="email" placeholder="Your Email" class="form-control" style="padding:0.5rem 0.75rem;" required>
             <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
           </form>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
         <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
         <div style="display:flex; gap:1.5rem;">
@@ -889,4 +1086,5 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

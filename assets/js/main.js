@@ -27,6 +27,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const navActions = document.getElementById("navActions");
 
   if (mobileToggle && navMenu) {
+    // Replace the default Lucide icon with animated bars for custom morphing hamburger button
+    mobileToggle.innerHTML = `
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    `;
+
     // Create mobile menu backdrop dynamically
     let backdrop = document.querySelector(".mobile-menu-backdrop");
     if (!backdrop) {
@@ -40,12 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (navActions) navActions.classList.remove("mobile-active");
       backdrop.classList.remove("active");
       document.body.classList.remove("mobile-menu-open");
-      
-      const icon = mobileToggle.querySelector("i");
-      if (icon) {
-        icon.setAttribute("data-lucide", "menu");
-        if (typeof lucide !== "undefined") lucide.createIcons();
-      }
+      mobileToggle.classList.remove("active");
     };
 
     const openMobileMenu = () => {
@@ -53,12 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (navActions) navActions.classList.add("mobile-active");
       backdrop.classList.add("active");
       document.body.classList.add("mobile-menu-open");
-      
-      const icon = mobileToggle.querySelector("i");
-      if (icon) {
-        icon.setAttribute("data-lucide", "x");
-        if (typeof lucide !== "undefined") lucide.createIcons();
-      }
+      mobileToggle.classList.add("active");
     };
 
     mobileToggle.addEventListener("click", () => {
@@ -71,17 +68,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Close menu when backdrop is clicked
     backdrop.addEventListener("click", closeMobileMenu);
+
+    // Close mobile menu when clicking nav links that are not dropdown toggles
+    const links = navMenu.querySelectorAll(".nav-link");
+    links.forEach(link => {
+      link.addEventListener("click", () => {
+        const isDropdown = link.closest(".dropdown");
+        if (!isDropdown || window.innerWidth >= 1024) {
+          closeMobileMenu();
+        }
+      });
+    });
   }
 
-  // Toggle dropdowns on mobile click
+  // Toggle dropdowns on mobile click (screens below 1024px width)
   const dropdowns = document.querySelectorAll(".dropdown");
   dropdowns.forEach(dropdown => {
     const trigger = dropdown.querySelector(".nav-link");
     if (trigger) {
       trigger.addEventListener("click", (e) => {
-        if (window.innerWidth <= 1024) {
+        if (window.innerWidth < 1024) {
           e.preventDefault();
-          dropdown.classList.toggle("active");
+          const isActive = dropdown.classList.contains("active");
+          
+          // Close all other dropdowns so only the clicked one is open
+          dropdowns.forEach(d => {
+            if (d !== dropdown) {
+              d.classList.remove("active");
+            }
+          });
+          
+          if (isActive) {
+            dropdown.classList.remove("active");
+          } else {
+            dropdown.classList.add("active");
+          }
         }
       });
     }
