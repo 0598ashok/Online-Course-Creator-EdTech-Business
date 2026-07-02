@@ -9,6 +9,7 @@
   <meta name="keywords"
     content="online courses, EdTech, AI learning, skill development, certification, career growth, course creator">
   <title>EduForge | Premium AI-Powered Learning Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +82,7 @@
     }
 
     .h1-hero-orb-2 {
-      width: 400px;
+      width: auto;
       height: 400px;
       background: radial-gradient(circle, hsl(255, 85%, 72%), transparent 70%);
       bottom: -100px;
@@ -2806,12 +2807,68 @@
         gap: 1rem;
       }
 
-      .f-badge-1 {
-        left: -8px;
+      .f-badge-1,
+      .f-badge-2,
+      .floating-badge {
+        display: none !important;
       }
 
-      .f-badge-2 {
-        right: -8px;
+      .engine-card {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .code-editor {
+        word-break: break-all;
+        white-space: pre-wrap;
+      }
+    }
+
+    /* Mobile-responsive alignment fixes to prevent overflow */
+    @media (max-width: 768px) {
+      .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        max-width: 100% !important;
+
+      }
+
+      .h1-hero-inner,
+      .h1-hero-layout,
+      .h1-hero {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
+
+      .h1-marquee-track {
+        gap: 1.5rem !important;
+      }
+
+      .h1-metrics-grid,
+      .h1-community-stats,
+      .h1-instructor-impact {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+      }
+
+      .h1-reveal.visible {
+        padding: 30px 15px;
+      }
+
+      .h1-journey-card {
+        padding: 30px 15px;
+      }
+
+      .h1-cta-form {
+        flex-direction: column;
+        max-width: 100% !important;
+      }
+
+      section {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
       }
     }
   </style>
@@ -2828,7 +2885,6 @@
         <i data-lucide="graduation-cap"></i>
         Edu<span>Forge</span>
       </a>
-
       <nav>
         <ul class="nav-menu" id="navMenu">
           <li class="dropdown">
@@ -2856,8 +2912,7 @@
           <li><a href="blog.html" class="nav-link">Blog</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li class="dropdown">
-            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down"
-                style="width:16px;height:16px;"></i></a>
+            <a href="#" class="nav-link">Dashboards <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></a>
             <div class="dropdown-menu">
               <a href="admin-dashboard.html" class="dropdown-item">
                 <div class="dropdown-icon accent-light"><i data-lucide="shield"></i></div>
@@ -2877,24 +2932,22 @@
           </li>
           <li class="nav-actions mobile-active" id="navActions">
             <div class="mobile-actions-grid">
-              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle"><span>RTL</span></button>
-              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle"><i data-lucide="moon"></i></button>
+              <button class="toggle-btn rtl-toggle" id="mobileRtlToggle" title="Toggle Layout Direction"><i data-lucide="arrow-left-right"></i><span class="toggle-text">RTL</span></button>
+              <button class="toggle-btn dark-mode-toggle" id="mobileDarkModeToggle" title="Toggle Dark Mode"><i data-lucide="moon"></i><span class="toggle-text">Dark Mode</span></button>
             </div>
             <div class="mobile-auth-grid">
               <a href="login.html" class="btn btn-secondary btn-sm text-center">Login</a>
-              <!-- <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a> -->
+              <a href="register.html" class="btn btn-primary btn-sm text-center">Register</a>
             </div>
           </li>
         </ul>
       </nav>
-
       <div class="nav-actions">
-        <button class="toggle-btn rtl-toggle" id="rtlToggle"><span>RTL</span></button>
-        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle"><i data-lucide="moon"></i></button>
+        <button class="toggle-btn rtl-toggle" id="rtlToggle" title="Toggle Layout Direction"><i data-lucide="arrow-left-right"></i><span class="toggle-text">RTL</span></button>
+        <button class="toggle-btn dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode"><i data-lucide="moon"></i><span class="toggle-text">Dark Mode</span></button>
         <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
         <a href="register.html" class="btn btn-primary btn-sm">Register</a>
       </div>
-
       <button class="toggle-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
         <i data-lucide="menu"></i>
       </button>
@@ -3740,9 +3793,9 @@
             </div>
           </div>
 
-          <a href="instructor-details.html" class="h1-btn-primary" id="view-instructor-btn">
+          <a href="instructors.html" class="h1-btn-primary" id="view-instructor-btn">
             <i class="fa-solid fa-arrow-right"></i>
-            View Full Profile
+            Meet Our Instructors
           </a>
         </div>
       </div>
@@ -4002,23 +4055,16 @@
             <i data-lucide="graduation-cap"></i> Edu<span>Forge</span>
           </a>
           <p style="font-size:0.92rem; line-height:1.7; margin-bottom:1.5rem; color:var(--text-secondary);">
-            Premium AI-powered learning platform for skills that matter. Build projects, earn credentials, and
-            accelerate your career.
+            Premium AI-powered learning platform for skills that matter. Build projects, earn credentials, and accelerate your career.
           </p>
-          <div style="display:flex; gap:1rem; font-size:1.1rem; color:var(--text-muted);">
-            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
-              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
-              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-github"></i></a>
-            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
-              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-discord"></i></a>
-            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
-              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'"
-              onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-youtube"></i></a>
+          <div style="display:flex; gap:1rem; font-size:1.15rem; color:var(--text-muted);">
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-github"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" style="transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fa-brands fa-linkedin"></i></a>
           </div>
         </div>
-
+        
         <div>
           <h4 style="margin-bottom:1.5rem; font-weight:700;">Platform</h4>
           <ul class="footer-links">
@@ -4026,39 +4072,36 @@
             <li><a href="pricing.html">Pricing Plans</a></li>
             <li><a href="services.html">Platform Services</a></li>
             <li><a href="success-stories.html">Success Stories</a></li>
-            <li><a href="instructors.html">Become Instructor</a></li>
           </ul>
         </div>
-
+        
         <div>
           <h4 style="margin-bottom:1.5rem; font-weight:700;">Company</h4>
           <ul class="footer-links">
-            <li><a href="about.html">About EduForge</a></li>
+            <li><a href="about.html">About Us</a></li>
             <li><a href="blog.html">Resources Blog</a></li>
-            <li><a href="faq.html">FAQ &amp; Help</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
-
+        
         <div>
           <h4 style="margin-bottom:1.5rem; font-weight:700;">Newsletter</h4>
-          <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--text-secondary); line-height:1.6;">Weekly insights
-            on EdTech trends, new courses, and career advice.</p>
-          <form style="display:flex; gap:0.5rem; flex-direction:column;"
-            onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#10b981;font-size:0.85rem;\'>✓ Subscribed! Check your inbox.</p>';">
-            <input type="email" placeholder="Your email"
-              style="padding:0.6rem 0.9rem; font-size:0.85rem;border-radius: 10px;border: 1px solid;" required />
-            <button class="btn btn-primary btn-sm" type="submit" style="justify-content:center;">Subscribe</button>
+          <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--text-secondary); line-height:1.6;">
+            Get weekly course recommendations and EdTech insights.
+          </p>
+          <form style="display:flex; flex-direction:column; gap:0.5rem; max-width:240px;" onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#10b981;font-size:0.85rem;font-weight:600;\'>✓ Subscribed! Check your inbox.</p>';">
+            <input type="email" placeholder="Your email" class="form-control" style="padding:0.45rem 0.75rem; font-size:0.825rem; border-radius:8px; border:1.5px solid var(--border-color);" required>
+            <button class="btn btn-primary btn-sm" type="submit" style="justify-content:center; padding:0.45rem 1rem;">Subscribe</button>
           </form>
         </div>
       </div>
-
+      
       <div class="footer-bottom">
-        <div>&copy; 2026 EduForge Inc. — Premium EdTech Platform. All rights reserved.</div>
-        <div style="display:flex; gap:1.5rem;" class="pp">
+        <div>&copy; 2026 EduForge Inc. All rights reserved. Built with high-end SaaS UX layouts.</div>
+        <div class="pp" style="display:flex; gap:1.5rem;">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
-          <a href="#">Cookie Settings</a>
         </div>
       </div>
     </div>

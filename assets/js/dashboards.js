@@ -18,32 +18,81 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // 2. MOBILE SIDEBAR TOGGLE
   // ============================================================
-  const sidebar       = document.getElementById("dashSidebar");
-  const sidebarToggle = document.getElementById("sidebarToggle");
+  const sidebar        = document.getElementById("dashSidebar");
+  const sidebarToggle  = document.getElementById("sidebarToggle");
   const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+  // Track the body scroll position before locking (iOS Safari workaround)
+  let _savedScrollY = 0;
 
   function openSidebar() {
     if (!sidebar) return;
     sidebar.classList.add("open");
     if (sidebarOverlay) sidebarOverlay.classList.add("active");
-    // Body stays overflow:hidden — the dashboard layout always needs it
+
+    // Lock body scroll to prevent content scrolling behind the overlay.
+    // iOS Safari requires position:fixed on body — save Y position first.
+    if (window.innerWidth < 993) {
+      _savedScrollY = window.scrollY || document.documentElement.scrollTop;
+      document.body.classList.add("sidebar-open");
+      document.body.style.top = `-${_savedScrollY}px`;
+    }
+
+    // Update hamburger aria state
+    if (sidebarToggle) {
+      sidebarToggle.setAttribute("aria-expanded", "true");
+      sidebarToggle.setAttribute("aria-label", "Close sidebar");
+    }
   }
 
   function closeSidebar() {
     if (!sidebar) return;
     sidebar.classList.remove("open");
     if (sidebarOverlay) sidebarOverlay.classList.remove("active");
-    // Do NOT reset body overflow — dashboard body must remain overflow:hidden
-    // so only .dashboard-content scrolls
+
+    // Unlock body scroll and restore position
+    if (document.body.classList.contains("sidebar-open")) {
+      document.body.classList.remove("sidebar-open");
+      document.body.style.top = "";
+      // Restore scroll position without jumping
+      window.scrollTo({ top: _savedScrollY, behavior: "instant" });
+    }
+
+    // Update hamburger aria state
+    if (sidebarToggle) {
+      sidebarToggle.setAttribute("aria-expanded", "false");
+      sidebarToggle.setAttribute("aria-label", "Open sidebar");
+    }
   }
 
-  if (sidebarToggle) sidebarToggle.addEventListener("click", () => {
-    sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
-  });
+  // Hamburger toggle click
+  if (sidebarToggle) {
+    sidebarToggle.setAttribute("aria-expanded", "false");
+    sidebarToggle.setAttribute("aria-label", "Open sidebar");
+    sidebarToggle.addEventListener("click", () => {
+      sidebar && sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
+    });
+  }
 
+  // Overlay click closes sidebar
   if (sidebarOverlay) sidebarOverlay.addEventListener("click", closeSidebar);
 
-  // Close sidebar on link click (mobile)
+  // Escape key closes sidebar
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebar && sidebar.classList.contains("open")) {
+      closeSidebar();
+      if (sidebarToggle) sidebarToggle.focus(); // return focus to trigger
+    }
+  });
+
+  // Close sidebar when window resizes to desktop (prevents stuck-open state)
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 993 && sidebar && sidebar.classList.contains("open")) {
+      closeSidebar();
+    }
+  });
+
+  // Close sidebar on nav link click (mobile) — after tab switch completes
   document.querySelectorAll(".sidebar-link[data-tab]").forEach(link => {
     link.addEventListener("click", () => {
       if (window.innerWidth < 993) closeSidebar();
@@ -79,6 +128,12 @@ document.addEventListener("DOMContentLoaded", () => {
       // Special pane initializers
       if (isAdminDashboard && tabTarget === "overview") {
         setTimeout(initAdminCharts, 100);
+      }
+      if (isAdminDashboard && tabTarget === "courses") {
+        setTimeout(() => {
+          const activeRow = document.querySelector("#adminCoursesTable tbody tr.active-row");
+          if (activeRow) activeRow.click();
+        }, 100);
       }
 
       if (typeof lucide !== "undefined") lucide.createIcons();
@@ -134,6 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Init charts on load
     setTimeout(initAdminCharts, 150);
+    
+    // Select first course by default on load
+    setTimeout(() => {
+      const activeRow = document.querySelector("#adminCoursesTable tbody tr.active-row");
+      if (activeRow) activeRow.click();
+    }, 150);
 
     // --- Student Status Toggle & Delete ---
     const studentsListTable = document.getElementById("studentsListTable");
@@ -187,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (action === "approve") {
           const badge = row.querySelector(".instructor-status");
           if (badge) {
-            badge.className = "badge instructor-status badge-success";
+            badge.className = "inst-badge approved instructor-status";
             badge.textContent = "Approved";
           }
           row.querySelectorAll("button[data-action]").forEach(b => b.remove());
@@ -243,30 +304,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const tbody = document.querySelector("#adminCoursesTable tbody");
         if (tbody) {
-          const categoryBadge = {
-            Development: "badge-primary",
-            Design:      "badge-secondary",
-            Marketing:   "badge-accent",
-            Business:    "badge-success"
-          }[category] || "badge-primary";
+          const categoryClass = {
+            Development: "dev",
+            Design:      "design",
+            Marketing:   "mkt",
+            Business:    "biz"
+          }[category] || "dev";
 
+          const id = Date.now();
           const newRow = document.createElement("tr");
+          newRow.setAttribute("data-id", id);
+          newRow.setAttribute("data-title", title);
+          newRow.setAttribute("data-category", category);
+          newRow.setAttribute("data-catclass", categoryClass);
+          newRow.setAttribute("data-instructor", instructor);
+          newRow.setAttribute("data-enrolled", "0");
+          newRow.setAttribute("data-revenue", "—");
+          newRow.setAttribute("data-status", "Published");
+          newRow.setAttribute("data-duration", "12 hours");
+          newRow.setAttribute("data-level", "Beginner");
+          newRow.setAttribute("data-desc", "This course is newly published to catalog by the administrator.");
+
           newRow.innerHTML = `
-            <td style="font-weight:600;color:var(--text-primary);">${title}</td>
-            <td><span class="badge ${categoryBadge}">${category}</span></td>
-            <td>${instructor}</td>
-            <td>0</td>
-            <td style="font-weight:700;">$${price}</td>
-            <td><span class="badge badge-success">Published</span></td>
             <td>
-              <div class="table-actions">
-                <button class="action-btn" title="Edit course"><i data-lucide="edit-3"></i></button>
-                <button class="action-btn danger" title="Delete course" onclick="if(confirm('Delete this course?')) this.closest('tr').remove()"><i data-lucide="trash-2"></i></button>
+              <div class="crs-split-name-cell">
+                <div class="crs-split-title">${title}</div>
+                <div class="crs-split-meta">By ${instructor}</div>
               </div>
             </td>
+            <td><span class="crs-split-category ${categoryClass}">${category}</span></td>
+            <td><span class="crs-number">0</span></td>
+            <td><span class="crs-split-badge published">Published</span></td>
           `;
+
           tbody.insertBefore(newRow, tbody.firstChild);
-          if (typeof lucide !== "undefined") lucide.createIcons();
+          newRow.click(); // Auto-select newly created course
         }
 
         closeCourseModal();
@@ -274,6 +346,140 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(`"${title}" published to catalog!`, "success");
       });
     }
+
+    // --- Interactive Course Split-Panel Inspector ---
+    const crsTable = document.getElementById("adminCoursesTable");
+    if (crsTable) {
+      crsTable.addEventListener("click", (e) => {
+        const row = e.target.closest("tbody tr");
+        if (!row) return;
+
+        // Clear active rows
+        crsTable.querySelectorAll("tbody tr").forEach(r => r.classList.remove("active-row"));
+        row.classList.add("active-row");
+
+        // Gather attributes
+        const title = row.getAttribute("data-title");
+        const category = row.getAttribute("data-category");
+        const catClass = row.getAttribute("data-catclass") || "dev";
+        const instructor = row.getAttribute("data-instructor");
+        const enrolled = row.getAttribute("data-enrolled");
+        const revenue = row.getAttribute("data-revenue");
+        const status = row.getAttribute("data-status");
+        const duration = row.getAttribute("data-duration");
+        const level = row.getAttribute("data-level");
+        const desc = row.getAttribute("data-desc");
+
+        // Bind DOM elements
+        const insCategory = document.getElementById("insCategory");
+        const insStatus = document.getElementById("insStatus");
+        const insTitle = document.getElementById("insTitle");
+        const insAvatar = document.getElementById("insAvatar");
+        const insInstructor = document.getElementById("insInstructor");
+        const insEnrolled = document.getElementById("insEnrolled");
+        const insRevenue = document.getElementById("insRevenue");
+        const insDetails = document.getElementById("insDetails");
+        const insDescription = document.getElementById("insDescription");
+        const insToggleStatusBtn = document.getElementById("insToggleStatusBtn");
+
+        if (insCategory) {
+          insCategory.textContent = category;
+          insCategory.className = "crs-inspect-tag";
+        }
+        if (insStatus) {
+          insStatus.textContent = status;
+          insStatus.className = `crs-split-badge ${status.toLowerCase()}`;
+        }
+        if (insTitle) insTitle.textContent = title;
+        if (insAvatar) {
+          insAvatar.textContent = instructor ? instructor.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase() : "IN";
+        }
+        if (insInstructor) insInstructor.textContent = instructor;
+        if (insEnrolled) insEnrolled.textContent = enrolled;
+        if (insRevenue) {
+          insRevenue.textContent = revenue;
+          insRevenue.style.color = (revenue === "—") ? "var(--text-muted)" : "#10b981";
+        }
+        if (insDetails) insDetails.textContent = `Duration: ${duration} • Level: ${level}`;
+        if (insDescription) insDescription.textContent = desc;
+
+        if (insToggleStatusBtn) {
+          if (status === "Published") {
+            insToggleStatusBtn.innerHTML = `<i data-lucide="archive"></i> Unpublish`;
+            insToggleStatusBtn.className = "btn btn-secondary btn-sm";
+          } else {
+            insToggleStatusBtn.innerHTML = `<i data-lucide="send"></i> Publish`;
+            insToggleStatusBtn.className = "btn btn-primary btn-sm";
+          }
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        }
+      });
+    }
+
+    window.toggleInspectStatus = function() {
+      const activeRow = document.querySelector("#adminCoursesTable tbody tr.active-row");
+      if (!activeRow) return;
+
+      const currentStatus = activeRow.getAttribute("data-status");
+      const nextStatus = currentStatus === "Published" ? "Draft" : "Published";
+
+      // Update row
+      activeRow.setAttribute("data-status", nextStatus);
+      const badge = activeRow.querySelector(".crs-split-badge");
+      if (badge) {
+        badge.textContent = nextStatus;
+        badge.className = `crs-split-badge ${nextStatus.toLowerCase()}`;
+      }
+
+      // Update panel view
+      const insStatus = document.getElementById("insStatus");
+      if (insStatus) {
+        insStatus.textContent = nextStatus;
+        insStatus.className = `crs-split-badge ${nextStatus.toLowerCase()}`;
+      }
+
+      const insToggleStatusBtn = document.getElementById("insToggleStatusBtn");
+      if (insToggleStatusBtn) {
+        if (nextStatus === "Published") {
+          insToggleStatusBtn.innerHTML = `<i data-lucide="archive"></i> Unpublish`;
+          insToggleStatusBtn.className = "btn btn-secondary btn-sm";
+          showToast("Course published successfully!", "success");
+        } else {
+          insToggleStatusBtn.innerHTML = `<i data-lucide="send"></i> Publish`;
+          insToggleStatusBtn.className = "btn btn-primary btn-sm";
+          showToast("Course set to draft mode.", "info");
+        }
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      }
+    };
+
+    window.deleteInspectCourse = function() {
+      const activeRow = document.querySelector("#adminCoursesTable tbody tr.active-row");
+      if (!activeRow) return;
+
+      const title = activeRow.getAttribute("data-title");
+      if (confirm(`Are you sure you want to delete "${title}"?`)) {
+        const nextRow = activeRow.nextElementSibling || activeRow.previousElementSibling;
+        activeRow.remove();
+        showToast("Course deleted successfully.", "error");
+
+        if (nextRow) {
+          nextRow.click();
+        } else {
+          // Clear panel view if no courses left
+          const panel = document.getElementById("courseInspectPanel");
+          if (panel) {
+            panel.innerHTML = `
+              <div class="crs-inspect-empty">
+                <i data-lucide="book-open"></i>
+                <p>Select a course from the list to view and manage details.</p>
+              </div>
+            `;
+            if (typeof lucide !== "undefined") lucide.createIcons();
+          }
+        }
+      }
+    };
 
     // --- Certificate Live Preview ---
     const certFields = {
@@ -676,6 +882,52 @@ document.addEventListener("DOMContentLoaded", () => {
               padding: 12,
               callbacks: {
                 label: ctx => ` ${ctx.label}: ${ctx.raw} students`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Revenue Processor Share Chart
+    const processorCtx = document.getElementById("revenueProcessorShareChart");
+    if (processorCtx && typeof Chart !== "undefined") {
+      if (window._revenueProcessorChart) window._revenueProcessorChart.destroy();
+      window._revenueProcessorChart = new Chart(processorCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["Stripe Settled", "PayPal Settled", "Pending Reviews"],
+          datasets: [{
+            data: [72, 21, 7],
+            backgroundColor: ["#635bff","#003087","#f59e0b"],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "70%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                padding: 12,
+                color: labelColor,
+                font: { size: 10 },
+                usePointStyle: true,
+                pointStyleWidth: 8
+              }
+            },
+            tooltip: {
+              backgroundColor: isDark ? "#1e293b" : "#ffffff",
+              borderColor: isDark ? "#334155" : "#e2e8f0",
+              borderWidth: 1,
+              titleColor: isDark ? "#f8fafc" : "#0f172a",
+              bodyColor: isDark ? "#94a3b8" : "#475569",
+              padding: 10,
+              callbacks: {
+                label: ctx => ` ${ctx.label}: ${ctx.raw}%`
               }
             }
           }

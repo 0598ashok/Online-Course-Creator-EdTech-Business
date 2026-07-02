@@ -4,6 +4,21 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Inject SVG Favicon dynamically
+  let favicon = document.querySelector("link[rel*='icon']");
+  if (!favicon) {
+    favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/svg+xml";
+    favicon.href = "assets/img/favicon.svg";
+    document.head.appendChild(favicon);
+  }
+
+  // Pre-load layout direction icon preference
+  document.querySelectorAll(".rtl-toggle [data-lucide='languages'], #rtlToggle [data-lucide='languages']").forEach(el => {
+    el.setAttribute("data-lucide", "arrow-left-right");
+  });
+
   // Initialize Lucide Icons
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
@@ -44,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const closeMobileMenu = () => {
       navMenu.classList.remove("active");
-      if (navActions) navActions.classList.remove("mobile-active");
       backdrop.classList.remove("active");
       document.body.classList.remove("mobile-menu-open");
       mobileToggle.classList.remove("active");
@@ -52,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const openMobileMenu = () => {
       navMenu.classList.add("active");
-      if (navActions) navActions.classList.add("mobile-active");
       backdrop.classList.add("active");
       document.body.classList.add("mobile-menu-open");
       mobileToggle.classList.add("active");
@@ -69,12 +82,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Close menu when backdrop is clicked
     backdrop.addEventListener("click", closeMobileMenu);
 
-    // Close mobile menu when clicking nav links that are not dropdown toggles
-    const links = navMenu.querySelectorAll(".nav-link");
+    // Close mobile menu when clicking nav links or dropdown items that are not mobile triggers
+    const links = navMenu.querySelectorAll(".nav-link, .dropdown-item");
     links.forEach(link => {
       link.addEventListener("click", () => {
         const isDropdown = link.closest(".dropdown");
-        if (!isDropdown || window.innerWidth >= 1024) {
+        const isDropdownTrigger = link.classList.contains("nav-link") && isDropdown;
+        if (!isDropdownTrigger || window.innerWidth >= 1024) {
           closeMobileMenu();
         }
       });
@@ -110,6 +124,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+  // Helper to dynamically update Lucide icons, handling both original <i> tags and replacement <svg> tags
+  function updateIcon(button, iconName) {
+    const existingIcon = button.querySelector("i") || button.querySelector("svg");
+    if (existingIcon) {
+      const newIcon = document.createElement("i");
+      newIcon.setAttribute("data-lucide", iconName);
+      existingIcon.replaceWith(newIcon);
+    }
+  }
+
   // --- Dark Mode Switcher ---
   const darkModeToggles = document.querySelectorAll("#darkModeToggle, .dark-mode-toggle");
   
@@ -135,18 +159,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateThemeIcon(theme) {
     darkModeToggles.forEach(toggle => {
-      const icon = toggle.querySelector("i");
-      if (icon) {
-        if (theme === "dark") {
-          icon.setAttribute("data-lucide", "sun");
-        } else {
-          icon.setAttribute("data-lucide", "moon");
-        }
-        if (typeof lucide !== "undefined") {
-          lucide.createIcons();
-        }
+      const iconName = theme === "dark" ? "sun" : "moon";
+      updateIcon(toggle, iconName);
+      
+      const label = toggle.querySelector(".toggle-text") || toggle.querySelector("span");
+      if (label) {
+        label.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
       }
     });
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
   }
 
   // --- RTL / LTR Language Switcher ---
@@ -169,11 +192,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateRtlButtonText(direction) {
     rtlToggles.forEach(toggle => {
-      const textNode = toggle.querySelector("span") || toggle;
-      if (textNode) {
-        textNode.textContent = direction === "rtl" ? "LTR" : "RTL";
+      updateIcon(toggle, "arrow-left-right");
+      
+      const label = toggle.querySelector(".toggle-text") || toggle.querySelector("span");
+      if (label) {
+        label.textContent = direction === "rtl" ? "LTR" : "RTL";
+      } else if (!toggle.querySelector("i") && !toggle.querySelector("svg")) {
+        toggle.textContent = direction === "rtl" ? "LTR" : "RTL";
       }
     });
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
   }
 
   // --- Highlight Active Nav Link ---

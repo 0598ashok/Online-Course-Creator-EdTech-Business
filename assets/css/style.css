@@ -102,6 +102,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -238,14 +239,28 @@ p {
 
 /* --- Navigation --- */
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 1000;
   background-color: var(--bg-nav);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
   transition: all var(--transition-normal);
+}
+
+/* Offset body content for pages using the fixed header */
+body:has(.header) {
+  padding-top: 4.5rem;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body:has(.header) {
+    padding-top: 4rem;
+  }
 }
 
 .header.scrolled {
@@ -468,10 +483,72 @@ p {
   gap: 0.75rem;
 }
 
-/* Hide register button globally from navbar */
-.nav-actions a[href="register.html"],
-.mobile-auth-grid a[href="register.html"] {
-  display: none !important;
+/* Active dropdown items styling */
+.dropdown-item.active {
+  background-color: var(--bg-surface);
+  color: var(--primary) !important;
+}
+
+.dropdown-item.active .dropdown-icon.primary-light {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.dropdown-item.active .dropdown-icon.secondary-light {
+  background-color: var(--secondary);
+  color: #ffffff;
+}
+
+.dropdown-item.active .dropdown-icon.accent-light {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Ensure mobile-active menu block is strictly hidden on desktop */
+@media (min-width: 1024px) {
+  .mobile-active {
+    display: none !important;
+  }
+}
+
+/* Compact layout for screens between 1024px and 1279px to prevent navbar wrapping/overflow */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav-wrapper {
+    height: 4rem;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+    gap: 0.4rem;
+  }
+
+  .nav-menu {
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .nav-link::after {
+    display: none;
+    /* Hide sliding underline to save space */
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  .nav-actions .toggle-btn {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .nav-actions .btn-sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
 }
 
 /* Toggle Switches */
@@ -494,6 +571,10 @@ p {
   color: var(--primary);
   background-color: var(--bg-surface);
   transform: scale(1.05);
+}
+
+.toggle-btn .toggle-text {
+  display: none;
 }
 
 /* Mobile Nav Toggle */
@@ -528,16 +609,19 @@ body.mobile-menu-open {
     gap: 0.75rem;
     align-items: stretch;
     display: flex;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
     overflow-y: auto;
     z-index: 999;
   }
 
   .nav-menu.active {
     right: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
   }
 
   /* Backdrop Overlay */
@@ -566,7 +650,8 @@ body.mobile-menu-open {
   }
 
   .nav-link::after {
-    display: none; /* Hide desktop sliding underline */
+    display: none;
+    /* Hide desktop sliding underline */
   }
 
   .nav-link:hover,
@@ -683,6 +768,10 @@ body.mobile-menu-open {
     gap: 0.5rem;
     font-size: 0.9rem;
     font-weight: 600;
+  }
+
+  .mobile-actions-grid .toggle-btn .toggle-text {
+    display: inline;
   }
 
   .mobile-auth-grid {
@@ -1947,11 +2036,26 @@ html.dark .timeline-card {
 [dir="rtl"] .dropdown-menu {
   left: auto;
   right: 50%;
-  transform: translateX(50%) translateY(10px);
+  transform: translateX(50%) translateY(16px) scale(0.95);
 }
 
 [dir="rtl"] .dropdown:hover .dropdown-menu {
-  transform: translateX(50%) translateY(0);
+  transform: translateX(50%) translateY(6px) scale(1);
+}
+
+[dir="rtl"] .dropdown-item {
+  text-align: right;
+}
+
+[dir="rtl"] .dropdown-item:hover {
+  transform: translateX(-4px);
+  /* Slide to the left on hover in RTL */
+}
+
+@media (max-width: 1023px) {
+  [dir="rtl"] .dropdown-menu {
+    padding: 0.25rem 1.25rem 0.5rem 0 !important;
+  }
 }
 
 [dir="rtl"] .timeline-line {
@@ -2088,6 +2192,8 @@ html.dark .timeline-card {
 
 .footer-links {
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .footer-links li {
@@ -2104,15 +2210,18 @@ html.dark .timeline-card {
 }
 
 .footer form {
-  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 240px;
 }
 
 .footer form .form-control {
-  flex: 1 1 180px;
+  width: 100%;
 }
 
 .footer form .btn {
-  flex: 0 0 auto;
+  width: 100%;
 }
 
 .footer-bottom {
@@ -2123,6 +2232,16 @@ html.dark .timeline-card {
   justify-content: space-between;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.footer-bottom a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast) ease;
+}
+
+.footer-bottom a:hover {
+  color: var(--primary);
 }
 
 @media (max-width: 768px) {
@@ -3871,7 +3990,7 @@ html.dark .educator-philosophy-quote {
 .dashboard-layout {
   display: flex;
   height: 100vh;
-  /* Fallback for browsers that don’t support dvh */
+  /* Fallback for browsers that don't support dvh */
   height: 100dvh;
   /* Dynamic viewport height — accounts for mobile browser chrome */
   overflow: hidden;
@@ -3879,11 +3998,23 @@ html.dark .educator-philosophy-quote {
   background-color: var(--bg-base);
 }
 
-/* Body IDs — only set height, never touch overflow here */
+/* Body IDs — ensure full height propagation for scroll chain */
 #adminDashboardLayout,
 #learnerDashboardLayout {
   display: block;
   height: 100%;
+  min-height: 100%;
+  /* prevent height:100% from collapsing when html is auto-height */
+  overflow: hidden;
+}
+
+/* Lock body scroll when mobile sidebar is open */
+body.sidebar-open {
+  overflow: hidden;
+  /* Prevent body scroll behind overlay on iOS Safari */
+  position: fixed;
+  width: 100%;
+  /* Prevent horizontal shift when position:fixed removes scrollbar */
 }
 
 .sidebar {
@@ -4006,17 +4137,23 @@ html.dark .educator-philosophy-quote {
 }
 
 .sidebar-overlay {
-  display: none;
+  /* Use visibility+opacity instead of display:none so transition works */
+  visibility: hidden;
+  pointer-events: none;
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  /* Safari prefix */
   z-index: 199;
   opacity: 0;
-  transition: opacity var(--transition-normal);
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
 }
 
 .sidebar-overlay.active {
+  visibility: visible;
+  pointer-events: auto;
   opacity: 1;
 }
 
@@ -4032,7 +4169,7 @@ html.dark .educator-philosophy-quote {
 
 .top-navbar {
   display: flex;
-  align-items: center;
+  align-items: center !important;
   justify-content: space-between;
   padding: 0 1.5rem;
   height: 64px;
@@ -4040,21 +4177,20 @@ html.dark .educator-philosophy-quote {
   border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
   gap: 1rem;
-  z-index: 100;
+  z-index: 50;
   position: relative;
-  /* Ensure z-index works */
 }
 
 .top-navbar-left {
   display: flex;
-  align-items: center;
+  align-items: center !important;
   gap: 1rem;
   min-width: 0;
 }
 
 .top-navbar-right {
   display: flex;
-  align-items: center;
+  align-items: center !important;
   gap: 0.6rem;
   flex-shrink: 0;
 }
@@ -4222,6 +4358,8 @@ html.dark .educator-philosophy-quote {
   /* iOS momentum scrolling */
   overscroll-behavior-y: contain;
   /* Prevent scroll chaining to parent */
+  touch-action: pan-y;
+  /* Prevent passive event listener warnings and allow vertical scroll */
 }
 
 .dashboard-content::-webkit-scrollbar {
@@ -4416,9 +4554,18 @@ html.dark .educator-philosophy-quote {
 
 .chart-panel-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 1.25rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  /* allow wrapping on narrow screens */
+}
+
+.chart-panel-header>div {
+  min-width: 0;
+  /* prevent layout overflow of flex items */
+  flex: 1;
 }
 
 .chart-panel-title {
@@ -4426,6 +4573,9 @@ html.dark .educator-philosophy-quote {
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
+  white-space: normal;
+  /* wrap long titles if needed */
+  word-break: break-word;
 }
 
 .chart-panel-subtitle {
@@ -4436,8 +4586,17 @@ html.dark .educator-philosophy-quote {
 
 .chart-wrap {
   position: relative;
+  min-height: 200px;
   height: 240px;
+  max-height: 260px;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .dash-table-panel {
@@ -4638,20 +4797,20 @@ html.dark .educator-philosophy-quote {
 .table-pagination {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .page-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
-  background: none;
+  background: transparent;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-secondary);
   transition: all var(--transition-fast);
 }
@@ -4661,6 +4820,7 @@ html.dark .educator-philosophy-quote {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
+  font-weight: 600;
 }
 
 .page-btn i {
@@ -5159,20 +5319,25 @@ html.dark .educator-philosophy-quote {
     left: 0;
     top: 0;
     bottom: 0;
+    /* Use safe-area inset for phones with notches/home indicator */
+    padding-bottom: env(safe-area-inset-bottom);
     height: 100vh;
     height: 100dvh;
     transform: translateX(-100%);
     z-index: 200;
     box-shadow: var(--shadow-xl);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    /* GPU compositing layer hint */
   }
 
   .sidebar.open {
     transform: translateX(0);
   }
 
+  /* Overlay becomes visible (visibility+opacity already set on .active) */
   .sidebar-overlay {
-    display: block;
+    /* Remove old display:block override — visibility handles it now */
   }
 
   .sidebar-hamburger {
@@ -5189,7 +5354,7 @@ html.dark .educator-philosophy-quote {
   }
 
   .navbar-search {
-    min-width: 150px;
+    min-width: 120px;
   }
 
   .forum-grid {
@@ -5204,23 +5369,31 @@ html.dark .educator-philosophy-quote {
   .dashboard-layout {
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
   }
 
-  /* ── main-content fills all remaining vertical space so dashboard-content can scroll ── */
+  /* ── main-content must be a flex column with fixed height so dashboard-content
+     can stretch and scroll. Setting height:100dvh here creates the flex context. ── */
   .main-content {
+    display: flex;
+    flex-direction: column;
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
+    min-height: 0;
   }
 
-  /* ── The actual scrollable region ── */
+  /* ── The actual scrollable region: flex:1 + min-height:0 + overflow-y:auto
+     is the correct pattern for scrollable flex children on all browsers ── */
   .dashboard-content {
     flex: 1;
-    height: 0;
-    /* Force flex child to calculate remaining height */
+    min-height: 0;
+    /* Critical — without this flex child won't shrink below content size */
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    /* iOS smooth scroll */
+    /* iOS momentum scroll */
     overscroll-behavior-y: contain;
+    touch-action: pan-y;
   }
 }
 
@@ -5231,10 +5404,21 @@ html.dark .educator-philosophy-quote {
 
   .top-navbar {
     padding: 0 0.85rem;
+    height: 56px;
+    /* Slightly shorter on small screens to give more content space */
   }
 
   .stats-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Make charts stack vertically and scale properly on mobile/tablets */
+  .charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .chart-wrap {
+    height: 220px;
   }
 
   .stat-value {
@@ -5264,13 +5448,17 @@ html.dark .educator-philosophy-quote {
   .main-content {
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
   }
 
   .dashboard-content {
-    height: 0;
-    /* Combined with flex:1 and min-height:0, this triggers proper overflow */
+    /* flex:1 + min-height:0 is the reliable pattern; don't set height:0 */
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 }
 
@@ -5280,15 +5468,47 @@ html.dark .educator-philosophy-quote {
   }
 
   .top-navbar-right {
-    gap: 0.35rem;
+    gap: 0.3rem;
+  }
+
+  /* Keep RTL toggle visible on small screens with scaled spacing */
+  .top-navbar-right .rtl-toggle {
+    display: inline-flex;
   }
 
   .stat-card {
     padding: 1rem;
+    align-items: center;
+    /* better vertical alignment */
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+    /* prevent value overflow */
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    /* prevent label overflow */
   }
 
   .dashboard-content {
     padding: 0.85rem;
+  }
+
+  /* Reduce avatar button padding on tiny screens */
+  .navbar-avatar-btn {
+    padding: 0.2rem 0.3rem;
+  }
+
+  .navbar-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar-hamburger {
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -5452,7 +5672,7 @@ html.dark .educator-philosophy-quote {
   background: rgba(255, 255, 255, 0.65);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-full);
-  color: var(--text-secondary);
+  /* color: var(--text-secondary); */
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -5778,15 +5998,185 @@ html.dark .educator-philosophy-quote {
   }
 }
 
-@media screen and (min-width:0px) and (max-width:992px) {
+@media screen and (max-width: 992px) {
   .footer-bottom .pp {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    align-items: flex-end;
+  }
+
+  [dir="rtl"] .footer-bottom .pp {
+    align-items: flex-start;
   }
 
   .h1-cta-form {
     padding: 0.4rem 7px;
     gap: 0px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-bottom .pp {
+    align-items: center !important;
+  }
+}
+
+/* --- Blog Page Mobile & Alignment Fixes --- */
+.blog-hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.blog-newsletter-wrapper {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  padding: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.blog-publications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 992px) {
+  .blog-layout-grid aside {
+    position: static !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .blog-hero-title {
+    font-size: 1.85rem;
+  }
+
+  .blog-newsletter-wrapper {
+    flex-direction: column;
+    border-radius: var(--radius-md) !important;
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .blog-newsletter-wrapper input {
+    padding: 0.75rem 1rem !important;
+    text-align: center;
+    width: 100%;
+  }
+
+  .blog-newsletter-wrapper button {
+    width: 100%;
+    border-radius: var(--radius-md) !important;
+  }
+}
+
+/* --- Course Details Page Responsive Layout & Alignment Fixes --- */
+.course-details-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.objectives-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  .course-details-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .course-details-layout {
+    display: flow-root;
+  }
+}
+
+@media (max-width: 576px) {
+  .objectives-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Instructor Details Page Responsive Layout & Alignment Fixes --- */
+.instructor-details-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.instructor-sidebar {
+  position: sticky;
+  top: 6rem;
+}
+
+.instructor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+@media (max-width: 992px) {
+  .instructor-details-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .instructor-sidebar {
+    position: static !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .instructor-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Ensure cards inside responsive page grid layouts default to auto-height to prevent vertical cropping */
+.course-details-layout .card,
+.instructor-details-layout .card {
+  height: auto !important;
+}
+
+/* Instructor Course Card Image styling */
+.instructor-course-card-img {
+  width: 200px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+  .instructor-course-card-img {
+    width: 100% !important;
   }
 }
