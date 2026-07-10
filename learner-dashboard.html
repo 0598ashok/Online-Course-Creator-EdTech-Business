@@ -166,7 +166,7 @@
       background: rgba(142, 62, 234,0.04);
     }
     .achievement-badge.locked { opacity: 0.4; filter: grayscale(1); }
-    .badge-icon { font-size: 1.75rem; }
+    .badge-icon { font-size: 1.75rem; line-height: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 0.25rem; }
     .badge-name { font-size: 0.73rem; font-weight: 600; color: var(--text-secondary); }
 
     /* Milestone stepper */
@@ -435,7 +435,7 @@
 
           <div class="dash-page-header">
             <div>
-              <h2 class="dash-page-title">Welcome back, Jane! 👋</h2>
+              <h2 class="dash-page-title">Welcome back, Jane! <i class="fa-solid fa-hand-wave" style="font-size:1.4rem;color:var(--primary);vertical-align:middle;"></i></h2>
               <p class="dash-page-subtitle">You're on a 7-day learning streak. Keep it up!</p>
             </div>
             <a class="btn btn-primary btn-sm" data-tab="lcourses">
@@ -541,27 +541,27 @@
               </div>
               <div class="badge-grid">
                 <div class="achievement-badge">
-                  <div class="badge-icon">🚀</div>
+                  <div class="badge-icon" style="background:rgba(139,92,246,0.15);"><i class="fa-solid fa-rocket" style="color:#8b5cf6;"></i></div>
                   <div class="badge-name">First Launch</div>
                 </div>
                 <div class="achievement-badge">
-                  <div class="badge-icon">🔥</div>
+                  <div class="badge-icon" style="background:rgba(239,68,68,0.12);"><i class="fa-solid fa-fire" style="color:#ef4444;"></i></div>
                   <div class="badge-name">7-Day Streak</div>
                 </div>
                 <div class="achievement-badge">
-                  <div class="badge-icon">🏆</div>
+                  <div class="badge-icon" style="background:rgba(245,158,11,0.13);"><i class="fa-solid fa-trophy" style="color:#f59e0b;"></i></div>
                   <div class="badge-name">Top Scorer</div>
                 </div>
                 <div class="achievement-badge">
-                  <div class="badge-icon">🎓</div>
+                  <div class="badge-icon" style="background:rgba(16,185,129,0.12);"><i class="fa-solid fa-graduation-cap" style="color:#10b981;"></i></div>
                   <div class="badge-name">Graduate</div>
                 </div>
                 <div class="achievement-badge locked">
-                  <div class="badge-icon">💎</div>
+                  <div class="badge-icon" style="background:rgba(99,179,237,0.12);"><i class="fa-solid fa-gem" style="color:#63b3ed;"></i></div>
                   <div class="badge-name">Diamond</div>
                 </div>
                 <div class="achievement-badge locked">
-                  <div class="badge-icon">📚</div>
+                  <div class="badge-icon" style="background:rgba(153,123,244,0.12);"><i class="fa-solid fa-book-open" style="color:#997bf4;"></i></div>
                   <div class="badge-name">Bookworm</div>
                 </div>
               </div>
